@@ -1,0 +1,101 @@
+<div class="desc">
+    <img src="../assets/images/Ben_Bathen.jpg" class="selfpic" />
+
+    <p class="text1">
+        I am a front-end developer with extensive experience building dynamic, responsive web applications using Angular
+        (up to v20), TypeScript, RxJS, NgRx, and React. I have strong skills in HTML, CSS, JavaScript, and data
+        visualization, including 3D and interactive graphics with Three.js, WebGL, and Google Charts. My background also
+        includes three years of back-end development with RESTful Java services and Node.js, giving me full-stack
+        insight and collaboration skills.
+    </p>
+
+    <p class="text1">
+        I have delivered high-impact projects for clients such as Google (internal tools for Power Topology and Pixel
+        teams), Halliburton (3D oil pipeline visualization), and Southern Company (migrating Angular.js to Angular 12).
+        These roles highlight my expertise in modern Angular features, state management with NgRx, and upgrading legacy
+        systems. Experienced in agile environments, I contribute through code reviews, Scrum participation, and a focus
+        on building innovative, user-friendly applications.
+    </p>
+</div>
+
+
+
+
+
+
+<div class="galleryBKG">
+    <div class="gallerySection">
+        <img src="../assets/images/Halliburton/halliburton.webp" class="GalleryIcon" />
+
+        <p>I am a front end developer at a software consulting company called Capgemini working on a contract for
+            Halliburton the petroleum company. We created a web based 3D visualization of Halliburton's oil pipeline to
+            help the pipeline engineers become more efficient. We used Angular 16, RxJs, Three.js/WebGL, GLSL shaders,
+            and Maya, to create the visualization as an angular component. Other technologies include RxJs, Jasmine,
+            Karma, Azure, and Git. The back end REST services that I contributed to were written in Java. NgRx was used
+            for managing state across the application.</p>
+
+        <video width="640" height="360" class="gallerypic" controls>
+            <source src="../assets/images/Halliburton/InnerVue_ScreenCapture_2024-04-11.mp4">
+            Your browser does not support the video tag.
+        </video>
+        <img src="../assets/images/Halliburton/Pipeline_01.png" class="gallerypic" (click)="inspectImage($event)" />
+        <img src="../assets/images/Halliburton/pipeline_02.png" class="gallerypic" (click)="inspectImage($event)" />
+        <img src="../assets/images/Halliburton/pipeline_03.png" class="gallerypic" (click)="inspectImage($event)" />
+    </div>
+
+
+    <div class="gallerySection">
+        <img src="../assets/images/Google/Google_2015_logo.svg.webp" class="GalleryIcon" />
+
+        <p>I am a contractor for a technology firm called InfoObjects on site at Google in Sunnyvale, CA. I work with
+            Google’s power topology team to create a user interface in Angular and Three.js. The project I am on helps
+            manage the electricity for googles data centers and configure individual racks for the best possible
+            efficiency. I did the data visualization in three.js and used Angular 10 with RXJS for the rest of the UI.
+            We achieved 90% code coverage on this project with Jasmine and Karma for unit testing. The code was written
+            in Typescript.</p>
+
+        <img src="../assets/images/Google/Screen Shot 2021-07-28 at 4.55.51 PM.png" class="gallerypic"
+            (click)="inspectImage($event)" />
+        <img src="../assets/images/Google/Screen Shot 2021-07-28 at 4.55.55 PM.png" class="gallerypic"
+            (click)="inspectImage($event)" />
+        <img src="../assets/images/Google/Screen Shot 2021-07-28 at 4.56.11 PM.png" class="gallerypic"
+            (click)="inspectImage($event)" />
+        <img src="../assets/images/Google/Screen Shot 2021-07-28 at 4.56.56 PM.png" class="gallerypic"
+            (click)="inspectImage($event)" />
+    </div>
+
+
+    <div class="gallerySection">
+        <img src="../assets/images/ITS/its-logistics-icon.png" class="GalleryIcon" />
+        <p>I am a front end developer at a software consulting company called Nexient. We worked for multiple clients
+            including ITS Logistics and Uline. I contribute to the front end of web based applications written in the
+            Angular framework. We are currently using Angular 12, with NgRx for state management. I write components,
+            services and unit tests and work with the back end developers. We have completed contracts for both ITS
+            Logistics and Uline.</p>
+
+        <img src="../assets/images/ITS/ITS_page_01.png" class="gallerypic" (click)="inspectImage($event)" />
+        <img src="../assets/images/ITS/ITS_page_02.png" class="gallerypic" (click)="inspectImage($event)" />
+        <img src="../assets/images/ITS/ITS_page_03.png" class="gallerypic" (click)="inspectImage($event)" />
+        <img src="../assets/images/ITS/ITS_page_04.png" class="gallerypic" (click)="inspectImage($event)" />
+        <img src="../assets/images/ITS/ITS_page_06.png" class="gallerypic" (click)="inspectImage($event)" />
+        <img src="../assets/images/ITS/ITS_page_07.png" class="gallerypic" (click)="inspectImage($event)" />
+        <img src="../assets/images/ITS/ITS_page_08.png" class="gallerypic" (click)="inspectImage($event)" />
+        <img src="../assets/images/ITS/ITS_page_09.png" class="gallerypic" (click)="inspectImage($event)" />
+        <img src="../assets/images/ITS/ITS_page_10.png" class="gallerypic" (click)="inspectImage($event)" />
+    </div>
+
+    <div class="gallerySection">
+        <img src="../assets/images/Uline/uline_icon.png" class="GalleryIcon" />
+
+        <img src="../assets/images/Uline/Uline_Figma_Example.png" class="gallerypic" (click)="inspectImage($event)" />
+        <img src="../assets/images/Uline/Uline_page_01.png" class="gallerypic" (click)="inspectImage($event)" />
+        <img src="../assets/images/Uline/Uline_page_02.png" class="gallerypic" (click)="inspectImage($event)" />
+        <img src="../assets/images/Uline/Uline_page_03.png" class="gallerypic" (click)="inspectImage($event)" />
+        <img src="../assets/images/Uline/Uline_page_04.png" class="gallerypic" (click)="inspectImage($event)" />
+
+    </div>
+</div>
+
+<div *ngIf="modalVisible" class="modal">
+    <img src="{{imgSrc}}" (click)="inspectImage($event)" class="modalImg">
+</div>
