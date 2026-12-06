@@ -1,6 +1,14 @@
 <header class="site-header">
   <div class="container header-inner">
-    <a routerLink="/introduction" class="brand-wordmark">Ben Bathen</a>
+    <a
+      routerLink="/introduction"
+      class="brand-wordmark"
+      (mouseenter)="brandHovered.set(true)"
+      (mouseleave)="brandHovered.set(false)"
+    >
+      <app-logo-3d [hovered]="brandHovered()"></app-logo-3d>
+      <span>Ben Bathen</span>
+    </a>
 
     <nav class="primary-nav" aria-label="Primary navigation">
       <a
