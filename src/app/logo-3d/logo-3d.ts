@@ -87,7 +87,7 @@ export class Logo3d {
 
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({
+      renderer = this.createRenderer({
         antialias: !isSoftwareGl,
         alpha: true,
         powerPreference: 'high-performance'
@@ -115,10 +115,8 @@ export class Logo3d {
     camera.lookAt(0, 0, 0);
 
     // Procedural studio reflections for metallic & clearcoat materials
-    const pmremGenerator = new THREE.PMREMGenerator(renderer);
-    const envTarget = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
+    const envTarget = this.createEnvironmentTarget(renderer);
     scene.environment = envTarget.texture;
-    pmremGenerator.dispose();
 
     // Warm/cool 3-point lighting rig
     const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 1.1);
@@ -221,7 +219,8 @@ export class Logo3d {
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let frameId = 0;
+    let rafId = 0;
+    let timeoutId = 0;
     let disposed = false;
     let lastTime = performance.now();
     let spinSpeed = 0.42;
@@ -230,7 +229,7 @@ export class Logo3d {
     const afterDraw = (cb: () => void) => {
       const gl = renderer.getContext() as WebGL2RenderingContext | null;
       if (!gl || typeof gl.fenceSync !== 'function') {
-        frameId = window.setTimeout(cb, 80);
+        timeoutId = window.setTimeout(cb, 80);
         return;
       }
       const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
@@ -244,15 +243,15 @@ export class Logo3d {
         }
         const state = sync ? gl.getSyncParameter(sync, gl.SYNC_STATUS) : gl.SIGNALED;
         if (state === gl.UNSIGNALED) {
-          frameId = window.setTimeout(poll, 5);
+          timeoutId = window.setTimeout(poll, 5);
         } else {
           if (sync) {
             gl.deleteSync(sync);
           }
-          frameId = window.setTimeout(cb, 80);
+          timeoutId = window.setTimeout(cb, 80);
         }
       };
-      frameId = window.setTimeout(poll, 5);
+      timeoutId = window.setTimeout(poll, 5);
     };
 
     const renderFrame = (now: number) => {
@@ -285,7 +284,7 @@ export class Logo3d {
       if (isSoftwareGl) {
         afterDraw(tick);
       } else {
-        frameId = requestAnimationFrame(tick);
+        rafId = requestAnimationFrame(tick);
       }
     };
 
@@ -298,8 +297,12 @@ export class Logo3d {
 
     this.destroyRef.onDestroy(() => {
       disposed = true;
-      cancelAnimationFrame(frameId);
-      clearTimeout(frameId);
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+      }
+      if (timeoutId) {
+        clearTimeout(timeoutId);
+      }
       frameGeo.dispose();
       frameMat.dispose();
       coreGeo.dispose();
@@ -314,5 +317,16 @@ export class Logo3d {
         renderer.domElement.parentNode.removeChild(renderer.domElement);
       }
     });
+  }
+
+  protected createRenderer(options: THREE.WebGLRendererParameters): THREE.WebGLRenderer {
+    return new THREE.WebGLRenderer(options);
+  }
+
+  protected createEnvironmentTarget(renderer: THREE.WebGLRenderer): THREE.WebGLRenderTarget {
+    const pmremGenerator = new THREE.PMREMGenerator(renderer);
+    const envTarget = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
+    pmremGenerator.dispose();
+    return envTarget;
   }
 }

@@ -1,0 +1,326 @@
+__vite_ssr_exportName__("Logo3d", () => { try { return Logo3d } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectionStrategy","Component","DestroyRef","afterNextRender","inject","input","signal","viewChild"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/three/build/three.module.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/three/examples/jsm/environments/RoomEnvironment.js", {"importedNames":["RoomEnvironment"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+// src/app/logo-3d/logo-3d.ts
+
+
+
+
+var _c0 = ["canvasHost"];
+function Logo3d_Conditional_1_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_3__.\u0275\u0275domElement(0, "span", 2, 0);
+  }
+}
+function Logo3d_Conditional_2_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_3__.\u0275\u0275namespaceSVG();
+    __vite_ssr_import_3__.\u0275\u0275domElementStart(0, "svg", 3);
+    __vite_ssr_import_3__.\u0275\u0275domElement(1, "polygon", 4)(2, "polygon", 5);
+    __vite_ssr_import_3__.\u0275\u0275domElementEnd();
+  }
+}
+var Logo3d = class _Logo3d {
+  hovered = (0,__vite_ssr_import_0__.input)(
+    false,
+    ...ngDevMode ? [{ debugName: "hovered" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  webglUnavailable = (0,__vite_ssr_import_0__.signal)(
+    false,
+    ...ngDevMode ? [{ debugName: "webglUnavailable" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  canvasHost = (0,__vite_ssr_import_0__.viewChild)(
+    "canvasHost",
+    ...ngDevMode ? [{ debugName: "canvasHost" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  destroyRef = (0,__vite_ssr_import_0__.inject)((0,__vite_ssr_import_0__.DestroyRef));
+  constructor() {
+    (0,__vite_ssr_import_0__.afterNextRender)(() => {
+      this.initScene();
+    });
+  }
+  initScene() {
+    const hostEl = this.canvasHost()?.nativeElement;
+    if (!hostEl) {
+      return;
+    };
+    const isSoftwareGl = (() => {
+      try {
+        const probe = document.createElement("canvas");
+        const gl = probe.getContext("webgl2");
+        if (!gl) {
+          return true;
+        };
+        const ext = gl.getExtension("WEBGL_debug_renderer_info");
+        const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
+        const gpu = String(gl.getParameter(param) ?? "");
+        gl.getExtension("WEBGL_lose_context")?.loseContext();
+        return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+      } catch {
+        return true;
+      }
+    })();
+    let renderer;
+    try {
+      renderer = this.createRenderer({
+        antialias: !isSoftwareGl,
+        alpha: true,
+        powerPreference: "high-performance"
+      });
+    } catch {
+      this.webglUnavailable.set(true);
+      return;
+    };
+    const size = 38;
+    renderer.outputColorSpace = __vite_ssr_import_1__.SRGBColorSpace;
+    renderer.toneMapping = __vite_ssr_import_1__.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(size, size);
+    renderer.setClearColor(0, 0);
+    renderer.domElement.style.display = "block";
+    renderer.domElement.style.width = `${size}px`;
+    renderer.domElement.style.height = `${size}px`;
+    hostEl.appendChild(renderer.domElement);
+    const scene = new __vite_ssr_import_1__.Scene();
+    const camera = new __vite_ssr_import_1__.PerspectiveCamera(36, 1, 0.1, 20);
+    camera.position.set(0, 0.12, 3.6);
+    camera.lookAt(0, 0, 0);
+    const envTarget = this.createEnvironmentTarget(renderer);
+    scene.environment = envTarget.texture;
+    const hemiLight = new __vite_ssr_import_1__.HemisphereLight(14412542, 1976635, 1.1);
+    const keyLight = new __vite_ssr_import_1__.DirectionalLight(16775149, 2.2);
+    keyLight.position.set(3, 4, 5);
+    const rimLight = new __vite_ssr_import_1__.DirectionalLight(6333946, 1.4);
+    rimLight.position.set(-4, -2, -3);
+    scene.add(hemiLight, keyLight, rimLight);
+    const emblemGroup = new __vite_ssr_import_1__.Group();
+    scene.add(emblemGroup);
+    const hexOuter = new __vite_ssr_import_1__.Shape();
+    const outerRadius = 0.88;
+    const innerRadius = 0.64;
+    for (let i = 0; i < 6; i++) {
+      const angle = i / 6 * Math.PI * 2 + Math.PI / 6;
+      const x = Math.cos(angle) * outerRadius;
+      const y = Math.sin(angle) * outerRadius;
+      if (i === 0) {
+        hexOuter.moveTo(x, y);
+      } else {
+        hexOuter.lineTo(x, y);
+      }
+    };
+    hexOuter.closePath();
+    const hexHole = new __vite_ssr_import_1__.Path();
+    for (let i = 0; i < 6; i++) {
+      const angle = i / 6 * Math.PI * 2 + Math.PI / 6;
+      const x = Math.cos(angle) * innerRadius;
+      const y = Math.sin(angle) * innerRadius;
+      if (i === 0) {
+        hexHole.moveTo(x, y);
+      } else {
+        hexHole.lineTo(x, y);
+      }
+    };
+    hexHole.closePath();
+    hexOuter.holes.push(hexHole);
+    const frameGeo = new __vite_ssr_import_1__.ExtrudeGeometry(hexOuter, {
+      depth: 0.16,
+      bevelEnabled: true,
+      bevelThickness: 0.045,
+      bevelSize: 0.04,
+      bevelSegments: 2
+    });
+    frameGeo.center();
+    const frameMat = new __vite_ssr_import_1__.MeshStandardMaterial({
+      color: 1976635,
+      metalness: 0.8,
+      roughness: 0.34
+    });
+    const frameMesh = new __vite_ssr_import_1__.Mesh(frameGeo, frameMat);
+    emblemGroup.add(frameMesh);
+    const coreGeo = new __vite_ssr_import_1__.OctahedronGeometry(0.45, 0);
+    const coreMat = new __vite_ssr_import_1__.MeshPhysicalMaterial({
+      color: 2450411,
+      metalness: 0.32,
+      roughness: 0.12,
+      clearcoat: 1,
+      clearcoatRoughness: 0.08
+    });
+    const coreMesh = new __vite_ssr_import_1__.Mesh(coreGeo, coreMat);
+    emblemGroup.add(coreMesh);
+    const edgesGeo = new __vite_ssr_import_1__.EdgesGeometry(coreGeo);
+    const edgesMat = new __vite_ssr_import_1__.LineBasicMaterial({
+      color: 9684477,
+      transparent: true,
+      opacity: 0.72
+    });
+    const coreEdges = new __vite_ssr_import_1__.LineSegments(edgesGeo, edgesMat);
+    coreEdges.scale.setScalar(1.02);
+    coreMesh.add(coreEdges);
+    const ringGeo = new __vite_ssr_import_1__.TorusGeometry(0.98, 0.036, 12, 48);
+    const ringMat = new __vite_ssr_import_1__.MeshStandardMaterial({
+      color: 13358561,
+      metalness: 0.92,
+      roughness: 0.16
+    });
+    const ringMesh = new __vite_ssr_import_1__.Mesh(ringGeo, ringMat);
+    ringMesh.rotation.set(Math.PI * 0.34, Math.PI * 0.14, 0);
+    emblemGroup.add(ringMesh);
+    if (!isSoftwareGl) {
+      renderer.compile(scene, camera);
+    };
+    const prefersReducedMotion = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let frameId = 0;
+    let disposed = false;
+    let lastTime = performance.now();
+    let spinSpeed = 0.42;
+    let currentScale = 1;
+    const afterDraw = (cb) => {
+      const gl = renderer.getContext();
+      if (!gl || typeof gl.fenceSync !== "function") {
+        frameId = window.setTimeout(cb, 80);
+        return;
+      };
+      const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+      gl.flush();
+      const poll = () => {
+        if (disposed) {
+          if (sync) {
+            gl.deleteSync(sync);
+          };
+          return;
+        };
+        const state = sync ? gl.getSyncParameter(sync, gl.SYNC_STATUS) : gl.SIGNALED;
+        if (state === gl.UNSIGNALED) {
+          frameId = window.setTimeout(poll, 5);
+        } else {
+          if (sync) {
+            gl.deleteSync(sync);
+          };
+          frameId = window.setTimeout(cb, 80);
+        }
+      };
+      frameId = window.setTimeout(poll, 5);
+    };
+    const renderFrame = (now) => {
+      if (disposed) {
+        return;
+      };
+      const delta = Math.min((now - lastTime) / 1e3, 0.1);
+      lastTime = now;
+      const isHovered = this.hovered();
+      spinSpeed = __vite_ssr_import_1__.MathUtils.damp(spinSpeed, isHovered ? 1.55 : 0.42, 6, delta);
+      currentScale = __vite_ssr_import_1__.MathUtils.damp(currentScale, isHovered ? 1.07 : 1, 8, delta);
+      emblemGroup.rotation.y += delta * spinSpeed;
+      emblemGroup.rotation.x = Math.sin(now * 8e-4) * 0.16;
+      emblemGroup.scale.setScalar(currentScale);
+      coreMesh.rotation.y -= delta * (spinSpeed * 0.65);
+      coreMesh.rotation.z += delta * 0.25;
+      ringMesh.rotation.z -= delta * 0.3;
+      renderer.render(scene, camera);
+    };
+    const tick = () => {
+      if (disposed) {
+        return;
+      };
+      renderFrame(performance.now());
+      if (isSoftwareGl) {
+        afterDraw(tick);
+      } else {
+        frameId = requestAnimationFrame(tick);
+      }
+    };
+    if (prefersReducedMotion) {
+      emblemGroup.rotation.set(0.18, 0.45, 0);
+      renderer.render(scene, camera);
+    } else {
+      tick();
+    };
+    this.destroyRef.onDestroy(() => {
+      disposed = true;
+      cancelAnimationFrame(frameId);
+      clearTimeout(frameId);
+      frameGeo.dispose();
+      frameMat.dispose();
+      coreGeo.dispose();
+      coreMat.dispose();
+      edgesGeo.dispose();
+      edgesMat.dispose();
+      ringGeo.dispose();
+      ringMat.dispose();
+      envTarget.dispose();
+      renderer.dispose();
+      if (renderer.domElement.parentNode) {
+        renderer.domElement.parentNode.removeChild(renderer.domElement);
+      }
+    });
+  }
+  createRenderer(options) {
+    return new __vite_ssr_import_1__.WebGLRenderer(options);
+  }
+  createEnvironmentTarget(renderer) {
+    const pmremGenerator = new __vite_ssr_import_1__.PMREMGenerator(renderer);
+    const envTarget = pmremGenerator.fromScene(new __vite_ssr_import_2__.RoomEnvironment(), 0.04);
+    pmremGenerator.dispose();
+    return envTarget;
+  }
+  static \u0275fac = function Logo3d_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _Logo3d)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_3__.\u0275\u0275defineComponent({ type: _Logo3d, selectors: [["app-logo-3d"]], viewQuery: function Logo3d_Query(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_3__.\u0275\u0275viewQuerySignal(ctx.canvasHost, _c0, 5);
+    };
+    if (rf & 2) {
+      __vite_ssr_import_3__.\u0275\u0275queryAdvance();
+    }
+  }, inputs: { hovered: [1, "hovered"] }, decls: 3, vars: 1, consts: [["canvasHost", ""], ["aria-hidden", "true", 1, "logo-3d-shell"], [1, "logo-3d-canvas"], ["viewBox", "0 0 36 36", "width", "36", "height", "36", "fill", "none"], ["points", "18,3 31,10.5 31,25.5 18,33 5,25.5 5,10.5", "stroke", "#1e293b", "stroke-width", "2", "fill", "#2563eb", "fill-opacity", "0.16"], ["points", "18,9 26,18 18,27 10,18", "fill", "#2563eb"]], template: function Logo3d_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_3__.\u0275\u0275domElementStart(0, "span", 1);
+      __vite_ssr_import_3__.\u0275\u0275conditionalCreate(1, Logo3d_Conditional_1_Template, 2, 0, "span", 2)(2, Logo3d_Conditional_2_Template, 3, 0, "svg", 3);
+      __vite_ssr_import_3__.\u0275\u0275domElementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_3__.\u0275\u0275advance();
+      __vite_ssr_import_3__.\u0275\u0275conditional(!ctx.webglUnavailable() ? 1 : 2);
+    }
+  }, styles: ["\n[_nghost-%COMP%] {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 38px;\n  height: 38px;\n  flex-shrink: 0;\n}\n.logo-3d-shell[_ngcontent-%COMP%] {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 38px;\n  height: 38px;\n}\n.logo-3d-canvas[_ngcontent-%COMP%] {\n  display: block;\n  width: 38px;\n  height: 38px;\n}"] });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassMetadata(Logo3d, [{
+    type: __vite_ssr_import_0__.Component,
+    args: [{ selector: "app-logo-3d", template: `
+    <span class="logo-3d-shell" aria-hidden="true">
+      @if (!webglUnavailable()) {
+        <span #canvasHost class="logo-3d-canvas"></span>
+      } @else {
+        <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+          <polygon points="18,3 31,10.5 31,25.5 18,33 5,25.5 5,10.5" stroke="#1e293b" stroke-width="2" fill="#2563eb" fill-opacity="0.16" />
+          <polygon points="18,9 26,18 18,27 10,18" fill="#2563eb" />
+        </svg>
+      }
+    </span>
+  `, changeDetection: __vite_ssr_import_0__.ChangeDetectionStrategy.OnPush, styles: ["/* angular:styles/component:sass;1886be19791ed2fe;/app/applet/src/app/logo-3d/logo-3d.ts */\n:host {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 38px;\n  height: 38px;\n  flex-shrink: 0;\n}\n.logo-3d-shell {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 38px;\n  height: 38px;\n}\n.logo-3d-canvas {\n  display: block;\n  width: 38px;\n  height: 38px;\n}\n"] }]
+  }], () => [], { hovered: [{ type: __vite_ssr_import_3__.Input, args: [{ isSignal: true, alias: "hovered", required: false }] }], canvasHost: [{ type: __vite_ssr_import_3__.ViewChild, args: ["canvasHost", { isSignal: true }] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassDebugInfo(Logo3d, { className: "Logo3d", filePath: "src/app/logo-3d/logo-3d.ts", lineNumber: 52 });
+})();
+
+
+//# debugId=6b366e33-b93f-55e2-b8ad-5b21c6cca05d
+//# sourceMappingURL=chunk-XWO7G2H2.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIi9hcHAvYXBwbGV0L2NodW5rLVhXTzdHMkgyLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5Il0sW10sWyI3IiwiOCIsIjkiXSx7fSwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy90aHJlZS9idWlsZC90aHJlZS5tb2R1bGUuanMiLCIvbm9kZV9tb2R1bGVzL3RocmVlL2V4YW1wbGVzL2pzbS9lbnZpcm9ubWVudHMvUm9vbUVudmlyb25tZW50LmpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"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","names":[],"ignoreList":[],"sources":["src/app/logo-3d/logo-3d.ts"],"sourcesContent":["import {\n  ChangeDetectionStrategy,\n  Component,\n  DestroyRef,\n  ElementRef,\n  afterNextRender,\n  inject,\n  input,\n  signal,\n  viewChild\n} from '@angular/core';\nimport * as THREE from 'three';\nimport { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';\n\n@Component({\n  selector: 'app-logo-3d',\n  template: `\n    <span class=\"logo-3d-shell\" aria-hidden=\"true\">\n      @if (!webglUnavailable()) {\n        <span #canvasHost class=\"logo-3d-canvas\"></span>\n      } @else {\n        <svg viewBox=\"0 0 36 36\" width=\"36\" height=\"36\" fill=\"none\">\n          <polygon points=\"18,3 31,10.5 31,25.5 18,33 5,25.5 5,10.5\" stroke=\"#1e293b\" stroke-width=\"2\" fill=\"#2563eb\" fill-opacity=\"0.16\" />\n          <polygon points=\"18,9 26,18 18,27 10,18\" fill=\"#2563eb\" />\n        </svg>\n      }\n    </span>\n  `,\n  styles: `\n:host\n  display: inline-flex\n  align-items: center\n  justify-content: center\n  width: 38px\n  height: 38px\n  flex-shrink: 0\n\n.logo-3d-shell\n  display: inline-flex\n  align-items: center\n  justify-content: center\n  width: 38px\n  height: 38px\n\n.logo-3d-canvas\n  display: block\n  width: 38px\n  height: 38px\n  `,\n  changeDetection: ChangeDetectionStrategy.OnPush\n})\nexport class Logo3d {\n  readonly hovered = input<boolean>(false);\n  readonly webglUnavailable = signal<boolean>(false);\n\n  private readonly canvasHost = viewChild<ElementRef<HTMLElement>>('canvasHost');\n  private readonly destroyRef = inject(DestroyRef);\n\n  constructor() {\n    afterNextRender(() => {\n      this.initScene();\n    });\n  }\n\n  private initScene(): void {\n    const hostEl = this.canvasHost()?.nativeElement;\n    if (!hostEl) {\n      return;\n    }\n\n    const isSoftwareGl = (() => {\n      try {\n        const probe = document.createElement('canvas');\n        const gl = probe.getContext('webgl2');\n        if (!gl) {\n          return true;\n        }\n        const ext = gl.getExtension('WEBGL_debug_renderer_info');\n        const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;\n        const gpu = String(gl.getParameter(param) ?? '');\n        gl.getExtension('WEBGL_lose_context')?.loseContext();\n        return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);\n      } catch {\n        return true;\n      }\n    })();\n\n    let renderer: THREE.WebGLRenderer;\n    try {\n      renderer = this.createRenderer({\n        antialias: !isSoftwareGl,\n        alpha: true,\n        powerPreference: 'high-performance'\n      });\n    } catch {\n      this.webglUnavailable.set(true);\n      return;\n    }\n\n    const size = 38;\n    renderer.outputColorSpace = THREE.SRGBColorSpace;\n    renderer.toneMapping = THREE.ACESFilmicToneMapping;\n    renderer.toneMappingExposure = 1.15;\n    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));\n    renderer.setSize(size, size);\n    renderer.setClearColor(0x000000, 0);\n    renderer.domElement.style.display = 'block';\n    renderer.domElement.style.width = `${size}px`;\n    renderer.domElement.style.height = `${size}px`;\n    hostEl.appendChild(renderer.domElement);\n\n    const scene = new THREE.Scene();\n    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 20);\n    camera.position.set(0, 0.12, 3.6);\n    camera.lookAt(0, 0, 0);\n\n    // Procedural studio reflections for metallic & clearcoat materials\n    const envTarget = this.createEnvironmentTarget(renderer);\n    scene.environment = envTarget.texture;\n\n    // Warm/cool 3-point lighting rig\n    const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 1.1);\n    const keyLight = new THREE.DirectionalLight(0xfff7ed, 2.2);\n    keyLight.position.set(3, 4, 5);\n    const rimLight = new THREE.DirectionalLight(0x60a5fa, 1.4);\n    rimLight.position.set(-4, -2, -3);\n    scene.add(hemiLight, keyLight, rimLight);\n\n    // Composite 4-part architectural emblem (THREE.Group)\n    const emblemGroup = new THREE.Group();\n    scene.add(emblemGroup);\n\n    // 1. Primary silhouette: Beveled hexagonal frame (ExtrudeGeometry)\n    const hexOuter = new THREE.Shape();\n    const outerRadius = 0.88;\n    const innerRadius = 0.64;\n    for (let i = 0; i < 6; i++) {\n      const angle = (i / 6) * Math.PI * 2 + Math.PI / 6;\n      const x = Math.cos(angle) * outerRadius;\n      const y = Math.sin(angle) * outerRadius;\n      if (i === 0) {\n        hexOuter.moveTo(x, y);\n      } else {\n        hexOuter.lineTo(x, y);\n      }\n    }\n    hexOuter.closePath();\n\n    const hexHole = new THREE.Path();\n    for (let i = 0; i < 6; i++) {\n      const angle = (i / 6) * Math.PI * 2 + Math.PI / 6;\n      const x = Math.cos(angle) * innerRadius;\n      const y = Math.sin(angle) * innerRadius;\n      if (i === 0) {\n        hexHole.moveTo(x, y);\n      } else {\n        hexHole.lineTo(x, y);\n      }\n    }\n    hexHole.closePath();\n    hexOuter.holes.push(hexHole);\n\n    const frameGeo = new THREE.ExtrudeGeometry(hexOuter, {\n      depth: 0.16,\n      bevelEnabled: true,\n      bevelThickness: 0.045,\n      bevelSize: 0.04,\n      bevelSegments: 2\n    });\n    frameGeo.center();\n\n    const frameMat = new THREE.MeshStandardMaterial({\n      color: 0x1e293b,\n      metalness: 0.8,\n      roughness: 0.34\n    });\n    const frameMesh = new THREE.Mesh(frameGeo, frameMat);\n    emblemGroup.add(frameMesh);\n\n    // 2. Secondary core: Faceted cobalt octahedron with clearcoat\n    const coreGeo = new THREE.OctahedronGeometry(0.45, 0);\n    const coreMat = new THREE.MeshPhysicalMaterial({\n      color: 0x2563eb,\n      metalness: 0.32,\n      roughness: 0.12,\n      clearcoat: 1.0,\n      clearcoatRoughness: 0.08\n    });\n    const coreMesh = new THREE.Mesh(coreGeo, coreMat);\n    emblemGroup.add(coreMesh);\n\n    // 3. Accent detail: Technical wireframe highlight on core facets\n    const edgesGeo = new THREE.EdgesGeometry(coreGeo);\n    const edgesMat = new THREE.LineBasicMaterial({\n      color: 0x93c5fd,\n      transparent: true,\n      opacity: 0.72\n    });\n    const coreEdges = new THREE.LineSegments(edgesGeo, edgesMat);\n    coreEdges.scale.setScalar(1.02);\n    coreMesh.add(coreEdges);\n\n    // 4. Accent detail: Brushed silver-blue orbital bezel ring\n    const ringGeo = new THREE.TorusGeometry(0.98, 0.036, 12, 48);\n    const ringMat = new THREE.MeshStandardMaterial({\n      color: 0xcbd5e1,\n      metalness: 0.92,\n      roughness: 0.16\n    });\n    const ringMesh = new THREE.Mesh(ringGeo, ringMat);\n    ringMesh.rotation.set(Math.PI * 0.34, Math.PI * 0.14, 0);\n    emblemGroup.add(ringMesh);\n\n    if (!isSoftwareGl) {\n      renderer.compile(scene, camera);\n    }\n\n    const prefersReducedMotion =\n      typeof window !== 'undefined' &&\n      window.matchMedia('(prefers-reduced-motion: reduce)').matches;\n\n    let frameId = 0;\n    let disposed = false;\n    let lastTime = performance.now();\n    let spinSpeed = 0.42;\n    let currentScale = 1;\n\n    const afterDraw = (cb: () => void) => {\n      const gl = renderer.getContext() as WebGL2RenderingContext | null;\n      if (!gl || typeof gl.fenceSync !== 'function') {\n        frameId = window.setTimeout(cb, 80);\n        return;\n      }\n      const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);\n      gl.flush();\n      const poll = () => {\n        if (disposed) {\n          if (sync) {\n            gl.deleteSync(sync);\n          }\n          return;\n        }\n        const state = sync ? gl.getSyncParameter(sync, gl.SYNC_STATUS) : gl.SIGNALED;\n        if (state === gl.UNSIGNALED) {\n          frameId = window.setTimeout(poll, 5);\n        } else {\n          if (sync) {\n            gl.deleteSync(sync);\n          }\n          frameId = window.setTimeout(cb, 80);\n        }\n      };\n      frameId = window.setTimeout(poll, 5);\n    };\n\n    const renderFrame = (now: number) => {\n      if (disposed) {\n        return;\n      }\n      const delta = Math.min((now - lastTime) / 1000, 0.1);\n      lastTime = now;\n\n      const isHovered = this.hovered();\n      spinSpeed = THREE.MathUtils.damp(spinSpeed, isHovered ? 1.55 : 0.42, 6, delta);\n      currentScale = THREE.MathUtils.damp(currentScale, isHovered ? 1.07 : 1.0, 8, delta);\n\n      emblemGroup.rotation.y += delta * spinSpeed;\n      emblemGroup.rotation.x = Math.sin(now * 0.0008) * 0.16;\n      emblemGroup.scale.setScalar(currentScale);\n\n      coreMesh.rotation.y -= delta * (spinSpeed * 0.65);\n      coreMesh.rotation.z += delta * 0.25;\n      ringMesh.rotation.z -= delta * 0.3;\n\n      renderer.render(scene, camera);\n    };\n\n    const tick = () => {\n      if (disposed) {\n        return;\n      }\n      renderFrame(performance.now());\n      if (isSoftwareGl) {\n        afterDraw(tick);\n      } else {\n        frameId = requestAnimationFrame(tick);\n      }\n    };\n\n    if (prefersReducedMotion) {\n      emblemGroup.rotation.set(0.18, 0.45, 0);\n      renderer.render(scene, camera);\n    } else {\n      tick();\n    }\n\n    this.destroyRef.onDestroy(() => {\n      disposed = true;\n      cancelAnimationFrame(frameId);\n      clearTimeout(frameId);\n      frameGeo.dispose();\n      frameMat.dispose();\n      coreGeo.dispose();\n      coreMat.dispose();\n      edgesGeo.dispose();\n      edgesMat.dispose();\n      ringGeo.dispose();\n      ringMat.dispose();\n      envTarget.dispose();\n      renderer.dispose();\n      if (renderer.domElement.parentNode) {\n        renderer.domElement.parentNode.removeChild(renderer.domElement);\n      }\n    });\n  }\n\n  protected createRenderer(options: THREE.WebGLRendererParameters): THREE.WebGLRenderer {\n    return new THREE.WebGLRenderer(options);\n  }\n\n  protected createEnvironmentTarget(renderer: THREE.WebGLRenderer): THREE.WebGLRenderTarget {\n    const pmremGenerator = new THREE.PMREMGenerator(renderer);\n    const envTarget = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);\n    pmremGenerator.dispose();\n    return envTarget;\n  }\n}\n"],"file":"/chunk-XWO7G2H2.js"}

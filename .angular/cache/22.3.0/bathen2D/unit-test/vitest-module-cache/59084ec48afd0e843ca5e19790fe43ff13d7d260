@@ -1,0 +1,172 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-DBNLM7BB.js", {"importedNames":["IntroductionComponent"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-CGZBV6BD.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["provideRouter"]});
+
+
+
+// src/app/introduction/introduction.component.spec.ts
+
+
+describe("IntroductionComponent", () => {
+  beforeEach(async () => {
+    await __vite_ssr_import_2__.TestBed.configureTestingModule({
+      imports: [__vite_ssr_import_0__.IntroductionComponent],
+      providers: [(0,__vite_ssr_import_3__.provideRouter)([])]
+    }).compileComponents();
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+  it("renders hero section and all four portfolio case studies by default", () => {
+    const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.IntroductionComponent));
+    fixture.detectChanges();
+    const comp = fixture.componentInstance;
+    const el = fixture.nativeElement;
+    expect(comp.activeFilter()).toBe("all");
+    expect(comp.filteredProjects().length).toBe(4);
+    expect(el.querySelector(".hero-title")?.textContent).toContain("Ben Bathen");
+    expect(el.querySelectorAll(".case-spread").length).toBe(4);
+  });
+  it("filters case studies via UI filter tab buttons and resets back to All Work", () => {
+    const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.IntroductionComponent));
+    fixture.detectChanges();
+    const comp = fixture.componentInstance;
+    const filterButtons = fixture.nativeElement.querySelectorAll(
+      ".filter-bar .filter-btn"
+    );
+    filterButtons[2].click();
+    fixture.detectChanges();
+    expect(comp.filteredProjects().map((p) => p.id)).toEqual(["google"]);
+    expect(fixture.nativeElement.querySelectorAll(".case-spread").length).toBe(1);
+    filterButtons[0].click();
+    fixture.detectChanges();
+    expect(comp.filteredProjects().length).toBe(4);
+  });
+  it("applies Ockham razor curation and toggles full plates via the UI button", () => {
+    const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.IntroductionComponent));
+    fixture.detectChanges();
+    const comp = fixture.componentInstance;
+    const halliburton = comp.projects.find((p) => p.id === "halliburton");
+    const its = comp.projects.find((p) => p.id === "its");
+    expect(comp.hasHiddenPlates(halliburton)).toBe(false);
+    expect(comp.visibleImages(halliburton).length).toBe(3);
+    expect(comp.hasHiddenPlates(its)).toBe(true);
+    expect(comp.visibleImages(its).length).toBe(4);
+    const toggleBtn = fixture.nativeElement.querySelector(".curate-toggle");
+    expect(toggleBtn.textContent).toContain("Show all 9 plates");
+    toggleBtn.click();
+    fixture.detectChanges();
+    expect(comp.isProjectExpanded("its")).toBe(true);
+    expect(comp.visibleImages(its).length).toBe(9);
+    expect(toggleBtn.textContent).toContain("Show curated 4");
+    toggleBtn.click();
+    fixture.detectChanges();
+    expect(comp.isProjectExpanded("its")).toBe(false);
+    expect(comp.visibleImages(its).length).toBe(4);
+  });
+  it("formats single-digit and double-digit figure numbers", () => {
+    const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.IntroductionComponent));
+    const comp = fixture.componentInstance;
+    expect(comp.formatFigure(0)).toBe("Fig. 01");
+    expect(comp.formatFigure(8)).toBe("Fig. 09");
+    expect(comp.formatFigure(9)).toBe("Fig. 10");
+  });
+  it("scrolls to #selected-work when Explore Selected Work button is clicked and handles missing element", () => {
+    const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.IntroductionComponent));
+    fixture.detectChanges();
+    const workSection = fixture.nativeElement.querySelector("#selected-work");
+    workSection.scrollIntoView = vi.fn();
+    const getByIdSpy = vi.spyOn(document, "getElementById").mockReturnValue(workSection);
+    const ctaButton = fixture.nativeElement.querySelector(
+      ".hero-actions .btn-primary"
+    );
+    ctaButton.click();
+    expect(workSection.scrollIntoView).toHaveBeenCalledWith({
+      behavior: "smooth",
+      block: "start"
+    });
+    getByIdSpy.mockReturnValue(null);
+    expect(() => fixture.componentInstance.scrollToWork()).not.toThrow();
+  });
+  it("handles DOM image error events on portrait, client logos, and gallery tiles", () => {
+    const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.IntroductionComponent));
+    fixture.detectChanges();
+    const el = fixture.nativeElement;
+    const portraitImg = el.querySelector(".portrait-img");
+    const clientLogo = el.querySelector(".client-logo");
+    const tileImg = el.querySelector(".tile-img");
+    portraitImg.dispatchEvent(new Event("error"));
+    clientLogo.dispatchEvent(new Event("error"));
+    tileImg.dispatchEvent(new Event("error"));
+    fixture.detectChanges();
+    const comp = fixture.componentInstance;
+    expect(comp.hasImageFailed("assets/images/Ben_Bathen.jpg")).toBe(true);
+    expect(comp.hasImageFailed(comp.projects[0].logoSrc)).toBe(true);
+    expect(comp.hasImageFailed(comp.projects[0].images[0].src)).toBe(true);
+    expect(el.querySelectorAll(".media-fallback").length).toBeGreaterThanOrEqual(2);
+  });
+  it("opens lightbox via plate tile click, navigates via Prev/Next/thumbs/keys, and closes via button or backdrop", () => {
+    const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.IntroductionComponent));
+    fixture.detectChanges();
+    const comp = fixture.componentInstance;
+    const el = fixture.nativeElement;
+    expect(comp.currentModalImage()).toBeNull();
+    comp.stepImage(1);
+    comp.handleKeydown(new KeyboardEvent("keydown", { key: "ArrowRight" }));
+    expect(comp.modalVisible()).toBe(false);
+    comp.setFilter("its");
+    fixture.detectChanges();
+    const firstTile = el.querySelector(".media-tile");
+    firstTile.click();
+    fixture.detectChanges();
+    expect(comp.modalVisible()).toBe(true);
+    expect(comp.activeProject()?.id).toBe("its");
+    expect(comp.activeImageIndex()).toBe(0);
+    const dialog = el.querySelector(".lightbox-dialog");
+    dialog.click();
+    fixture.detectChanges();
+    expect(comp.modalVisible()).toBe(true);
+    const prevBtn = el.querySelector('button[aria-label="Previous image"]');
+    const nextBtn = el.querySelector('button[aria-label="Next image"]');
+    nextBtn.click();
+    fixture.detectChanges();
+    expect(comp.activeImageIndex()).toBe(1);
+    prevBtn.click();
+    fixture.detectChanges();
+    expect(comp.activeImageIndex()).toBe(0);
+    const thumbs = el.querySelectorAll(".lightbox-thumb");
+    expect(thumbs.length).toBe(9);
+    thumbs[4].click();
+    fixture.detectChanges();
+    expect(comp.activeImageIndex()).toBe(4);
+    comp.selectModalImage(0);
+    expect(comp.activeImageIndex()).toBe(0);
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft" }));
+    expect(comp.activeImageIndex()).toBe(8);
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight" }));
+    expect(comp.activeImageIndex()).toBe(0);
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
+    expect(comp.modalVisible()).toBe(true);
+    const closeBtn = el.querySelector(".lightbox-close");
+    closeBtn.click();
+    fixture.detectChanges();
+    expect(comp.modalVisible()).toBe(false);
+    firstTile.click();
+    fixture.detectChanges();
+    const backdrop = el.querySelector(".lightbox-backdrop");
+    backdrop.click();
+    fixture.detectChanges();
+    expect(comp.modalVisible()).toBe(false);
+    firstTile.click();
+    fixture.detectChanges();
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    fixture.detectChanges();
+    expect(comp.modalVisible()).toBe(false);
+  });
+});
+//# debugId=385454a1-7938-5fc3-9fa2-be7be0e9a2a0
+//# sourceMappingURL=spec-app-introduction-introduction.component.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIi9hcHAvYXBwbGV0L3NwZWMtYXBwLWludHJvZHVjdGlvbi1pbnRyb2R1Y3Rpb24uY29tcG9uZW50LmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiXSxbXSxbIjciLCI4IiwiOSIsIjEwIl0se30sIi9jaHVuay1EQk5MTTdCQi5qcyIsIi9jaHVuay1DR1pCVjZCRC5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi90ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvcm91dGVyL2Zlc20yMDIyL3JvdXRlci5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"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","names":[],"ignoreList":[],"sources":["src/app/introduction/introduction.component.spec.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { provideRouter } from '@angular/router';\nimport { IntroductionComponent } from './introduction.component';\n\ndescribe('IntroductionComponent', () => {\n  beforeEach(async () => {\n    await TestBed.configureTestingModule({\n      imports: [IntroductionComponent],\n      providers: [provideRouter([])]\n    }).compileComponents();\n  });\n\n  afterEach(() => {\n    vi.restoreAllMocks();\n  });\n\n  it('renders hero section and all four portfolio case studies by default', () => {\n    const fixture = TestBed.createComponent(IntroductionComponent);\n    fixture.detectChanges();\n\n    const comp = fixture.componentInstance;\n    const el: HTMLElement = fixture.nativeElement;\n\n    expect(comp.activeFilter()).toBe('all');\n    expect(comp.filteredProjects().length).toBe(4);\n    expect(el.querySelector('.hero-title')?.textContent).toContain('Ben Bathen');\n    expect(el.querySelectorAll('.case-spread').length).toBe(4);\n  });\n\n  it('filters case studies via UI filter tab buttons and resets back to All Work', () => {\n    const fixture = TestBed.createComponent(IntroductionComponent);\n    fixture.detectChanges();\n\n    const comp = fixture.componentInstance;\n    const filterButtons = fixture.nativeElement.querySelectorAll(\n      '.filter-bar .filter-btn'\n    ) as NodeListOf<HTMLButtonElement>;\n\n    // Click Google filter tab (index 2: All Work, Halliburton, Google)\n    filterButtons[2].click();\n    fixture.detectChanges();\n    expect(comp.filteredProjects().map((p) => p.id)).toEqual(['google']);\n    expect(fixture.nativeElement.querySelectorAll('.case-spread').length).toBe(1);\n\n    // Click All Work tab (index 0)\n    filterButtons[0].click();\n    fixture.detectChanges();\n    expect(comp.filteredProjects().length).toBe(4);\n  });\n\n  it('applies Ockham razor curation and toggles full plates via the UI button', () => {\n    const fixture = TestBed.createComponent(IntroductionComponent);\n    fixture.detectChanges();\n\n    const comp = fixture.componentInstance;\n    const halliburton = comp.projects.find((p) => p.id === 'halliburton')!;\n    const its = comp.projects.find((p) => p.id === 'its')!;\n\n    expect(comp.hasHiddenPlates(halliburton)).toBe(false);\n    expect(comp.visibleImages(halliburton).length).toBe(3);\n    expect(comp.hasHiddenPlates(its)).toBe(true);\n    expect(comp.visibleImages(its).length).toBe(4);\n\n    // Click the first curate toggle button (ITS Logistics)\n    const toggleBtn = fixture.nativeElement.querySelector('.curate-toggle') as HTMLButtonElement;\n    expect(toggleBtn.textContent).toContain('Show all 9 plates');\n\n    toggleBtn.click();\n    fixture.detectChanges();\n    expect(comp.isProjectExpanded('its')).toBe(true);\n    expect(comp.visibleImages(its).length).toBe(9);\n    expect(toggleBtn.textContent).toContain('Show curated 4');\n\n    toggleBtn.click();\n    fixture.detectChanges();\n    expect(comp.isProjectExpanded('its')).toBe(false);\n    expect(comp.visibleImages(its).length).toBe(4);\n  });\n\n  it('formats single-digit and double-digit figure numbers', () => {\n    const fixture = TestBed.createComponent(IntroductionComponent);\n    const comp = fixture.componentInstance;\n\n    expect(comp.formatFigure(0)).toBe('Fig. 01');\n    expect(comp.formatFigure(8)).toBe('Fig. 09');\n    expect(comp.formatFigure(9)).toBe('Fig. 10');\n  });\n\n  it('scrolls to #selected-work when Explore Selected Work button is clicked and handles missing element', () => {\n    const fixture = TestBed.createComponent(IntroductionComponent);\n    fixture.detectChanges();\n\n    const workSection = fixture.nativeElement.querySelector('#selected-work') as HTMLElement;\n    workSection.scrollIntoView = vi.fn();\n\n    const getByIdSpy = vi.spyOn(document, 'getElementById').mockReturnValue(workSection);\n    const ctaButton = fixture.nativeElement.querySelector(\n      '.hero-actions .btn-primary'\n    ) as HTMLButtonElement;\n    ctaButton.click();\n\n    expect(workSection.scrollIntoView).toHaveBeenCalledWith({\n      behavior: 'smooth',\n      block: 'start'\n    });\n\n    getByIdSpy.mockReturnValue(null);\n    expect(() => fixture.componentInstance.scrollToWork()).not.toThrow();\n  });\n\n  it('handles DOM image error events on portrait, client logos, and gallery tiles', () => {\n    const fixture = TestBed.createComponent(IntroductionComponent);\n    fixture.detectChanges();\n\n    const el: HTMLElement = fixture.nativeElement;\n    const portraitImg = el.querySelector('.portrait-img') as HTMLImageElement;\n    const clientLogo = el.querySelector('.client-logo') as HTMLImageElement;\n    const tileImg = el.querySelector('.tile-img') as HTMLImageElement;\n\n    portraitImg.dispatchEvent(new Event('error'));\n    clientLogo.dispatchEvent(new Event('error'));\n    tileImg.dispatchEvent(new Event('error'));\n    fixture.detectChanges();\n\n    const comp = fixture.componentInstance;\n    expect(comp.hasImageFailed('assets/images/Ben_Bathen.jpg')).toBe(true);\n    expect(comp.hasImageFailed(comp.projects[0].logoSrc)).toBe(true);\n    expect(comp.hasImageFailed(comp.projects[0].images[0].src)).toBe(true);\n    expect(el.querySelectorAll('.media-fallback').length).toBeGreaterThanOrEqual(2);\n  });\n\n  it('opens lightbox via plate tile click, navigates via Prev/Next/thumbs/keys, and closes via button or backdrop', () => {\n    const fixture = TestBed.createComponent(IntroductionComponent);\n    fixture.detectChanges();\n\n    const comp = fixture.componentInstance;\n    const el: HTMLElement = fixture.nativeElement;\n\n    // No-op when modal is closed\n    expect(comp.currentModalImage()).toBeNull();\n    comp.stepImage(1);\n    comp.handleKeydown(new KeyboardEvent('keydown', { key: 'ArrowRight' }));\n    expect(comp.modalVisible()).toBe(false);\n\n    // Open ITS Logistics (9 images) via DOM tile click to test single & double-digit thumb formatting\n    comp.setFilter('its');\n    fixture.detectChanges();\n    const firstTile = el.querySelector('.media-tile') as HTMLButtonElement;\n    firstTile.click();\n    fixture.detectChanges();\n\n    expect(comp.modalVisible()).toBe(true);\n    expect(comp.activeProject()?.id).toBe('its');\n    expect(comp.activeImageIndex()).toBe(0);\n\n    // Click inside dialog should not close modal\n    const dialog = el.querySelector('.lightbox-dialog') as HTMLElement;\n    dialog.click();\n    fixture.detectChanges();\n    expect(comp.modalVisible()).toBe(true);\n\n    // Click Next and Prev buttons in lightbox topbar\n    const prevBtn = el.querySelector('button[aria-label=\"Previous image\"]') as HTMLButtonElement;\n    const nextBtn = el.querySelector('button[aria-label=\"Next image\"]') as HTMLButtonElement;\n\n    nextBtn.click();\n    fixture.detectChanges();\n    expect(comp.activeImageIndex()).toBe(1);\n\n    prevBtn.click();\n    fixture.detectChanges();\n    expect(comp.activeImageIndex()).toBe(0);\n\n    // Click thumbnail button in strip\n    const thumbs = el.querySelectorAll('.lightbox-thumb') as NodeListOf<HTMLButtonElement>;\n    expect(thumbs.length).toBe(9);\n    thumbs[4].click();\n    fixture.detectChanges();\n    expect(comp.activeImageIndex()).toBe(4);\n\n    // Direct call without event\n    comp.selectModalImage(0);\n    expect(comp.activeImageIndex()).toBe(0);\n\n    // Keyboard navigation\n    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' }));\n    expect(comp.activeImageIndex()).toBe(8);\n\n    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));\n    expect(comp.activeImageIndex()).toBe(0);\n\n    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));\n    expect(comp.modalVisible()).toBe(true);\n\n    // Close via Close button\n    const closeBtn = el.querySelector('.lightbox-close') as HTMLButtonElement;\n    closeBtn.click();\n    fixture.detectChanges();\n    expect(comp.modalVisible()).toBe(false);\n\n    // Reopen and close via backdrop click\n    firstTile.click();\n    fixture.detectChanges();\n    const backdrop = el.querySelector('.lightbox-backdrop') as HTMLElement;\n    backdrop.click();\n    fixture.detectChanges();\n    expect(comp.modalVisible()).toBe(false);\n\n    // Reopen and close via Escape key\n    firstTile.click();\n    fixture.detectChanges();\n    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));\n    fixture.detectChanges();\n    expect(comp.modalVisible()).toBe(false);\n  });\n});\n"],"file":"/spec-app-introduction-introduction.component.js"}

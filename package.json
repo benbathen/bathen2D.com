@@ -6,7 +6,8 @@
     "dev": "ng serve --host 0.0.0.0 --port 3000",
     "start": "ng serve --host 0.0.0.0 --port 3000",
     "build": "ng build",
-    "watch": "ng build --watch --configuration development"
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test --watch=false"
   },
   "private": true,
   "dependencies": {
@@ -26,6 +27,9 @@
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.2",
     "@types/node": "^22.15.0",
-    "typescript": "~6.0.3"
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.0.1",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
   }
 }

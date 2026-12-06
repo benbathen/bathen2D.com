@@ -1,0 +1,147 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-WDDUD6CW.js", {"importedNames":["BannerComponent"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-XWO7G2H2.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-CGZBV6BD.js");
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["provideRouter","Router"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectionStrategy","Component"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["RouterLink","RouterOutlet"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["provideBrowserGlobalErrorListeners"]});
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["provideRouter","withHashLocation","withInMemoryScrolling"]});
+
+
+
+
+// src/app/app.component.spec.ts
+
+
+
+// src/app/app.component.ts
+
+
+
+var AppComponent = class _AppComponent {
+  title = "bathen2D";
+  static \u0275fac = function AppComponent_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _AppComponent)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_7__.\u0275\u0275defineComponent({ type: _AppComponent, selectors: [["app-root"]], decls: 17, vars: 0, consts: [[1, "site-shell"], [1, "site-main"], [1, "site-footer"], [1, "container", "footer-inner"], ["aria-label", "Footer navigation", 1, "footer-links"], ["routerLink", "/introduction"], ["routerLink", "/resume"], ["href", "https://www.bathen3d.com", "target", "_blank", "rel", "noopener noreferrer"], ["href", "mailto:benbathen274@gmail.com"]], template: function AppComponent_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_7__.\u0275\u0275elementStart(0, "div", 0);
+      __vite_ssr_import_7__.\u0275\u0275element(1, "banner");
+      __vite_ssr_import_7__.\u0275\u0275elementStart(2, "main", 1);
+      __vite_ssr_import_7__.\u0275\u0275element(3, "router-outlet");
+      __vite_ssr_import_7__.\u0275\u0275elementEnd();
+      __vite_ssr_import_7__.\u0275\u0275elementStart(4, "footer", 2)(5, "div", 3)(6, "span");
+      __vite_ssr_import_7__.\u0275\u0275text(7, "Ben Bathen \xB7 Front-End & 3D WebGL Developer");
+      __vite_ssr_import_7__.\u0275\u0275elementEnd();
+      __vite_ssr_import_7__.\u0275\u0275elementStart(8, "nav", 4)(9, "a", 5);
+      __vite_ssr_import_7__.\u0275\u0275text(10, "Portfolio");
+      __vite_ssr_import_7__.\u0275\u0275elementEnd();
+      __vite_ssr_import_7__.\u0275\u0275elementStart(11, "a", 6);
+      __vite_ssr_import_7__.\u0275\u0275text(12, "Resume");
+      __vite_ssr_import_7__.\u0275\u0275elementEnd();
+      __vite_ssr_import_7__.\u0275\u0275elementStart(13, "a", 7);
+      __vite_ssr_import_7__.\u0275\u0275text(14, "bathen3d.com");
+      __vite_ssr_import_7__.\u0275\u0275elementEnd();
+      __vite_ssr_import_7__.\u0275\u0275elementStart(15, "a", 8);
+      __vite_ssr_import_7__.\u0275\u0275text(16, "benbathen274@gmail.com");
+      __vite_ssr_import_7__.\u0275\u0275elementEnd()()()()();
+    }
+  }, dependencies: [__vite_ssr_import_6__.RouterOutlet, __vite_ssr_import_6__.RouterLink, __vite_ssr_import_0__.BannerComponent], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_7__.\u0275setClassMetadata(AppComponent, [{
+    type: __vite_ssr_import_5__.Component,
+    args: [{ selector: "app-root", imports: [__vite_ssr_import_6__.RouterOutlet, __vite_ssr_import_6__.RouterLink, __vite_ssr_import_0__.BannerComponent], changeDetection: __vite_ssr_import_5__.ChangeDetectionStrategy.OnPush, template: '<div class="site-shell">\n  <banner></banner>\n  <main class="site-main">\n    <router-outlet></router-outlet>\n  </main>\n  <footer class="site-footer">\n    <div class="container footer-inner">\n      <span>Ben Bathen &middot; Front-End &amp; 3D WebGL Developer</span>\n      <nav class="footer-links" aria-label="Footer navigation">\n        <a routerLink="/introduction">Portfolio</a>\n        <a routerLink="/resume">Resume</a>\n        <a href="https://www.bathen3d.com" target="_blank" rel="noopener noreferrer">bathen3d.com</a>\n        <a href="mailto:benbathen274@gmail.com">benbathen274@gmail.com</a>\n      </nav>\n    </div>\n  </footer>\n</div>\n', styles: ["/* src/app/app.component.sass */\n"] }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_7__.\u0275setClassDebugInfo(AppComponent, { className: "AppComponent", filePath: "src/app/app.component.ts", lineNumber: 12 });
+})();
+
+// src/app/app.config.ts
+
+
+
+// src/app/app.routes.ts
+var routes = [
+  { path: "", redirectTo: "introduction", pathMatch: "full" },
+  {
+    path: "introduction",
+    loadComponent: () => __vite_ssr_dynamic_import__("/chunk-L2CI5UVP.js").then((m) => m.IntroductionComponent)
+  },
+  {
+    path: "resume",
+    loadComponent: () => __vite_ssr_dynamic_import__("/chunk-RE4IMZCX.js").then((m) => m.ResumeComponent)
+  },
+  { path: "**", redirectTo: "introduction" }
+];
+
+// src/app/app.config.ts
+var appConfig = {
+  providers: [
+    (0,__vite_ssr_import_8__.provideBrowserGlobalErrorListeners)(),
+    (0,__vite_ssr_import_9__.provideRouter)(
+      routes,
+      (0,__vite_ssr_import_9__.withHashLocation)(),
+      (0,__vite_ssr_import_9__.withInMemoryScrolling)({
+        scrollPositionRestoration: "enabled",
+        anchorScrolling: "enabled"
+      })
+    )
+  ]
+};
+
+// src/app/app.component.spec.ts
+describe("AppComponent & Routing", () => {
+  beforeEach(async () => {
+    await __vite_ssr_import_3__.TestBed.configureTestingModule({
+      imports: [AppComponent],
+      providers: [(0,__vite_ssr_import_4__.provideRouter)(routes)]
+    }).compileComponents();
+  });
+  it("creates the app shell with banner, main outlet, and footer links", () => {
+    const fixture = __vite_ssr_import_3__.TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const comp = fixture.componentInstance;
+    const el = fixture.nativeElement;
+    expect(comp).toBeTruthy();
+    expect(comp.title).toBe("bathen2D");
+    expect(el.querySelector("banner")).toBeTruthy();
+    expect(el.querySelector("main.site-main router-outlet")).toBeTruthy();
+    const footerLinks = Array.from(el.querySelectorAll(".footer-links a")).map(
+      (a) => a.textContent?.trim()
+    );
+    expect(footerLinks).toEqual([
+      "Portfolio",
+      "Resume",
+      "bathen3d.com",
+      "benbathen274@gmail.com"
+    ]);
+  });
+  it("navigates across default, introduction, resume, and wildcard routes", async () => {
+    const fixture = __vite_ssr_import_3__.TestBed.createComponent(AppComponent);
+    const router = __vite_ssr_import_3__.TestBed.inject((0,__vite_ssr_import_4__.Router));
+    await router.navigateByUrl("/");
+    fixture.detectChanges();
+    expect(router.url).toBe("/introduction");
+    expect(fixture.nativeElement.querySelector("app-introduction")).toBeTruthy();
+    await router.navigateByUrl("/resume");
+    fixture.detectChanges();
+    expect(router.url).toBe("/resume");
+    expect(fixture.nativeElement.querySelector("app-resume")).toBeTruthy();
+    await router.navigateByUrl("/non-existent-route");
+    fixture.detectChanges();
+    expect(router.url).toBe("/introduction");
+  });
+  it("exports application config with router and global error listener providers", () => {
+    expect(appConfig.providers).toBeDefined();
+    expect(appConfig.providers.length).toBeGreaterThanOrEqual(2);
+  });
+});
+//# debugId=bcecb193-9097-5e84-8c35-410d6097d7d5
+//# sourceMappingURL=spec-app-app.component.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIi9hcHAvYXBwbGV0L3NwZWMtYXBwLWFwcC5jb21wb25lbnQuanMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiXSxbIjEzIiwiMTQiXSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiLCIxMiIsIjEzIiwiMTQiXSx7fSwiL2NodW5rLVdERFVENkNXLmpzIiwiL2NodW5rLVhXTzdHMkgyLmpzIiwiL2NodW5rLUNHWkJWNkJELmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3Rlc3RpbmcubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9yb3V0ZXIvZmVzbTIwMjIvcm91dGVyLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9jaHVuay1MMkNJNVVWUC5qcyIsIi9jaHVuay1SRTRJTVpDWC5qcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":["provideRouter"],"ignoreList":[],"sources":["src/app/app.component.spec.ts","src/app/app.component.ts","src/app/app.config.ts","src/app/app.component.html","src/app/app.routes.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { provideRouter, Router } from '@angular/router';\nimport { AppComponent } from './app.component';\nimport { appConfig } from './app.config';\nimport { routes } from './app.routes';\n\ndescribe('AppComponent & Routing', () => {\n  beforeEach(async () => {\n    await TestBed.configureTestingModule({\n      imports: [AppComponent],\n      providers: [provideRouter(routes)]\n    }).compileComponents();\n  });\n\n  it('creates the app shell with banner, main outlet, and footer links', () => {\n    const fixture = TestBed.createComponent(AppComponent);\n    fixture.detectChanges();\n\n    const comp = fixture.componentInstance;\n    const el: HTMLElement = fixture.nativeElement;\n\n    expect(comp).toBeTruthy();\n    expect(comp.title).toBe('bathen2D');\n    expect(el.querySelector('banner')).toBeTruthy();\n    expect(el.querySelector('main.site-main router-outlet')).toBeTruthy();\n\n    const footerLinks = Array.from(el.querySelectorAll('.footer-links a')).map((a) =>\n      a.textContent?.trim()\n    );\n    expect(footerLinks).toEqual([\n      'Portfolio',\n      'Resume',\n      'bathen3d.com',\n      'benbathen274@gmail.com'\n    ]);\n  });\n\n  it('navigates across default, introduction, resume, and wildcard routes', async () => {\n    const fixture = TestBed.createComponent(AppComponent);\n    const router = TestBed.inject(Router);\n\n    await router.navigateByUrl('/');\n    fixture.detectChanges();\n    expect(router.url).toBe('/introduction');\n    expect(fixture.nativeElement.querySelector('app-introduction')).toBeTruthy();\n\n    await router.navigateByUrl('/resume');\n    fixture.detectChanges();\n    expect(router.url).toBe('/resume');\n    expect(fixture.nativeElement.querySelector('app-resume')).toBeTruthy();\n\n    await router.navigateByUrl('/non-existent-route');\n    fixture.detectChanges();\n    expect(router.url).toBe('/introduction');\n  });\n\n  it('exports application config with router and global error listener providers', () => {\n    expect(appConfig.providers).toBeDefined();\n    expect(appConfig.providers.length).toBeGreaterThanOrEqual(2);\n  });\n});\n","import { ChangeDetectionStrategy, Component } from '@angular/core';\nimport { RouterLink, RouterOutlet } from '@angular/router';\nimport { BannerComponent } from './banner/banner.component';\n\n@Component({\n  selector: 'app-root',\n  imports: [RouterOutlet, RouterLink, BannerComponent],\n  templateUrl: './app.component.html',\n  styleUrl: './app.component.sass',\n  changeDetection: ChangeDetectionStrategy.OnPush\n})\nexport class AppComponent {\n  readonly title = 'bathen2D';\n}\n","import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';\nimport { provideRouter, withHashLocation, withInMemoryScrolling } from '@angular/router';\nimport { routes } from './app.routes';\n\nexport const appConfig: ApplicationConfig = {\n  providers: [\n    provideBrowserGlobalErrorListeners(),\n    provideRouter(\n      routes,\n      withHashLocation(),\n      withInMemoryScrolling({\n        scrollPositionRestoration: 'enabled',\n        anchorScrolling: 'enabled'\n      })\n    )\n  ]\n};\n","<div class=\"site-shell\">\n  <banner></banner>\n  <main class=\"site-main\">\n    <router-outlet></router-outlet>\n  </main>\n  <footer class=\"site-footer\">\n    <div class=\"container footer-inner\">\n      <span>Ben Bathen &middot; Front-End &amp; 3D WebGL Developer</span>\n      <nav class=\"footer-links\" aria-label=\"Footer navigation\">\n        <a routerLink=\"/introduction\">Portfolio</a>\n        <a routerLink=\"/resume\">Resume</a>\n        <a href=\"https://www.bathen3d.com\" target=\"_blank\" rel=\"noopener noreferrer\">bathen3d.com</a>\n        <a href=\"mailto:benbathen274@gmail.com\">benbathen274@gmail.com</a>\n      </nav>\n    </div>\n  </footer>\n</div>\n","import { Routes } from '@angular/router';\n\nexport const routes: Routes = [\n  { path: '', redirectTo: 'introduction', pathMatch: 'full' },\n  {\n    path: 'introduction',\n    loadComponent: () =>\n      import('./introduction/introduction.component').then((m) => m.IntroductionComponent)\n  },\n  {\n    path: 'resume',\n    loadComponent: () =>\n      import('./resume/resume.component').then((m) => m.ResumeComponent)\n  },\n  { path: '**', redirectTo: 'introduction' }\n];\n"],"file":"/spec-app-app.component.js"}

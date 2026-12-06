@@ -1,0 +1,5 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/spec-app-logo-3d-logo-3d.js");
+
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIi9hcHAvYXBwbGV0L3NyYy9hcHAvbG9nby0zZC9sb2dvLTNkLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3Il0sW10sWyI3Il0se30sIi9zcGVjLWFwcC1sb2dvLTNkLWxvZ28tM2QuanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA","names":[],"ignoreList":[],"sources":["logo-3d.spec.ts"],"sourcesContent":["import \"./spec-app-logo-3d-logo-3d.js\";"],"file":"/src/app/logo-3d/logo-3d.spec.ts"}

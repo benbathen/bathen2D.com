@@ -1,0 +1,60 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-D6VQVYS2.js", {"importedNames":["ResumeComponent"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-CGZBV6BD.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["provideRouter"]});
+
+
+
+// src/app/resume/resume.component.spec.ts
+
+
+describe("ResumeComponent", () => {
+  beforeEach(async () => {
+    await __vite_ssr_import_2__.TestBed.configureTestingModule({
+      imports: [__vite_ssr_import_0__.ResumeComponent],
+      providers: [(0,__vite_ssr_import_3__.provideRouter)([])]
+    }).compileComponents();
+  });
+  it("renders Benjamin Bathen contact info and PDF download action", () => {
+    const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.ResumeComponent));
+    fixture.detectChanges();
+    const el = fixture.nativeElement;
+    expect(el.querySelector(".resume-name")?.textContent?.trim()).toBe("Benjamin Bathen");
+    expect(el.querySelector('a[href="tel:+16694009351"]')).toBeTruthy();
+    expect(el.querySelector('a[href="mailto:benbathen274@gmail.com"]')).toBeTruthy();
+    const downloadLink = el.querySelector("a.btn-primary");
+    expect(downloadLink?.getAttribute("href")).toBe("assets/Ben_Bathen_Resume_FrontEnd.pdf");
+    expect(downloadLink?.getAttribute("download")).toBe("Ben_Bathen_Resume_FrontEnd.pdf");
+  });
+  it("includes prescriptionscreen.com external link and all key resume sections", () => {
+    const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.ResumeComponent));
+    fixture.detectChanges();
+    const el = fixture.nativeElement;
+    const rxLink = el.querySelector("a.job-link");
+    expect(rxLink?.textContent?.trim()).toBe("prescriptionscreen.com");
+    expect(rxLink?.getAttribute("href")).toBe("https://prescriptionscreen.com");
+    expect(rxLink?.getAttribute("target")).toBe("_blank");
+    const sectionTitles = Array.from(
+      el.querySelectorAll(".section-label, .boxout-heading")
+    ).map((h) => h.textContent?.trim());
+    expect(sectionTitles).toEqual([
+      "Summary",
+      "Technical Skills",
+      "Professional Experience",
+      "Earlier Java Experience",
+      "Additional Technical Background",
+      "Education"
+    ]);
+  });
+  it("provides directional folio navigation back to portfolio", () => {
+    const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.ResumeComponent));
+    fixture.detectChanges();
+    const folioLink = fixture.nativeElement.querySelector(".folio-nav a.folio-link");
+    expect(folioLink?.textContent).toContain("Return to Selected Work");
+  });
+});
+//# debugId=8dc20cbb-a27f-5dad-b306-f7fe0106926a
+//# sourceMappingURL=spec-app-resume-resume.component.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIi9hcHAvYXBwbGV0L3NwZWMtYXBwLXJlc3VtZS1yZXN1bWUuY29tcG9uZW50LmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiXSxbXSxbIjciLCI4IiwiOSIsIjEwIl0se30sIi9jaHVuay1ENlZRVllTMi5qcyIsIi9jaHVuay1DR1pCVjZCRC5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi90ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvcm91dGVyL2Zlc20yMDIyL3JvdXRlci5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;AACA;;;;;;;AAGA,SAAS,mBAAmB,MAAM;AAChC,aAAW,YAAY;AACrB,UAAM,8BAAQ,uBAAuB;AAAA,MACnC,SAAS,CAAC,qCAAe;AAAA,MACzB,WAAW,CAAC,wCAAc,CAAC,CAAC,CAAC;AAAA,IAC/B,CAAC,EAAE,kBAAkB;AAAA,EACvB,CAAC;AAED,KAAG,gEAAgE,MAAM;AACvE,UAAM,UAAU,8BAAQ,mBAAgB,sCAAe;AACvD,YAAQ,cAAc;AAEtB,UAAM,KAAkB,QAAQ;AAChC,WAAO,GAAG,cAAc,cAAc,GAAG,aAAa,KAAK,CAAC,EAAE,KAAK,iBAAiB;AACpF,WAAO,GAAG,cAAc,4BAA4B,CAAC,EAAE,WAAW;AAClE,WAAO,GAAG,cAAc,yCAAyC,CAAC,EAAE,WAAW;AAE/E,UAAM,eAAe,GAAG,cAAiC,eAAe;AACxE,WAAO,cAAc,aAAa,MAAM,CAAC,EAAE,KAAK,uCAAuC;AACvF,WAAO,cAAc,aAAa,UAAU,CAAC,EAAE,KAAK,gCAAgC;AAAA,EACtF,CAAC;AAED,KAAG,6EAA6E,MAAM;AACpF,UAAM,UAAU,8BAAQ,mBAAgB,sCAAe;AACvD,YAAQ,cAAc;AAEtB,UAAM,KAAkB,QAAQ;AAChC,UAAM,SAAS,GAAG,cAAiC,YAAY;AAC/D,WAAO,QAAQ,aAAa,KAAK,CAAC,EAAE,KAAK,wBAAwB;AACjE,WAAO,QAAQ,aAAa,MAAM,CAAC,EAAE,KAAK,gCAAgC;AAC1E,WAAO,QAAQ,aAAa,QAAQ,CAAC,EAAE,KAAK,QAAQ;AAEpD,UAAM,gBAAgB,MAAM;AAAA,MAC1B,GAAG,iBAAiB,iCAAiC;AAAA,IACvD,EAAE,IAAI,CAAC,MAAM,EAAE,aAAa,KAAK,CAAC;AAElC,WAAO,aAAa,EAAE,QAAQ;AAAA,MAC5B;AAAA,MACA;AAAA,MACA;AAAA,MACA;AAAA,MACA;AAAA,MACA;AAAA,IACF,CAAC;AAAA,EACH,CAAC;AAED,KAAG,2DAA2D,MAAM;AAClE,UAAM,UAAU,8BAAQ,mBAAgB,sCAAe;AACvD,YAAQ,cAAc;AAEtB,UAAM,YAAY,QAAQ,cAAc,cAAc,yBAAyB;AAC/E,WAAO,WAAW,WAAW,EAAE,UAAU,yBAAyB;AAAA,EACpE,CAAC;AACH,CAAC","names":[],"ignoreList":[],"sources":["src/app/resume/resume.component.spec.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { provideRouter } from '@angular/router';\nimport { ResumeComponent } from './resume.component';\n\ndescribe('ResumeComponent', () => {\n  beforeEach(async () => {\n    await TestBed.configureTestingModule({\n      imports: [ResumeComponent],\n      providers: [provideRouter([])]\n    }).compileComponents();\n  });\n\n  it('renders Benjamin Bathen contact info and PDF download action', () => {\n    const fixture = TestBed.createComponent(ResumeComponent);\n    fixture.detectChanges();\n\n    const el: HTMLElement = fixture.nativeElement;\n    expect(el.querySelector('.resume-name')?.textContent?.trim()).toBe('Benjamin Bathen');\n    expect(el.querySelector('a[href=\"tel:+16694009351\"]')).toBeTruthy();\n    expect(el.querySelector('a[href=\"mailto:benbathen274@gmail.com\"]')).toBeTruthy();\n\n    const downloadLink = el.querySelector<HTMLAnchorElement>('a.btn-primary');\n    expect(downloadLink?.getAttribute('href')).toBe('assets/Ben_Bathen_Resume_FrontEnd.pdf');\n    expect(downloadLink?.getAttribute('download')).toBe('Ben_Bathen_Resume_FrontEnd.pdf');\n  });\n\n  it('includes prescriptionscreen.com external link and all key resume sections', () => {\n    const fixture = TestBed.createComponent(ResumeComponent);\n    fixture.detectChanges();\n\n    const el: HTMLElement = fixture.nativeElement;\n    const rxLink = el.querySelector<HTMLAnchorElement>('a.job-link');\n    expect(rxLink?.textContent?.trim()).toBe('prescriptionscreen.com');\n    expect(rxLink?.getAttribute('href')).toBe('https://prescriptionscreen.com');\n    expect(rxLink?.getAttribute('target')).toBe('_blank');\n\n    const sectionTitles = Array.from(\n      el.querySelectorAll('.section-label, .boxout-heading')\n    ).map((h) => h.textContent?.trim());\n\n    expect(sectionTitles).toEqual([\n      'Summary',\n      'Technical Skills',\n      'Professional Experience',\n      'Earlier Java Experience',\n      'Additional Technical Background',\n      'Education'\n    ]);\n  });\n\n  it('provides directional folio navigation back to portfolio', () => {\n    const fixture = TestBed.createComponent(ResumeComponent);\n    fixture.detectChanges();\n\n    const folioLink = fixture.nativeElement.querySelector('.folio-nav a.folio-link');\n    expect(folioLink?.textContent).toContain('Return to Selected Work');\n  });\n});\n"],"file":"/spec-app-resume-resume.component.js"}

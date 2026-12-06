@@ -1,0 +1,180 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-WDDUD6CW.js", {"importedNames":["BannerComponent"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-XWO7G2H2.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-CGZBV6BD.js");
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["provideRouter","Router"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+
+
+// src/app/banner/banner.component.spec.ts
+
+
+
+
+var DummyIntroComponent = class _DummyIntroComponent {
+  static \u0275fac = function DummyIntroComponent_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _DummyIntroComponent)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_6__.\u0275\u0275defineComponent({ type: _DummyIntroComponent, selectors: [["ng-component"]], decls: 2, vars: 0, consts: [["id", "selected-work"]], template: function DummyIntroComponent_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_6__.\u0275\u0275domElementStart(0, "div", 0);
+      __vite_ssr_import_6__.\u0275\u0275text(1, "Work");
+      __vite_ssr_import_6__.\u0275\u0275domElementEnd();
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.\u0275setClassMetadata(DummyIntroComponent, [{
+    type: __vite_ssr_import_5__.Component,
+    args: [{ template: '<div id="selected-work">Work</div>' }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.\u0275setClassDebugInfo(DummyIntroComponent, { className: "DummyIntroComponent", filePath: "src/app/banner/banner.component.spec.ts", lineNumber: 7 });
+})();
+var DummyResumeComponent = class _DummyResumeComponent {
+  static \u0275fac = function DummyResumeComponent_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _DummyResumeComponent)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_6__.\u0275\u0275defineComponent({ type: _DummyResumeComponent, selectors: [["ng-component"]], decls: 2, vars: 0, template: function DummyResumeComponent_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_6__.\u0275\u0275domElementStart(0, "div");
+      __vite_ssr_import_6__.\u0275\u0275text(1, "Resume");
+      __vite_ssr_import_6__.\u0275\u0275domElementEnd();
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.\u0275setClassMetadata(DummyResumeComponent, [{
+    type: __vite_ssr_import_5__.Component,
+    args: [{ template: "<div>Resume</div>" }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.\u0275setClassDebugInfo(DummyResumeComponent, { className: "DummyResumeComponent", filePath: "src/app/banner/banner.component.spec.ts", lineNumber: 10 });
+})();
+describe("BannerComponent", () => {
+  beforeEach(async () => {
+    await __vite_ssr_import_3__.TestBed.configureTestingModule({
+      imports: [__vite_ssr_import_0__.BannerComponent],
+      providers: [
+        (0,__vite_ssr_import_4__.provideRouter)([
+          { path: "introduction", component: DummyIntroComponent },
+          { path: "resume", component: DummyResumeComponent }
+        ])
+      ]
+    }).compileComponents();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+  it("renders brand wordmark with 3D logo, primary nav links, and contact CTA", () => {
+    const fixture = __vite_ssr_import_3__.TestBed.createComponent((0,__vite_ssr_import_0__.BannerComponent));
+    fixture.detectChanges();
+    const el = fixture.nativeElement;
+    expect(el.querySelector("app-logo-3d")).toBeTruthy();
+    expect(el.querySelector(".brand-wordmark")?.textContent).toContain("Ben Bathen");
+    const navTexts = Array.from(el.querySelectorAll(".primary-nav .nav-link")).map((a) => a.textContent?.trim());
+    expect(navTexts).toEqual(["Overview", "Selected Work", "Resume", "3D Archive"]);
+    expect(el.querySelector(".header-cta")?.getAttribute("href")).toBe("mailto:benbathen274@gmail.com");
+  });
+  it("updates brandHovered signal on mouseenter and mouseleave", () => {
+    const fixture = __vite_ssr_import_3__.TestBed.createComponent((0,__vite_ssr_import_0__.BannerComponent));
+    fixture.detectChanges();
+    const brand = fixture.nativeElement.querySelector(".brand-wordmark");
+    expect(fixture.componentInstance.brandHovered()).toBe(false);
+    brand.dispatchEvent(new MouseEvent("mouseenter"));
+    expect(fixture.componentInstance.brandHovered()).toBe(true);
+    brand.dispatchEvent(new MouseEvent("mouseleave"));
+    expect(fixture.componentInstance.brandHovered()).toBe(false);
+  });
+  it("toggles mobile navigation drawer and closes it on Escape or wide resize", () => {
+    const fixture = __vite_ssr_import_3__.TestBed.createComponent((0,__vite_ssr_import_0__.BannerComponent));
+    fixture.detectChanges();
+    const comp = fixture.componentInstance;
+    const toggleBtn = fixture.nativeElement.querySelector(".menu-toggle");
+    expect(comp.menuOpen()).toBe(false);
+    expect(fixture.nativeElement.querySelector("#mobile-nav-drawer")).toBeNull();
+    toggleBtn.click();
+    fixture.detectChanges();
+    expect(comp.menuOpen()).toBe(true);
+    expect(fixture.nativeElement.querySelector("#mobile-nav-drawer")).toBeTruthy();
+    expect(toggleBtn.getAttribute("aria-expanded")).toBe("true");
+    Object.defineProperty(window, "innerWidth", { value: 600, configurable: true });
+    window.dispatchEvent(new Event("resize"));
+    expect(comp.menuOpen()).toBe(true);
+    Object.defineProperty(window, "innerWidth", { value: 1024, configurable: true });
+    window.dispatchEvent(new Event("resize"));
+    expect(comp.menuOpen()).toBe(false);
+    comp.toggleMenu();
+    fixture.detectChanges();
+    expect(comp.menuOpen()).toBe(true);
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    fixture.detectChanges();
+    expect(comp.menuOpen()).toBe(false);
+  });
+  it("scrolls to #selected-work immediately when already on /introduction", async () => {
+    const router = __vite_ssr_import_3__.TestBed.inject((0,__vite_ssr_import_4__.Router));
+    await router.navigateByUrl("/introduction");
+    const fixture = __vite_ssr_import_3__.TestBed.createComponent((0,__vite_ssr_import_0__.BannerComponent));
+    fixture.detectChanges();
+    const target = document.createElement("section");
+    target.id = "selected-work";
+    target.scrollIntoView = vi.fn();
+    document.body.appendChild(target);
+    try {
+      const event = new MouseEvent("click", { cancelable: true });
+      fixture.componentInstance.goToWork(event);
+      expect(event.defaultPrevented).toBe(true);
+      expect(target.scrollIntoView).toHaveBeenCalledWith({
+        behavior: "smooth",
+        block: "start"
+      });
+    } finally {
+      target.remove();
+    }
+  });
+  it("handles goToWork gracefully on /introduction when #selected-work does not exist", async () => {
+    const router = __vite_ssr_import_3__.TestBed.inject((0,__vite_ssr_import_4__.Router));
+    await router.navigateByUrl("/introduction");
+    const fixture = __vite_ssr_import_3__.TestBed.createComponent((0,__vite_ssr_import_0__.BannerComponent));
+    fixture.detectChanges();
+    const event = new MouseEvent("click", { cancelable: true });
+    expect(() => fixture.componentInstance.goToWork(event)).not.toThrow();
+    expect(event.defaultPrevented).toBe(true);
+  });
+  it("navigates from /resume to /introduction and scrolls to #selected-work", async () => {
+    vi.useFakeTimers();
+    const router = __vite_ssr_import_3__.TestBed.inject((0,__vite_ssr_import_4__.Router));
+    await router.navigateByUrl("/resume");
+    const fixture = __vite_ssr_import_3__.TestBed.createComponent((0,__vite_ssr_import_0__.BannerComponent));
+    fixture.detectChanges();
+    const target = document.createElement("section");
+    target.id = "selected-work";
+    target.scrollIntoView = vi.fn();
+    document.body.appendChild(target);
+    try {
+      fixture.componentInstance.toggleMenu();
+      const event = new MouseEvent("click", { cancelable: true });
+      fixture.componentInstance.goToWork(event);
+      expect(fixture.componentInstance.menuOpen()).toBe(false);
+      await vi.runAllTimersAsync();
+      expect(router.url).toBe("/introduction");
+      expect(target.scrollIntoView).toHaveBeenCalledWith({
+        behavior: "smooth",
+        block: "start"
+      });
+    } finally {
+      target.remove();
+    }
+  });
+});
+//# debugId=1d29a4fa-a730-5b42-ad5d-81d60d2f978f
+//# sourceMappingURL=spec-app-banner-banner.component.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIi9hcHAvYXBwbGV0L3NwZWMtYXBwLWJhbm5lci1iYW5uZXIuY29tcG9uZW50LmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIl0sW10sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiXSx7fSwiL2NodW5rLVdERFVENkNXLmpzIiwiL2NodW5rLVhXTzdHMkgyLmpzIiwiL2NodW5rLUNHWkJWNkJELmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3Rlc3RpbmcubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9yb3V0ZXIvZmVzbTIwMjIvcm91dGVyLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":[],"ignoreList":[],"sources":["src/app/banner/banner.component.spec.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { provideRouter, Router } from '@angular/router';\nimport { Component } from '@angular/core';\nimport { BannerComponent } from './banner.component';\n\n@Component({ template: '<div id=\"selected-work\">Work</div>' })\nclass DummyIntroComponent {}\n\n@Component({ template: '<div>Resume</div>' })\nclass DummyResumeComponent {}\n\ndescribe('BannerComponent', () => {\n  beforeEach(async () => {\n    await TestBed.configureTestingModule({\n      imports: [BannerComponent],\n      providers: [\n        provideRouter([\n          { path: 'introduction', component: DummyIntroComponent },\n          { path: 'resume', component: DummyResumeComponent }\n        ])\n      ]\n    }).compileComponents();\n  });\n\n  afterEach(() => {\n    vi.useRealTimers();\n    vi.restoreAllMocks();\n  });\n\n  it('renders brand wordmark with 3D logo, primary nav links, and contact CTA', () => {\n    const fixture = TestBed.createComponent(BannerComponent);\n    fixture.detectChanges();\n\n    const el: HTMLElement = fixture.nativeElement;\n    expect(el.querySelector('app-logo-3d')).toBeTruthy();\n    expect(el.querySelector('.brand-wordmark')?.textContent).toContain('Ben Bathen');\n\n    const navTexts = Array.from(el.querySelectorAll('.primary-nav .nav-link')).map((a) =>\n      a.textContent?.trim()\n    );\n    expect(navTexts).toEqual(['Overview', 'Selected Work', 'Resume', '3D Archive']);\n    expect(el.querySelector('.header-cta')?.getAttribute('href')).toBe(\n      'mailto:benbathen274@gmail.com'\n    );\n  });\n\n  it('updates brandHovered signal on mouseenter and mouseleave', () => {\n    const fixture = TestBed.createComponent(BannerComponent);\n    fixture.detectChanges();\n\n    const brand = fixture.nativeElement.querySelector('.brand-wordmark') as HTMLAnchorElement;\n    expect(fixture.componentInstance.brandHovered()).toBe(false);\n\n    brand.dispatchEvent(new MouseEvent('mouseenter'));\n    expect(fixture.componentInstance.brandHovered()).toBe(true);\n\n    brand.dispatchEvent(new MouseEvent('mouseleave'));\n    expect(fixture.componentInstance.brandHovered()).toBe(false);\n  });\n\n  it('toggles mobile navigation drawer and closes it on Escape or wide resize', () => {\n    const fixture = TestBed.createComponent(BannerComponent);\n    fixture.detectChanges();\n\n    const comp = fixture.componentInstance;\n    const toggleBtn = fixture.nativeElement.querySelector('.menu-toggle') as HTMLButtonElement;\n\n    expect(comp.menuOpen()).toBe(false);\n    expect(fixture.nativeElement.querySelector('#mobile-nav-drawer')).toBeNull();\n\n    toggleBtn.click();\n    fixture.detectChanges();\n    expect(comp.menuOpen()).toBe(true);\n    expect(fixture.nativeElement.querySelector('#mobile-nav-drawer')).toBeTruthy();\n    expect(toggleBtn.getAttribute('aria-expanded')).toBe('true');\n\n    // Narrow resize keeps menu open\n    Object.defineProperty(window, 'innerWidth', { value: 600, configurable: true });\n    window.dispatchEvent(new Event('resize'));\n    expect(comp.menuOpen()).toBe(true);\n\n    // Desktop resize closes menu\n    Object.defineProperty(window, 'innerWidth', { value: 1024, configurable: true });\n    window.dispatchEvent(new Event('resize'));\n    expect(comp.menuOpen()).toBe(false);\n\n    // Reopen and close via Escape key\n    comp.toggleMenu();\n    fixture.detectChanges();\n    expect(comp.menuOpen()).toBe(true);\n\n    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));\n    fixture.detectChanges();\n    expect(comp.menuOpen()).toBe(false);\n  });\n\n  it('scrolls to #selected-work immediately when already on /introduction', async () => {\n    const router = TestBed.inject(Router);\n    await router.navigateByUrl('/introduction');\n\n    const fixture = TestBed.createComponent(BannerComponent);\n    fixture.detectChanges();\n\n    const target = document.createElement('section');\n    target.id = 'selected-work';\n    target.scrollIntoView = vi.fn();\n    document.body.appendChild(target);\n\n    try {\n      const event = new MouseEvent('click', { cancelable: true });\n      fixture.componentInstance.goToWork(event);\n\n      expect(event.defaultPrevented).toBe(true);\n      expect(target.scrollIntoView).toHaveBeenCalledWith({\n        behavior: 'smooth',\n        block: 'start'\n      });\n    } finally {\n      target.remove();\n    }\n  });\n\n  it('handles goToWork gracefully on /introduction when #selected-work does not exist', async () => {\n    const router = TestBed.inject(Router);\n    await router.navigateByUrl('/introduction');\n\n    const fixture = TestBed.createComponent(BannerComponent);\n    fixture.detectChanges();\n\n    const event = new MouseEvent('click', { cancelable: true });\n    expect(() => fixture.componentInstance.goToWork(event)).not.toThrow();\n    expect(event.defaultPrevented).toBe(true);\n  });\n\n  it('navigates from /resume to /introduction and scrolls to #selected-work', async () => {\n    vi.useFakeTimers();\n    const router = TestBed.inject(Router);\n    await router.navigateByUrl('/resume');\n\n    const fixture = TestBed.createComponent(BannerComponent);\n    fixture.detectChanges();\n\n    const target = document.createElement('section');\n    target.id = 'selected-work';\n    target.scrollIntoView = vi.fn();\n    document.body.appendChild(target);\n\n    try {\n      fixture.componentInstance.toggleMenu();\n      const event = new MouseEvent('click', { cancelable: true });\n      fixture.componentInstance.goToWork(event);\n\n      expect(fixture.componentInstance.menuOpen()).toBe(false);\n      await vi.runAllTimersAsync();\n\n      expect(router.url).toBe('/introduction');\n      expect(target.scrollIntoView).toHaveBeenCalledWith({\n        behavior: 'smooth',\n        block: 'start'\n      });\n    } finally {\n      target.remove();\n    }\n  });\n});\n"],"file":"/spec-app-banner-banner.component.js"}

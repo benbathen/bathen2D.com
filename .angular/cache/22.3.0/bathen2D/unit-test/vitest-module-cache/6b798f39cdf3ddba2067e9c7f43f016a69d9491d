@@ -1,0 +1,142 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-DBNLM7BB.js", {"importedNames":["IntroductionComponent"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-CGZBV6BD.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["provideRouter"]});
+
+
+
+// src/app/introduction/introduction.component.spec.ts
+
+
+describe("IntroductionComponent", () => {
+  beforeEach(async () => {
+    await __vite_ssr_import_2__.TestBed.configureTestingModule({
+      imports: [__vite_ssr_import_0__.IntroductionComponent],
+      providers: [(0,__vite_ssr_import_3__.provideRouter)([])]
+    }).compileComponents();
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+  it("renders hero section and all four portfolio case studies by default", () => {
+    const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.IntroductionComponent));
+    fixture.detectChanges();
+    const comp = fixture.componentInstance;
+    const el = fixture.nativeElement;
+    expect(comp.activeFilter()).toBe("all");
+    expect(comp.filteredProjects().length).toBe(4);
+    expect(el.querySelector(".hero-title")?.textContent).toContain("Ben Bathen");
+    expect(el.querySelectorAll(".case-spread").length).toBe(4);
+  });
+  it("filters case studies by client and resets back to all work", () => {
+    const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.IntroductionComponent));
+    fixture.detectChanges();
+    const comp = fixture.componentInstance;
+    comp.setFilter("google");
+    fixture.detectChanges();
+    expect(comp.filteredProjects().map((p) => p.id)).toEqual(["google"]);
+    expect(fixture.nativeElement.querySelectorAll(".case-spread").length).toBe(1);
+    comp.setFilter("all");
+    fixture.detectChanges();
+    expect(comp.filteredProjects().length).toBe(4);
+  });
+  it("applies Ockham razor curation and toggles full plates for large case studies", () => {
+    const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.IntroductionComponent));
+    fixture.detectChanges();
+    const comp = fixture.componentInstance;
+    const halliburton = comp.projects.find((p) => p.id === "halliburton");
+    const its = comp.projects.find((p) => p.id === "its");
+    expect(comp.hasHiddenPlates(halliburton)).toBe(false);
+    expect(comp.visibleImages(halliburton).length).toBe(3);
+    expect(comp.hasHiddenPlates(its)).toBe(true);
+    expect(comp.visibleImages(its).length).toBe(4);
+    comp.toggleProjectExpanded("its");
+    fixture.detectChanges();
+    expect(comp.isProjectExpanded("its")).toBe(true);
+    expect(comp.visibleImages(its).length).toBe(9);
+    comp.toggleProjectExpanded("its");
+    fixture.detectChanges();
+    expect(comp.isProjectExpanded("its")).toBe(false);
+    expect(comp.visibleImages(its).length).toBe(4);
+  });
+  it("formats single-digit and double-digit figure numbers", () => {
+    const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.IntroductionComponent));
+    const comp = fixture.componentInstance;
+    expect(comp.formatFigure(0)).toBe("Fig. 01");
+    expect(comp.formatFigure(8)).toBe("Fig. 09");
+    expect(comp.formatFigure(9)).toBe("Fig. 10");
+  });
+  it("scrolls to #selected-work and handles missing element safely", () => {
+    const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.IntroductionComponent));
+    fixture.detectChanges();
+    const workSection = fixture.nativeElement.querySelector("#selected-work");
+    workSection.scrollIntoView = vi.fn();
+    const getByIdSpy = vi.spyOn(document, "getElementById").mockReturnValue(workSection);
+    fixture.componentInstance.scrollToWork();
+    expect(workSection.scrollIntoView).toHaveBeenCalledWith({
+      behavior: "smooth",
+      block: "start"
+    });
+    getByIdSpy.mockReturnValue(null);
+    expect(() => fixture.componentInstance.scrollToWork()).not.toThrow();
+  });
+  it("tracks failed image sources and renders fallback UI", () => {
+    const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.IntroductionComponent));
+    fixture.detectChanges();
+    const comp = fixture.componentInstance;
+    const portraitSrc = "assets/images/Ben_Bathen.jpg";
+    const tileSrc = comp.projects[0].images[0].src;
+    expect(comp.hasImageFailed(portraitSrc)).toBe(false);
+    comp.onImageError(portraitSrc);
+    comp.onImageError(tileSrc);
+    fixture.detectChanges();
+    expect(comp.hasImageFailed(portraitSrc)).toBe(true);
+    expect(comp.hasImageFailed(tileSrc)).toBe(true);
+    expect(fixture.nativeElement.querySelectorAll(".media-fallback").length).toBeGreaterThanOrEqual(
+      2
+    );
+  });
+  it("opens lightbox modal, steps and jumps across plates, handles keyboard shortcuts, and closes cleanly", () => {
+    const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.IntroductionComponent));
+    fixture.detectChanges();
+    const comp = fixture.componentInstance;
+    const project = comp.projects[0];
+    expect(comp.currentModalImage()).toBeNull();
+    comp.stepImage(1);
+    comp.handleKeydown(new KeyboardEvent("keydown", { key: "ArrowRight" }));
+    expect(comp.modalVisible()).toBe(false);
+    comp.openModal(project, 0);
+    fixture.detectChanges();
+    expect(comp.modalVisible()).toBe(true);
+    expect(comp.currentModalImage()).toEqual(project.images[0]);
+    expect(fixture.nativeElement.querySelector(".lightbox-dialog")).toBeTruthy();
+    const clickEvt = new MouseEvent("click");
+    const stopSpy = vi.spyOn(clickEvt, "stopPropagation");
+    comp.stepImage(1, clickEvt);
+    expect(stopSpy).toHaveBeenCalled();
+    expect(comp.activeImageIndex()).toBe(1);
+    const thumbEvt = new MouseEvent("click");
+    const thumbStopSpy = vi.spyOn(thumbEvt, "stopPropagation");
+    comp.selectModalImage(2, thumbEvt);
+    expect(thumbStopSpy).toHaveBeenCalled();
+    expect(comp.activeImageIndex()).toBe(2);
+    comp.selectModalImage(0);
+    expect(comp.activeImageIndex()).toBe(0);
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft" }));
+    expect(comp.activeImageIndex()).toBe(2);
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight" }));
+    expect(comp.activeImageIndex()).toBe(0);
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
+    expect(comp.modalVisible()).toBe(true);
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    fixture.detectChanges();
+    expect(comp.modalVisible()).toBe(false);
+    expect(comp.activeProject()).toBeNull();
+    expect(comp.activeImageIndex()).toBe(0);
+  });
+});
+//# debugId=779b7ffa-c6a3-5c06-b8de-fea40bdb7f8d
+//# sourceMappingURL=spec-app-introduction-introduction.component.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIi9hcHAvYXBwbGV0L3NwZWMtYXBwLWludHJvZHVjdGlvbi1pbnRyb2R1Y3Rpb24uY29tcG9uZW50LmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiXSxbXSxbIjciLCI4IiwiOSIsIjEwIl0se30sIi9jaHVuay1EQk5MTTdCQi5qcyIsIi9jaHVuay1DR1pCVjZCRC5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi90ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvcm91dGVyL2Zlc20yMDIyL3JvdXRlci5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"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","names":[],"ignoreList":[],"sources":["src/app/introduction/introduction.component.spec.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { provideRouter } from '@angular/router';\nimport { IntroductionComponent } from './introduction.component';\n\ndescribe('IntroductionComponent', () => {\n  beforeEach(async () => {\n    await TestBed.configureTestingModule({\n      imports: [IntroductionComponent],\n      providers: [provideRouter([])]\n    }).compileComponents();\n  });\n\n  afterEach(() => {\n    vi.restoreAllMocks();\n  });\n\n  it('renders hero section and all four portfolio case studies by default', () => {\n    const fixture = TestBed.createComponent(IntroductionComponent);\n    fixture.detectChanges();\n\n    const comp = fixture.componentInstance;\n    const el: HTMLElement = fixture.nativeElement;\n\n    expect(comp.activeFilter()).toBe('all');\n    expect(comp.filteredProjects().length).toBe(4);\n    expect(el.querySelector('.hero-title')?.textContent).toContain('Ben Bathen');\n    expect(el.querySelectorAll('.case-spread').length).toBe(4);\n  });\n\n  it('filters case studies by client and resets back to all work', () => {\n    const fixture = TestBed.createComponent(IntroductionComponent);\n    fixture.detectChanges();\n\n    const comp = fixture.componentInstance;\n\n    comp.setFilter('google');\n    fixture.detectChanges();\n    expect(comp.filteredProjects().map((p) => p.id)).toEqual(['google']);\n    expect(fixture.nativeElement.querySelectorAll('.case-spread').length).toBe(1);\n\n    comp.setFilter('all');\n    fixture.detectChanges();\n    expect(comp.filteredProjects().length).toBe(4);\n  });\n\n  it('applies Ockham razor curation and toggles full plates for large case studies', () => {\n    const fixture = TestBed.createComponent(IntroductionComponent);\n    fixture.detectChanges();\n\n    const comp = fixture.componentInstance;\n    const halliburton = comp.projects.find((p) => p.id === 'halliburton')!;\n    const its = comp.projects.find((p) => p.id === 'its')!;\n\n    expect(comp.hasHiddenPlates(halliburton)).toBe(false);\n    expect(comp.visibleImages(halliburton).length).toBe(3);\n\n    expect(comp.hasHiddenPlates(its)).toBe(true);\n    expect(comp.visibleImages(its).length).toBe(4);\n\n    comp.toggleProjectExpanded('its');\n    fixture.detectChanges();\n    expect(comp.isProjectExpanded('its')).toBe(true);\n    expect(comp.visibleImages(its).length).toBe(9);\n\n    comp.toggleProjectExpanded('its');\n    fixture.detectChanges();\n    expect(comp.isProjectExpanded('its')).toBe(false);\n    expect(comp.visibleImages(its).length).toBe(4);\n  });\n\n  it('formats single-digit and double-digit figure numbers', () => {\n    const fixture = TestBed.createComponent(IntroductionComponent);\n    const comp = fixture.componentInstance;\n\n    expect(comp.formatFigure(0)).toBe('Fig. 01');\n    expect(comp.formatFigure(8)).toBe('Fig. 09');\n    expect(comp.formatFigure(9)).toBe('Fig. 10');\n  });\n\n  it('scrolls to #selected-work and handles missing element safely', () => {\n    const fixture = TestBed.createComponent(IntroductionComponent);\n    fixture.detectChanges();\n\n    const workSection = fixture.nativeElement.querySelector('#selected-work') as HTMLElement;\n    workSection.scrollIntoView = vi.fn();\n\n    const getByIdSpy = vi.spyOn(document, 'getElementById').mockReturnValue(workSection);\n    fixture.componentInstance.scrollToWork();\n    expect(workSection.scrollIntoView).toHaveBeenCalledWith({\n      behavior: 'smooth',\n      block: 'start'\n    });\n\n    getByIdSpy.mockReturnValue(null);\n    expect(() => fixture.componentInstance.scrollToWork()).not.toThrow();\n  });\n\n  it('tracks failed image sources and renders fallback UI', () => {\n    const fixture = TestBed.createComponent(IntroductionComponent);\n    fixture.detectChanges();\n\n    const comp = fixture.componentInstance;\n    const portraitSrc = 'assets/images/Ben_Bathen.jpg';\n    const tileSrc = comp.projects[0].images[0].src;\n\n    expect(comp.hasImageFailed(portraitSrc)).toBe(false);\n    comp.onImageError(portraitSrc);\n    comp.onImageError(tileSrc);\n    fixture.detectChanges();\n\n    expect(comp.hasImageFailed(portraitSrc)).toBe(true);\n    expect(comp.hasImageFailed(tileSrc)).toBe(true);\n    expect(fixture.nativeElement.querySelectorAll('.media-fallback').length).toBeGreaterThanOrEqual(\n      2\n    );\n  });\n\n  it('opens lightbox modal, steps and jumps across plates, handles keyboard shortcuts, and closes cleanly', () => {\n    const fixture = TestBed.createComponent(IntroductionComponent);\n    fixture.detectChanges();\n\n    const comp = fixture.componentInstance;\n    const project = comp.projects[0]; // 3 images\n\n    // No-op when modal is closed\n    expect(comp.currentModalImage()).toBeNull();\n    comp.stepImage(1);\n    comp.handleKeydown(new KeyboardEvent('keydown', { key: 'ArrowRight' }));\n    expect(comp.modalVisible()).toBe(false);\n\n    // Open modal\n    comp.openModal(project, 0);\n    fixture.detectChanges();\n    expect(comp.modalVisible()).toBe(true);\n    expect(comp.currentModalImage()).toEqual(project.images[0]);\n    expect(fixture.nativeElement.querySelector('.lightbox-dialog')).toBeTruthy();\n\n    // Step forward with event stopPropagation\n    const clickEvt = new MouseEvent('click');\n    const stopSpy = vi.spyOn(clickEvt, 'stopPropagation');\n    comp.stepImage(1, clickEvt);\n    expect(stopSpy).toHaveBeenCalled();\n    expect(comp.activeImageIndex()).toBe(1);\n\n    // Direct plate selection with and without event\n    const thumbEvt = new MouseEvent('click');\n    const thumbStopSpy = vi.spyOn(thumbEvt, 'stopPropagation');\n    comp.selectModalImage(2, thumbEvt);\n    expect(thumbStopSpy).toHaveBeenCalled();\n    expect(comp.activeImageIndex()).toBe(2);\n\n    comp.selectModalImage(0);\n    expect(comp.activeImageIndex()).toBe(0);\n\n    // Keyboard navigation: ArrowLeft wraps to last, ArrowRight wraps to 0, unrelated key ignored\n    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' }));\n    expect(comp.activeImageIndex()).toBe(2);\n\n    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));\n    expect(comp.activeImageIndex()).toBe(0);\n\n    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));\n    expect(comp.modalVisible()).toBe(true);\n\n    // Escape closes modal\n    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));\n    fixture.detectChanges();\n    expect(comp.modalVisible()).toBe(false);\n    expect(comp.activeProject()).toBeNull();\n    expect(comp.activeImageIndex()).toBe(0);\n  });\n});\n"],"file":"/spec-app-introduction-introduction.component.js"}

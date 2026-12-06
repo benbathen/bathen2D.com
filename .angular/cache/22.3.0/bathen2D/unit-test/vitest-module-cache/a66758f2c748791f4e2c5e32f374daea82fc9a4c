@@ -1,0 +1,315 @@
+__vite_ssr_exportName__("BannerComponent", () => { try { return BannerComponent } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-XWO7G2H2.js", {"importedNames":["Logo3d"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectionStrategy","Component","inject","signal"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["Router","RouterLink","RouterLinkActive"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// src/app/banner/banner.component.ts
+
+
+
+var _c0 = () => ({ exact: true });
+function BannerComponent_Conditional_23_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r1 = __vite_ssr_import_3__.\u0275\u0275getCurrentView();
+    __vite_ssr_import_3__.\u0275\u0275elementStart(0, "nav", 13)(1, "div", 14)(2, "a", 15);
+    __vite_ssr_import_3__.\u0275\u0275listener("click", function BannerComponent_Conditional_23_Template_a_click_2_listener() {
+      __vite_ssr_import_3__.\u0275\u0275restoreView(_r1);
+      const ctx_r1 = __vite_ssr_import_3__.\u0275\u0275nextContext();
+      return __vite_ssr_import_3__.\u0275\u0275resetView(ctx_r1.closeMenu());
+    });
+    __vite_ssr_import_3__.\u0275\u0275elementStart(3, "span");
+    __vite_ssr_import_3__.\u0275\u0275text(4, "Overview");
+    __vite_ssr_import_3__.\u0275\u0275elementEnd();
+    __vite_ssr_import_3__.\u0275\u0275elementStart(5, "span", 16);
+    __vite_ssr_import_3__.\u0275\u0275text(6, "01");
+    __vite_ssr_import_3__.\u0275\u0275elementEnd()();
+    __vite_ssr_import_3__.\u0275\u0275elementStart(7, "a", 17);
+    __vite_ssr_import_3__.\u0275\u0275listener("click", function BannerComponent_Conditional_23_Template_a_click_7_listener($event) {
+      __vite_ssr_import_3__.\u0275\u0275restoreView(_r1);
+      const ctx_r1 = __vite_ssr_import_3__.\u0275\u0275nextContext();
+      return __vite_ssr_import_3__.\u0275\u0275resetView(ctx_r1.goToWork($event));
+    });
+    __vite_ssr_import_3__.\u0275\u0275elementStart(8, "span");
+    __vite_ssr_import_3__.\u0275\u0275text(9, "Selected Work");
+    __vite_ssr_import_3__.\u0275\u0275elementEnd();
+    __vite_ssr_import_3__.\u0275\u0275elementStart(10, "span", 16);
+    __vite_ssr_import_3__.\u0275\u0275text(11, "02");
+    __vite_ssr_import_3__.\u0275\u0275elementEnd()();
+    __vite_ssr_import_3__.\u0275\u0275elementStart(12, "a", 18);
+    __vite_ssr_import_3__.\u0275\u0275listener("click", function BannerComponent_Conditional_23_Template_a_click_12_listener() {
+      __vite_ssr_import_3__.\u0275\u0275restoreView(_r1);
+      const ctx_r1 = __vite_ssr_import_3__.\u0275\u0275nextContext();
+      return __vite_ssr_import_3__.\u0275\u0275resetView(ctx_r1.closeMenu());
+    });
+    __vite_ssr_import_3__.\u0275\u0275elementStart(13, "span");
+    __vite_ssr_import_3__.\u0275\u0275text(14, "Resume");
+    __vite_ssr_import_3__.\u0275\u0275elementEnd();
+    __vite_ssr_import_3__.\u0275\u0275elementStart(15, "span", 16);
+    __vite_ssr_import_3__.\u0275\u0275text(16, "03");
+    __vite_ssr_import_3__.\u0275\u0275elementEnd()();
+    __vite_ssr_import_3__.\u0275\u0275elementStart(17, "a", 19);
+    __vite_ssr_import_3__.\u0275\u0275listener("click", function BannerComponent_Conditional_23_Template_a_click_17_listener() {
+      __vite_ssr_import_3__.\u0275\u0275restoreView(_r1);
+      const ctx_r1 = __vite_ssr_import_3__.\u0275\u0275nextContext();
+      return __vite_ssr_import_3__.\u0275\u0275resetView(ctx_r1.closeMenu());
+    });
+    __vite_ssr_import_3__.\u0275\u0275elementStart(18, "span");
+    __vite_ssr_import_3__.\u0275\u0275text(19, "3D Archive \u2197");
+    __vite_ssr_import_3__.\u0275\u0275elementEnd();
+    __vite_ssr_import_3__.\u0275\u0275elementStart(20, "span", 16);
+    __vite_ssr_import_3__.\u0275\u0275text(21, "04");
+    __vite_ssr_import_3__.\u0275\u0275elementEnd()();
+    __vite_ssr_import_3__.\u0275\u0275elementStart(22, "a", 20);
+    __vite_ssr_import_3__.\u0275\u0275listener("click", function BannerComponent_Conditional_23_Template_a_click_22_listener() {
+      __vite_ssr_import_3__.\u0275\u0275restoreView(_r1);
+      const ctx_r1 = __vite_ssr_import_3__.\u0275\u0275nextContext();
+      return __vite_ssr_import_3__.\u0275\u0275resetView(ctx_r1.closeMenu());
+    });
+    __vite_ssr_import_3__.\u0275\u0275text(23, "Contact Ben Bathen");
+    __vite_ssr_import_3__.\u0275\u0275elementEnd()()();
+  };
+  if (rf & 2) {
+    __vite_ssr_import_3__.\u0275\u0275advance(2);
+    __vite_ssr_import_3__.\u0275\u0275property("routerLinkActiveOptions", __vite_ssr_import_3__.\u0275\u0275pureFunction0(1, _c0));
+  }
+}
+var BannerComponent = class _BannerComponent {
+  router = (0,__vite_ssr_import_1__.inject)((0,__vite_ssr_import_2__.Router));
+  brandHovered = (0,__vite_ssr_import_1__.signal)(
+    false,
+    ...ngDevMode ? [{ debugName: "brandHovered" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  menuOpen = (0,__vite_ssr_import_1__.signal)(
+    false,
+    ...ngDevMode ? [{ debugName: "menuOpen" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  toggleMenu() {
+    this.menuOpen.update((open) => !open);
+  }
+  closeMenu() {
+    this.menuOpen.set(false);
+  }
+  onResize() {
+    if (typeof window !== "undefined" && window.innerWidth >= 800 && this.menuOpen()) {
+      this.menuOpen.set(false);
+    }
+  }
+  goToWork(event) {
+    event.preventDefault();
+    this.closeMenu();
+    if (this.router.url.startsWith("/introduction")) {
+      const target = document.getElementById("selected-work");
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    } else {
+      this.router.navigate(["/introduction"]).then(() => {
+        setTimeout(() => {
+          const target = document.getElementById("selected-work");
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }, 60);
+      });
+    }
+  }
+  static \u0275fac = function BannerComponent_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _BannerComponent)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_3__.\u0275\u0275defineComponent({ type: _BannerComponent, selectors: [["banner"]], hostBindings: function BannerComponent_HostBindings(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_3__.\u0275\u0275listener("keydown.escape", function BannerComponent_keydown_escape_HostBindingHandler() {
+        return ctx.closeMenu();
+      }, __vite_ssr_import_3__.\u0275\u0275resolveDocument)("resize", function BannerComponent_resize_HostBindingHandler() {
+        return ctx.onResize();
+      }, __vite_ssr_import_3__.\u0275\u0275resolveWindow);
+    }
+  }, decls: 24, vars: 8, consts: [[1, "site-header"], [1, "container", "header-inner"], ["routerLink", "/introduction", 1, "brand-wordmark", 3, "click", "mouseenter", "mouseleave"], [3, "hovered"], ["aria-label", "Primary navigation", 1, "primary-nav"], ["routerLink", "/introduction", "routerLinkActive", "is-active", 1, "nav-link", 3, "routerLinkActiveOptions"], ["href", "#selected-work", 1, "nav-link", 3, "click"], ["routerLink", "/resume", "routerLinkActive", "is-active", 1, "nav-link"], ["href", "https://www.bathen3d.com", "target", "_blank", "rel", "noopener noreferrer", 1, "nav-link"], [1, "header-action"], ["href", "mailto:benbathen274@gmail.com", 1, "btn-primary", "header-cta"], ["type", "button", "aria-controls", "mobile-nav-drawer", 1, "menu-toggle", 3, "click"], ["aria-hidden", "true", 1, "menu-bars"], ["id", "mobile-nav-drawer", "aria-label", "Mobile navigation", 1, "mobile-nav"], [1, "container", "mobile-nav-inner"], ["routerLink", "/introduction", "routerLinkActive", "is-active", 1, "mobile-nav-link", 3, "click", "routerLinkActiveOptions"], [1, "mobile-nav-num", "mono-num"], ["href", "#selected-work", 1, "mobile-nav-link", 3, "click"], ["routerLink", "/resume", "routerLinkActive", "is-active", 1, "mobile-nav-link", 3, "click"], ["href", "https://www.bathen3d.com", "target", "_blank", "rel", "noopener noreferrer", 1, "mobile-nav-link", 3, "click"], ["href", "mailto:benbathen274@gmail.com", 1, "btn-primary", "mobile-nav-cta", 3, "click"]], template: function BannerComponent_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_3__.\u0275\u0275elementStart(0, "header", 0)(1, "div", 1)(2, "a", 2);
+      __vite_ssr_import_3__.\u0275\u0275listener("click", function BannerComponent_Template_a_click_2_listener() {
+        return ctx.closeMenu();
+      })("mouseenter", function BannerComponent_Template_a_mouseenter_2_listener() {
+        return ctx.brandHovered.set(true);
+      })("mouseleave", function BannerComponent_Template_a_mouseleave_2_listener() {
+        return ctx.brandHovered.set(false);
+      });
+      __vite_ssr_import_3__.\u0275\u0275element(3, "app-logo-3d", 3);
+      __vite_ssr_import_3__.\u0275\u0275elementStart(4, "span");
+      __vite_ssr_import_3__.\u0275\u0275text(5, "Ben Bathen");
+      __vite_ssr_import_3__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_3__.\u0275\u0275elementStart(6, "nav", 4)(7, "a", 5);
+      __vite_ssr_import_3__.\u0275\u0275text(8, "Overview");
+      __vite_ssr_import_3__.\u0275\u0275elementEnd();
+      __vite_ssr_import_3__.\u0275\u0275elementStart(9, "a", 6);
+      __vite_ssr_import_3__.\u0275\u0275listener("click", function BannerComponent_Template_a_click_9_listener($event) {
+        return ctx.goToWork($event);
+      });
+      __vite_ssr_import_3__.\u0275\u0275text(10, "Selected Work");
+      __vite_ssr_import_3__.\u0275\u0275elementEnd();
+      __vite_ssr_import_3__.\u0275\u0275elementStart(11, "a", 7);
+      __vite_ssr_import_3__.\u0275\u0275text(12, "Resume");
+      __vite_ssr_import_3__.\u0275\u0275elementEnd();
+      __vite_ssr_import_3__.\u0275\u0275elementStart(13, "a", 8);
+      __vite_ssr_import_3__.\u0275\u0275text(14, "3D Archive");
+      __vite_ssr_import_3__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_3__.\u0275\u0275elementStart(15, "div", 9)(16, "a", 10);
+      __vite_ssr_import_3__.\u0275\u0275text(17, "Contact");
+      __vite_ssr_import_3__.\u0275\u0275elementEnd();
+      __vite_ssr_import_3__.\u0275\u0275elementStart(18, "button", 11);
+      __vite_ssr_import_3__.\u0275\u0275listener("click", function BannerComponent_Template_button_click_18_listener() {
+        return ctx.toggleMenu();
+      });
+      __vite_ssr_import_3__.\u0275\u0275elementStart(19, "span", 12);
+      __vite_ssr_import_3__.\u0275\u0275element(20, "span")(21, "span")(22, "span");
+      __vite_ssr_import_3__.\u0275\u0275elementEnd()()()();
+      __vite_ssr_import_3__.\u0275\u0275conditionalCreate(23, BannerComponent_Conditional_23_Template, 24, 2, "nav", 13);
+      __vite_ssr_import_3__.\u0275\u0275elementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_3__.\u0275\u0275advance(3);
+      __vite_ssr_import_3__.\u0275\u0275property("hovered", ctx.brandHovered());
+      __vite_ssr_import_3__.\u0275\u0275advance(4);
+      __vite_ssr_import_3__.\u0275\u0275property("routerLinkActiveOptions", __vite_ssr_import_3__.\u0275\u0275pureFunction0(7, _c0));
+      __vite_ssr_import_3__.\u0275\u0275advance(11);
+      __vite_ssr_import_3__.\u0275\u0275attribute("aria-expanded", ctx.menuOpen())("aria-label", ctx.menuOpen() ? "Close navigation menu" : "Open navigation menu");
+      __vite_ssr_import_3__.\u0275\u0275advance();
+      __vite_ssr_import_3__.\u0275\u0275classProp("is-open", ctx.menuOpen());
+      __vite_ssr_import_3__.\u0275\u0275advance(4);
+      __vite_ssr_import_3__.\u0275\u0275conditional(ctx.menuOpen() ? 23 : -1);
+    }
+  }, dependencies: [__vite_ssr_import_2__.RouterLink, __vite_ssr_import_2__.RouterLinkActive, __vite_ssr_import_0__.Logo3d], styles: ['\n.site-header[_ngcontent-%COMP%] {\n  position: sticky;\n  top: 0;\n  z-index: 50;\n  background-color: rgba(214, 226, 240, 0.96);\n  border-top: 2px solid var(--%NS%border-ink);\n  border-bottom: 1px solid var(--%NS%border-hairline);\n}\n.header-inner[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 28px;\n  height: 68px;\n}\n.brand-wordmark[_ngcontent-%COMP%] {\n  display: inline-flex;\n  align-items: center;\n  gap: 10px;\n  font-family: var(--%NS%font-display);\n  font-size: clamp(1.1rem, 1.4vw, 1.3rem);\n  font-weight: 700;\n  letter-spacing: -0.03em;\n  color: var(--%NS%text-primary);\n  white-space: nowrap;\n  flex-shrink: 0;\n  transition: color 150ms var(--%NS%ease-out);\n}\n.brand-wordmark[_ngcontent-%COMP%]:hover {\n  color: var(--%NS%accent);\n}\n.primary-nav[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: clamp(18px, 2.2vw, 28px);\n}\n.nav-link[_ngcontent-%COMP%] {\n  position: relative;\n  font-size: 14.5px;\n  font-weight: 500;\n  color: var(--%NS%text-secondary);\n  white-space: nowrap;\n  flex-shrink: 0;\n  padding: 6px 0;\n  transition: color 150ms var(--%NS%ease-out);\n}\n.nav-link[_ngcontent-%COMP%]::after {\n  content: "";\n  position: absolute;\n  left: 0;\n  right: 0;\n  bottom: 0;\n  height: 2px;\n  background-color: var(--%NS%accent);\n  transform: scaleX(0);\n  transform-origin: left center;\n  transition: transform 180ms var(--%NS%ease-out);\n}\n.nav-link[_ngcontent-%COMP%]:hover {\n  color: var(--%NS%text-primary);\n}\n.nav-link[_ngcontent-%COMP%]:hover::after {\n  transform: scaleX(1);\n}\n.nav-link.is-active[_ngcontent-%COMP%] {\n  color: var(--%NS%text-primary);\n  font-weight: 600;\n}\n.nav-link.is-active[_ngcontent-%COMP%]::after {\n  transform: scaleX(1);\n}\n.header-action[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  flex-shrink: 0;\n}\n.header-cta[_ngcontent-%COMP%] {\n  padding: 8px 18px;\n  min-height: 38px;\n  font-size: 13.5px;\n}\n.menu-toggle[_ngcontent-%COMP%] {\n  display: none;\n  align-items: center;\n  justify-content: center;\n  width: 44px;\n  height: 44px;\n  padding: 0;\n  border-radius: var(--%NS%radius-sm);\n  border: 1px solid var(--%NS%border-strong);\n  background-color: var(--%NS%bg-surface);\n  color: var(--%NS%text-primary);\n  transition: background-color 150ms var(--%NS%ease-out), border-color 150ms var(--%NS%ease-out);\n}\n.menu-toggle[_ngcontent-%COMP%]:hover {\n  background-color: var(--%NS%bg-subtle);\n  border-color: var(--%NS%border-ink);\n}\n.menu-bars[_ngcontent-%COMP%] {\n  position: relative;\n  display: block;\n  width: 18px;\n  height: 14px;\n}\n.menu-bars[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  position: absolute;\n  left: 0;\n  width: 100%;\n  height: 2px;\n  border-radius: 1px;\n  background-color: currentColor;\n  transition:\n    transform 180ms var(--%NS%ease-out),\n    opacity 150ms var(--%NS%ease-out),\n    top 180ms var(--%NS%ease-out);\n}\n.menu-bars[_ngcontent-%COMP%]   span[_ngcontent-%COMP%]:nth-child(1) {\n  top: 0;\n}\n.menu-bars[_ngcontent-%COMP%]   span[_ngcontent-%COMP%]:nth-child(2) {\n  top: 6px;\n}\n.menu-bars[_ngcontent-%COMP%]   span[_ngcontent-%COMP%]:nth-child(3) {\n  top: 12px;\n}\n.menu-bars.is-open[_ngcontent-%COMP%]   span[_ngcontent-%COMP%]:nth-child(1) {\n  top: 6px;\n  transform: rotate(45deg);\n}\n.menu-bars.is-open[_ngcontent-%COMP%]   span[_ngcontent-%COMP%]:nth-child(2) {\n  opacity: 0;\n}\n.menu-bars.is-open[_ngcontent-%COMP%]   span[_ngcontent-%COMP%]:nth-child(3) {\n  top: 6px;\n  transform: rotate(-45deg);\n}\n.mobile-nav[_ngcontent-%COMP%] {\n  border-top: 1px solid var(--%NS%border-hairline);\n  background-color: var(--%NS%bg-surface);\n  box-shadow: 0 12px 28px rgba(11, 21, 38, 0.14);\n}\n.mobile-nav-inner[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  padding-top: 8px;\n  padding-bottom: 18px;\n}\n.mobile-nav-link[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  min-height: 48px;\n  padding: 10px 4px;\n  border-bottom: 1px solid var(--%NS%border-hairline);\n  font-family: var(--%NS%font-display);\n  font-size: 16px;\n  font-weight: 600;\n  color: var(--%NS%text-primary);\n  transition: color 150ms var(--%NS%ease-out);\n}\n.mobile-nav-link[_ngcontent-%COMP%]:hover, \n.mobile-nav-link.is-active[_ngcontent-%COMP%] {\n  color: var(--%NS%accent);\n}\n.mobile-nav-num[_ngcontent-%COMP%] {\n  font-size: 11.5px;\n  color: var(--%NS%text-muted);\n}\n.mobile-nav-cta[_ngcontent-%COMP%] {\n  display: none;\n  width: 100%;\n  margin-top: 14px;\n}\n@media (max-width: 799px) {\n  .header-inner[_ngcontent-%COMP%] {\n    height: 62px;\n    gap: 12px;\n  }\n  .primary-nav[_ngcontent-%COMP%] {\n    display: none;\n  }\n  .menu-toggle[_ngcontent-%COMP%] {\n    display: inline-flex;\n  }\n}\n@media (max-width: 420px) {\n  .header-cta[_ngcontent-%COMP%] {\n    display: none;\n  }\n  .mobile-nav-cta[_ngcontent-%COMP%] {\n    display: inline-flex;\n  }\n}'] });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassMetadata(BannerComponent, [{
+    type: __vite_ssr_import_1__.Component,
+    args: [{ selector: "banner", imports: [__vite_ssr_import_2__.RouterLink, __vite_ssr_import_2__.RouterLinkActive, __vite_ssr_import_0__.Logo3d], changeDetection: __vite_ssr_import_1__.ChangeDetectionStrategy.OnPush, host: {
+      "(document:keydown.escape)": "closeMenu()",
+      "(window:resize)": "onResize()"
+    }, template: `<header class="site-header">
+  <div class="container header-inner">
+    <a
+      routerLink="/introduction"
+      class="brand-wordmark"
+      (click)="closeMenu()"
+      (mouseenter)="brandHovered.set(true)"
+      (mouseleave)="brandHovered.set(false)"
+    >
+      <app-logo-3d [hovered]="brandHovered()"></app-logo-3d>
+      <span>Ben Bathen</span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a
+        routerLink="/introduction"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-link"
+      >Overview</a>
+      <a
+        href="#selected-work"
+        (click)="goToWork($event)"
+        class="nav-link"
+      >Selected Work</a>
+      <a
+        routerLink="/resume"
+        routerLinkActive="is-active"
+        class="nav-link"
+      >Resume</a>
+      <a
+        href="https://www.bathen3d.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="nav-link"
+      >3D Archive</a>
+    </nav>
+
+    <div class="header-action">
+      <a href="mailto:benbathen274@gmail.com" class="btn-primary header-cta">Contact</a>
+      <button
+        type="button"
+        class="menu-toggle"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="mobile-nav-drawer"
+        [attr.aria-label]="menuOpen() ? 'Close navigation menu' : 'Open navigation menu'"
+        (click)="toggleMenu()"
+      >
+        <span class="menu-bars" [class.is-open]="menuOpen()" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  @if (menuOpen()) {
+    <nav id="mobile-nav-drawer" class="mobile-nav" aria-label="Mobile navigation">
+      <div class="container mobile-nav-inner">
+        <a
+          routerLink="/introduction"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="mobile-nav-link"
+          (click)="closeMenu()"
+        >
+          <span>Overview</span>
+          <span class="mobile-nav-num mono-num">01</span>
+        </a>
+        <a
+          href="#selected-work"
+          (click)="goToWork($event)"
+          class="mobile-nav-link"
+        >
+          <span>Selected Work</span>
+          <span class="mobile-nav-num mono-num">02</span>
+        </a>
+        <a
+          routerLink="/resume"
+          routerLinkActive="is-active"
+          class="mobile-nav-link"
+          (click)="closeMenu()"
+        >
+          <span>Resume</span>
+          <span class="mobile-nav-num mono-num">03</span>
+        </a>
+        <a
+          href="https://www.bathen3d.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mobile-nav-link"
+          (click)="closeMenu()"
+        >
+          <span>3D Archive &#8599;</span>
+          <span class="mobile-nav-num mono-num">04</span>
+        </a>
+        <a
+          href="mailto:benbathen274@gmail.com"
+          class="btn-primary mobile-nav-cta"
+          (click)="closeMenu()"
+        >Contact Ben Bathen</a>
+      </div>
+    </nav>
+  }
+</header>
+`, styles: ['/* src/app/banner/banner.component.sass */\n.site-header {\n  position: sticky;\n  top: 0;\n  z-index: 50;\n  background-color: rgba(214, 226, 240, 0.96);\n  border-top: 2px solid var(--border-ink);\n  border-bottom: 1px solid var(--border-hairline);\n}\n.header-inner {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 28px;\n  height: 68px;\n}\n.brand-wordmark {\n  display: inline-flex;\n  align-items: center;\n  gap: 10px;\n  font-family: var(--font-display);\n  font-size: clamp(1.1rem, 1.4vw, 1.3rem);\n  font-weight: 700;\n  letter-spacing: -0.03em;\n  color: var(--text-primary);\n  white-space: nowrap;\n  flex-shrink: 0;\n  transition: color 150ms var(--ease-out);\n}\n.brand-wordmark:hover {\n  color: var(--accent);\n}\n.primary-nav {\n  display: flex;\n  align-items: center;\n  gap: clamp(18px, 2.2vw, 28px);\n}\n.nav-link {\n  position: relative;\n  font-size: 14.5px;\n  font-weight: 500;\n  color: var(--text-secondary);\n  white-space: nowrap;\n  flex-shrink: 0;\n  padding: 6px 0;\n  transition: color 150ms var(--ease-out);\n}\n.nav-link::after {\n  content: "";\n  position: absolute;\n  left: 0;\n  right: 0;\n  bottom: 0;\n  height: 2px;\n  background-color: var(--accent);\n  transform: scaleX(0);\n  transform-origin: left center;\n  transition: transform 180ms var(--ease-out);\n}\n.nav-link:hover {\n  color: var(--text-primary);\n}\n.nav-link:hover::after {\n  transform: scaleX(1);\n}\n.nav-link.is-active {\n  color: var(--text-primary);\n  font-weight: 600;\n}\n.nav-link.is-active::after {\n  transform: scaleX(1);\n}\n.header-action {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  flex-shrink: 0;\n}\n.header-cta {\n  padding: 8px 18px;\n  min-height: 38px;\n  font-size: 13.5px;\n}\n.menu-toggle {\n  display: none;\n  align-items: center;\n  justify-content: center;\n  width: 44px;\n  height: 44px;\n  padding: 0;\n  border-radius: var(--radius-sm);\n  border: 1px solid var(--border-strong);\n  background-color: var(--bg-surface);\n  color: var(--text-primary);\n  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);\n}\n.menu-toggle:hover {\n  background-color: var(--bg-subtle);\n  border-color: var(--border-ink);\n}\n.menu-bars {\n  position: relative;\n  display: block;\n  width: 18px;\n  height: 14px;\n}\n.menu-bars span {\n  position: absolute;\n  left: 0;\n  width: 100%;\n  height: 2px;\n  border-radius: 1px;\n  background-color: currentColor;\n  transition:\n    transform 180ms var(--ease-out),\n    opacity 150ms var(--ease-out),\n    top 180ms var(--ease-out);\n}\n.menu-bars span:nth-child(1) {\n  top: 0;\n}\n.menu-bars span:nth-child(2) {\n  top: 6px;\n}\n.menu-bars span:nth-child(3) {\n  top: 12px;\n}\n.menu-bars.is-open span:nth-child(1) {\n  top: 6px;\n  transform: rotate(45deg);\n}\n.menu-bars.is-open span:nth-child(2) {\n  opacity: 0;\n}\n.menu-bars.is-open span:nth-child(3) {\n  top: 6px;\n  transform: rotate(-45deg);\n}\n.mobile-nav {\n  border-top: 1px solid var(--border-hairline);\n  background-color: var(--bg-surface);\n  box-shadow: 0 12px 28px rgba(11, 21, 38, 0.14);\n}\n.mobile-nav-inner {\n  display: flex;\n  flex-direction: column;\n  padding-top: 8px;\n  padding-bottom: 18px;\n}\n.mobile-nav-link {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  min-height: 48px;\n  padding: 10px 4px;\n  border-bottom: 1px solid var(--border-hairline);\n  font-family: var(--font-display);\n  font-size: 16px;\n  font-weight: 600;\n  color: var(--text-primary);\n  transition: color 150ms var(--ease-out);\n}\n.mobile-nav-link:hover,\n.mobile-nav-link.is-active {\n  color: var(--accent);\n}\n.mobile-nav-num {\n  font-size: 11.5px;\n  color: var(--text-muted);\n}\n.mobile-nav-cta {\n  display: none;\n  width: 100%;\n  margin-top: 14px;\n}\n@media (max-width: 799px) {\n  .header-inner {\n    height: 62px;\n    gap: 12px;\n  }\n  .primary-nav {\n    display: none;\n  }\n  .menu-toggle {\n    display: inline-flex;\n  }\n}\n@media (max-width: 420px) {\n  .header-cta {\n    display: none;\n  }\n  .mobile-nav-cta {\n    display: inline-flex;\n  }\n}\n'] }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassDebugInfo(BannerComponent, { className: "BannerComponent", filePath: "src/app/banner/banner.component.ts", lineNumber: 16 });
+})();
+
+
+//# debugId=15ec92f8-5765-5128-acea-88db7596f1cb
+//# sourceMappingURL=chunk-WDDUD6CW.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIi9hcHAvYXBwbGV0L2NodW5rLVdERFVENkNXLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5Il0sW10sWyI3IiwiOCIsIjkiXSx7fSwiL2NodW5rLVhXTzdHMkgyLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9yb3V0ZXIvZmVzbTIwMjIvcm91dGVyLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;AACA;;;;;;;;;;;;ACyDI,iEAA8E,cACpC;AAMpC;AAAA;AAAA;AAAA,yDAAS,kBAAW;IAAA;AAEpB;AAAM;AAAQ;AACd;AAAsC;AAAE,mDAAO;AAEjD;AAEE;AAAA;AAAA;AAAA,yDAAS,uBAAgB;IAAA;AAGzB;AAAM;AAAa;AACnB;AAAsC;AAAE,mDAAO;AAEjD;AAIE;AAAA;AAAA;AAAA,yDAAS,kBAAW;IAAA;AAEpB;AAAM;AAAM;AACZ;AAAsC;AAAE,mDAAO;AAEjD;AAKE;AAAA;AAAA;AAAA,yDAAS,kBAAW;IAAA;AAEpB;AAAM;AAAkB;AACxB;AAAsC;AAAE,mDAAO;AAEjD;AAGE;AAAA;AAAA;AAAA,yDAAS,kBAAW;IAAA;AACrB;AAAkB,mDAAI,EACnB;;;AAvCF;AAAA;;;ADhDJ,IAAO,kBAAP,MAAO,iBAAe;EACT,SAAS,oCAAO,6BAAM;EAC9B,eAAe;AAAA,IAAgB;;;;;;EAC/B,WAAW;AAAA,IAAgB;;;;;;EAEpC,aAAkB;AAChB,SAAK,SAAS,OAAO,CAAC,SAAS,CAAC,IAAI;EACtC;EAEA,YAAiB;AACf,SAAK,SAAS,IAAI,KAAK;EACzB;EAEA,WAAgB;AACd,QAAI,OAAO,WAAW,eAAe,OAAO,cAAc,OAAO,KAAK,SAAQ,GAAI;AAChF,WAAK,SAAS,IAAI,KAAK;IACzB;EACF;EAEA,SAAS,OAAmB;AAC1B,UAAM,eAAc;AACpB,SAAK,UAAS;AACd,QAAI,KAAK,OAAO,IAAI,WAAW,eAAe,GAAG;AAC/C,YAAM,SAAS,SAAS,eAAe,eAAe;AACtD,UAAI,QAAQ;AACV,eAAO,eAAe,EAAE,UAAU,UAAU,OAAO,QAAO,CAAE;MAC9D;IACF,OAAO;AACL,WAAK,OAAO,SAAS,CAAC,eAAe,CAAC,EAAE,KAAK,MAAK;AAChD,mBAAW,MAAK;AACd,gBAAM,SAAS,SAAS,eAAe,eAAe;AACtD,cAAI,QAAQ;AACV,mBAAO,eAAe,EAAE,UAAU,UAAU,OAAO,QAAO,CAAE;UAC9D;QACF,GAAG,EAAE;MACP,CAAC;IACH;EACF;;qCArCW,kBAAe;EAAA;+FAAf,kBAAe;AAAA;AAAf;AAAA;MAAW,sDAAI;AAAA,eAAf;MAAU;;;;ACfvB,qEAA4B,aACU;AAIhC;AAAA,eAAS;MAAW,GAAC;AAAA,eACP,qBAAiB,IAAI;MAAC,GAAC;AAAA,eACvB,qBAAiB,KAAK;MAAC;AAErC;AACA;AAAM;AAAU,qDAAO;AAGzB,kEAAyD;AAMtD;AAAQ;AACT;AAEE;AAAA,eAAS;MAAgB;AAE1B;AAAa;AACd;AAIC;AAAM;AACP;AAKC;AAAU,qDAAI;AAGjB,mEAA2B;AAC8C;AAAO;AAC9E;AAME;AAAA,eAAS;MAAY;AAErB;AACE,4DAAa,YACA;AAEf,qDAAO,EACA,EACL;AAGR;AAgDF;;;AAhGmB;AAAA;AAQX;AAAA;AA0BA;;AAKwB;AAAA;AAS9B;AAAA;;oBDnDU,kCAAY,wCAAkB,4BAAM;;;kGASnC,iBAAe;UAX3B;uBACW,UAAQ,SACT,CAAC,kCAAY,wCAAkB,4BAAM,GAAC,iBAG9B,8CAAwB,QAAM,MACzC;MACJ,6BAA6B;MAC7B,mBAAmB;OACpB;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;GAAA;;;;mGAEU,iBAAe;AAAA","names":[],"ignoreList":[],"sources":["src/app/banner/banner.component.ts","src/app/banner/banner.component.html"],"sourcesContent":["import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';\nimport { Router, RouterLink, RouterLinkActive } from '@angular/router';\nimport { Logo3d } from '../logo-3d/logo-3d';\n\n@Component({\n  selector: 'banner',\n  imports: [RouterLink, RouterLinkActive, Logo3d],\n  templateUrl: './banner.component.html',\n  styleUrl: './banner.component.sass',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  host: {\n    '(document:keydown.escape)': 'closeMenu()',\n    '(window:resize)': 'onResize()'\n  }\n})\nexport class BannerComponent {\n  private readonly router = inject(Router);\n  readonly brandHovered = signal<boolean>(false);\n  readonly menuOpen = signal<boolean>(false);\n\n  toggleMenu(): void {\n    this.menuOpen.update((open) => !open);\n  }\n\n  closeMenu(): void {\n    this.menuOpen.set(false);\n  }\n\n  onResize(): void {\n    if (typeof window !== 'undefined' && window.innerWidth >= 800 && this.menuOpen()) {\n      this.menuOpen.set(false);\n    }\n  }\n\n  goToWork(event: Event): void {\n    event.preventDefault();\n    this.closeMenu();\n    if (this.router.url.startsWith('/introduction')) {\n      const target = document.getElementById('selected-work');\n      if (target) {\n        target.scrollIntoView({ behavior: 'smooth', block: 'start' });\n      }\n    } else {\n      this.router.navigate(['/introduction']).then(() => {\n        setTimeout(() => {\n          const target = document.getElementById('selected-work');\n          if (target) {\n            target.scrollIntoView({ behavior: 'smooth', block: 'start' });\n          }\n        }, 60);\n      });\n    }\n  }\n}\n","<header class=\"site-header\">\n  <div class=\"container header-inner\">\n    <a\n      routerLink=\"/introduction\"\n      class=\"brand-wordmark\"\n      (click)=\"closeMenu()\"\n      (mouseenter)=\"brandHovered.set(true)\"\n      (mouseleave)=\"brandHovered.set(false)\"\n    >\n      <app-logo-3d [hovered]=\"brandHovered()\"></app-logo-3d>\n      <span>Ben Bathen</span>\n    </a>\n\n    <nav class=\"primary-nav\" aria-label=\"Primary navigation\">\n      <a\n        routerLink=\"/introduction\"\n        routerLinkActive=\"is-active\"\n        [routerLinkActiveOptions]=\"{ exact: true }\"\n        class=\"nav-link\"\n      >Overview</a>\n      <a\n        href=\"#selected-work\"\n        (click)=\"goToWork($event)\"\n        class=\"nav-link\"\n      >Selected Work</a>\n      <a\n        routerLink=\"/resume\"\n        routerLinkActive=\"is-active\"\n        class=\"nav-link\"\n      >Resume</a>\n      <a\n        href=\"https://www.bathen3d.com\"\n        target=\"_blank\"\n        rel=\"noopener noreferrer\"\n        class=\"nav-link\"\n      >3D Archive</a>\n    </nav>\n\n    <div class=\"header-action\">\n      <a href=\"mailto:benbathen274@gmail.com\" class=\"btn-primary header-cta\">Contact</a>\n      <button\n        type=\"button\"\n        class=\"menu-toggle\"\n        [attr.aria-expanded]=\"menuOpen()\"\n        aria-controls=\"mobile-nav-drawer\"\n        [attr.aria-label]=\"menuOpen() ? 'Close navigation menu' : 'Open navigation menu'\"\n        (click)=\"toggleMenu()\"\n      >\n        <span class=\"menu-bars\" [class.is-open]=\"menuOpen()\" aria-hidden=\"true\">\n          <span></span>\n          <span></span>\n          <span></span>\n        </span>\n      </button>\n    </div>\n  </div>\n\n  @if (menuOpen()) {\n    <nav id=\"mobile-nav-drawer\" class=\"mobile-nav\" aria-label=\"Mobile navigation\">\n      <div class=\"container mobile-nav-inner\">\n        <a\n          routerLink=\"/introduction\"\n          routerLinkActive=\"is-active\"\n          [routerLinkActiveOptions]=\"{ exact: true }\"\n          class=\"mobile-nav-link\"\n          (click)=\"closeMenu()\"\n        >\n          <span>Overview</span>\n          <span class=\"mobile-nav-num mono-num\">01</span>\n        </a>\n        <a\n          href=\"#selected-work\"\n          (click)=\"goToWork($event)\"\n          class=\"mobile-nav-link\"\n        >\n          <span>Selected Work</span>\n          <span class=\"mobile-nav-num mono-num\">02</span>\n        </a>\n        <a\n          routerLink=\"/resume\"\n          routerLinkActive=\"is-active\"\n          class=\"mobile-nav-link\"\n          (click)=\"closeMenu()\"\n        >\n          <span>Resume</span>\n          <span class=\"mobile-nav-num mono-num\">03</span>\n        </a>\n        <a\n          href=\"https://www.bathen3d.com\"\n          target=\"_blank\"\n          rel=\"noopener noreferrer\"\n          class=\"mobile-nav-link\"\n          (click)=\"closeMenu()\"\n        >\n          <span>3D Archive &#8599;</span>\n          <span class=\"mobile-nav-num mono-num\">04</span>\n        </a>\n        <a\n          href=\"mailto:benbathen274@gmail.com\"\n          class=\"btn-primary mobile-nav-cta\"\n          (click)=\"closeMenu()\"\n        >Contact Ben Bathen</a>\n      </div>\n    </nav>\n  }\n</header>\n"],"file":"/chunk-WDDUD6CW.js"}

@@ -1,0 +1,1046 @@
+__vite_ssr_exportName__("IntroductionComponent", () => { try { return IntroductionComponent } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectionStrategy","Component","computed","signal"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["RouterLink"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+// src/app/introduction/introduction.component.ts
+
+
+
+var _forTrack0 = ($index, $item) => $item.id;
+var _forTrack1 = ($index, $item) => $item.label;
+var _forTrack2 = ($index, $item) => $item.src;
+function IntroductionComponent_Conditional_32_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r1 = __vite_ssr_import_2__.\u0275\u0275getCurrentView();
+    __vite_ssr_import_2__.\u0275\u0275elementStart(0, "img", 38);
+    __vite_ssr_import_2__.\u0275\u0275listener("error", function IntroductionComponent_Conditional_32_Template_img_error_0_listener() {
+      __vite_ssr_import_2__.\u0275\u0275restoreView(_r1);
+      const ctx_r1 = __vite_ssr_import_2__.\u0275\u0275nextContext();
+      return __vite_ssr_import_2__.\u0275\u0275resetView(ctx_r1.onImageError("assets/images/Ben_Bathen.jpg"));
+    });
+    __vite_ssr_import_2__.\u0275\u0275elementEnd();
+  }
+}
+function IntroductionComponent_Conditional_33_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_2__.\u0275\u0275elementStart(0, "div", 18)(1, "span");
+    __vite_ssr_import_2__.\u0275\u0275text(2, "Ben Bathen");
+    __vite_ssr_import_2__.\u0275\u0275elementEnd()();
+  }
+}
+function IntroductionComponent_For_53_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r3 = __vite_ssr_import_2__.\u0275\u0275getCurrentView();
+    __vite_ssr_import_2__.\u0275\u0275elementStart(0, "button", 29);
+    __vite_ssr_import_2__.\u0275\u0275listener("click", function IntroductionComponent_For_53_Template_button_click_0_listener() {
+      const project_r4 = __vite_ssr_import_2__.\u0275\u0275restoreView(_r3).$implicit;
+      const ctx_r1 = __vite_ssr_import_2__.\u0275\u0275nextContext();
+      return __vite_ssr_import_2__.\u0275\u0275resetView(ctx_r1.setFilter(project_r4.id));
+    });
+    __vite_ssr_import_2__.\u0275\u0275text(1);
+    __vite_ssr_import_2__.\u0275\u0275elementEnd();
+  };
+  if (rf & 2) {
+    const project_r4 = ctx.$implicit;
+    const ctx_r1 = __vite_ssr_import_2__.\u0275\u0275nextContext();
+    __vite_ssr_import_2__.\u0275\u0275classProp("is-active", ctx_r1.activeFilter() === project_r4.id);
+    __vite_ssr_import_2__.\u0275\u0275attribute("aria-selected", ctx_r1.activeFilter() === project_r4.id);
+    __vite_ssr_import_2__.\u0275\u0275advance();
+    __vite_ssr_import_2__.\u0275\u0275textInterpolate(project_r4.client);
+  }
+}
+function IntroductionComponent_For_56_Conditional_9_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r5 = __vite_ssr_import_2__.\u0275\u0275getCurrentView();
+    __vite_ssr_import_2__.\u0275\u0275elementStart(0, "div", 45)(1, "img", 55);
+    __vite_ssr_import_2__.\u0275\u0275listener("error", function IntroductionComponent_For_56_Conditional_9_Template_img_error_1_listener() {
+      __vite_ssr_import_2__.\u0275\u0275restoreView(_r5);
+      const project_r6 = __vite_ssr_import_2__.\u0275\u0275nextContext().$implicit;
+      const ctx_r1 = __vite_ssr_import_2__.\u0275\u0275nextContext();
+      return __vite_ssr_import_2__.\u0275\u0275resetView(ctx_r1.onImageError(project_r6.logoSrc));
+    });
+    __vite_ssr_import_2__.\u0275\u0275elementEnd()();
+  };
+  if (rf & 2) {
+    const project_r6 = __vite_ssr_import_2__.\u0275\u0275nextContext().$implicit;
+    __vite_ssr_import_2__.\u0275\u0275advance();
+    __vite_ssr_import_2__.\u0275\u0275property("src", project_r6.logoSrc)("alt", project_r6.logoAlt);
+  }
+}
+function IntroductionComponent_For_56_For_12_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_2__.\u0275\u0275elementStart(0, "div", 47)(1, "dt", 56);
+    __vite_ssr_import_2__.\u0275\u0275text(2);
+    __vite_ssr_import_2__.\u0275\u0275elementEnd();
+    __vite_ssr_import_2__.\u0275\u0275elementStart(3, "dd", 57);
+    __vite_ssr_import_2__.\u0275\u0275text(4);
+    __vite_ssr_import_2__.\u0275\u0275elementEnd()();
+  };
+  if (rf & 2) {
+    const spec_r7 = ctx.$implicit;
+    __vite_ssr_import_2__.\u0275\u0275advance(2);
+    __vite_ssr_import_2__.\u0275\u0275textInterpolate(spec_r7.label);
+    __vite_ssr_import_2__.\u0275\u0275advance(2);
+    __vite_ssr_import_2__.\u0275\u0275textInterpolate(spec_r7.value);
+  }
+}
+function IntroductionComponent_For_56_Conditional_18_Conditional_1_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_2__.\u0275\u0275text(0);
+  };
+  if (rf & 2) {
+    const project_r6 = __vite_ssr_import_2__.\u0275\u0275nextContext(2).$implicit;
+    __vite_ssr_import_2__.\u0275\u0275textInterpolate1(" Show curated ", project_r6.curatedCount, " ");
+  }
+}
+function IntroductionComponent_For_56_Conditional_18_Conditional_2_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_2__.\u0275\u0275text(0);
+  };
+  if (rf & 2) {
+    const project_r6 = __vite_ssr_import_2__.\u0275\u0275nextContext(2).$implicit;
+    __vite_ssr_import_2__.\u0275\u0275textInterpolate1(" Show all ", project_r6.images.length, " plates ");
+  }
+}
+function IntroductionComponent_For_56_Conditional_18_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r8 = __vite_ssr_import_2__.\u0275\u0275getCurrentView();
+    __vite_ssr_import_2__.\u0275\u0275elementStart(0, "button", 58);
+    __vite_ssr_import_2__.\u0275\u0275listener("click", function IntroductionComponent_For_56_Conditional_18_Template_button_click_0_listener() {
+      __vite_ssr_import_2__.\u0275\u0275restoreView(_r8);
+      const project_r6 = __vite_ssr_import_2__.\u0275\u0275nextContext().$implicit;
+      const ctx_r1 = __vite_ssr_import_2__.\u0275\u0275nextContext();
+      return __vite_ssr_import_2__.\u0275\u0275resetView(ctx_r1.toggleProjectExpanded(project_r6.id));
+    });
+    __vite_ssr_import_2__.\u0275\u0275conditionalCreate(1, IntroductionComponent_For_56_Conditional_18_Conditional_1_Template, 1, 1)(2, IntroductionComponent_For_56_Conditional_18_Conditional_2_Template, 1, 1);
+    __vite_ssr_import_2__.\u0275\u0275elementEnd();
+  };
+  if (rf & 2) {
+    const project_r6 = __vite_ssr_import_2__.\u0275\u0275nextContext().$implicit;
+    const ctx_r1 = __vite_ssr_import_2__.\u0275\u0275nextContext();
+    __vite_ssr_import_2__.\u0275\u0275advance();
+    __vite_ssr_import_2__.\u0275\u0275conditional(ctx_r1.isProjectExpanded(project_r6.id) ? 1 : 2);
+  }
+}
+function IntroductionComponent_For_56_For_22_Conditional_2_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r11 = __vite_ssr_import_2__.\u0275\u0275getCurrentView();
+    __vite_ssr_import_2__.\u0275\u0275elementStart(0, "img", 64);
+    __vite_ssr_import_2__.\u0275\u0275listener("error", function IntroductionComponent_For_56_For_22_Conditional_2_Template_img_error_0_listener() {
+      __vite_ssr_import_2__.\u0275\u0275restoreView(_r11);
+      const img_r12 = __vite_ssr_import_2__.\u0275\u0275nextContext().$implicit;
+      const ctx_r1 = __vite_ssr_import_2__.\u0275\u0275nextContext(2);
+      return __vite_ssr_import_2__.\u0275\u0275resetView(ctx_r1.onImageError(img_r12.src));
+    });
+    __vite_ssr_import_2__.\u0275\u0275elementEnd();
+  };
+  if (rf & 2) {
+    const img_r12 = __vite_ssr_import_2__.\u0275\u0275nextContext().$implicit;
+    __vite_ssr_import_2__.\u0275\u0275property("src", img_r12.src)("alt", img_r12.alt);
+  }
+}
+function IntroductionComponent_For_56_For_22_Conditional_3_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_2__.\u0275\u0275elementStart(0, "div", 18)(1, "span");
+    __vite_ssr_import_2__.\u0275\u0275text(2);
+    __vite_ssr_import_2__.\u0275\u0275elementEnd()();
+  };
+  if (rf & 2) {
+    const img_r12 = __vite_ssr_import_2__.\u0275\u0275nextContext().$implicit;
+    __vite_ssr_import_2__.\u0275\u0275advance(2);
+    __vite_ssr_import_2__.\u0275\u0275textInterpolate(img_r12.caption);
+  }
+}
+function IntroductionComponent_For_56_For_22_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r9 = __vite_ssr_import_2__.\u0275\u0275getCurrentView();
+    __vite_ssr_import_2__.\u0275\u0275elementStart(0, "figure", 59)(1, "button", 60);
+    __vite_ssr_import_2__.\u0275\u0275listener("click", function IntroductionComponent_For_56_For_22_Template_button_click_1_listener() {
+      const \u0275$index_152_r10 = __vite_ssr_import_2__.\u0275\u0275restoreView(_r9).$index;
+      const project_r6 = __vite_ssr_import_2__.\u0275\u0275nextContext().$implicit;
+      const ctx_r1 = __vite_ssr_import_2__.\u0275\u0275nextContext();
+      return __vite_ssr_import_2__.\u0275\u0275resetView(ctx_r1.openModal(project_r6, \u0275$index_152_r10));
+    });
+    __vite_ssr_import_2__.\u0275\u0275conditionalCreate(2, IntroductionComponent_For_56_For_22_Conditional_2_Template, 1, 2, "img", 61)(3, IntroductionComponent_For_56_For_22_Conditional_3_Template, 3, 1, "div", 18);
+    __vite_ssr_import_2__.\u0275\u0275elementStart(4, "span", 62);
+    __vite_ssr_import_2__.\u0275\u0275text(5, "Inspect \u2197");
+    __vite_ssr_import_2__.\u0275\u0275elementEnd()();
+    __vite_ssr_import_2__.\u0275\u0275elementStart(6, "figcaption", 63)(7, "span", 20);
+    __vite_ssr_import_2__.\u0275\u0275text(8);
+    __vite_ssr_import_2__.\u0275\u0275elementEnd();
+    __vite_ssr_import_2__.\u0275\u0275elementStart(9, "span", 21);
+    __vite_ssr_import_2__.\u0275\u0275text(10);
+    __vite_ssr_import_2__.\u0275\u0275elementEnd()()();
+  };
+  if (rf & 2) {
+    const img_r12 = ctx.$implicit;
+    const \u0275$index_152_r10 = ctx.$index;
+    const project_r6 = __vite_ssr_import_2__.\u0275\u0275nextContext().$implicit;
+    const ctx_r1 = __vite_ssr_import_2__.\u0275\u0275nextContext();
+    __vite_ssr_import_2__.\u0275\u0275classProp("is-hero-plate", \u0275$index_152_r10 === 0);
+    __vite_ssr_import_2__.\u0275\u0275advance();
+    __vite_ssr_import_2__.\u0275\u0275attribute("aria-label", "Inspect " + project_r6.client + " screenshot: " + img_r12.caption);
+    __vite_ssr_import_2__.\u0275\u0275advance();
+    __vite_ssr_import_2__.\u0275\u0275conditional(!ctx_r1.hasImageFailed(img_r12.src) ? 2 : 3);
+    __vite_ssr_import_2__.\u0275\u0275advance(6);
+    __vite_ssr_import_2__.\u0275\u0275textInterpolate(ctx_r1.formatFigure(\u0275$index_152_r10));
+    __vite_ssr_import_2__.\u0275\u0275advance(2);
+    __vite_ssr_import_2__.\u0275\u0275textInterpolate(img_r12.caption);
+  }
+}
+function IntroductionComponent_For_56_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_2__.\u0275\u0275elementStart(0, "article", 32)(1, "aside", 39)(2, "div", 40)(3, "div", 41)(4, "div", 42)(5, "span", 43);
+    __vite_ssr_import_2__.\u0275\u0275text(6);
+    __vite_ssr_import_2__.\u0275\u0275elementEnd();
+    __vite_ssr_import_2__.\u0275\u0275elementStart(7, "h3", 44);
+    __vite_ssr_import_2__.\u0275\u0275text(8);
+    __vite_ssr_import_2__.\u0275\u0275elementEnd()();
+    __vite_ssr_import_2__.\u0275\u0275conditionalCreate(9, IntroductionComponent_For_56_Conditional_9_Template, 2, 2, "div", 45);
+    __vite_ssr_import_2__.\u0275\u0275elementEnd();
+    __vite_ssr_import_2__.\u0275\u0275elementStart(10, "dl", 46);
+    __vite_ssr_import_2__.\u0275\u0275repeaterCreate(11, IntroductionComponent_For_56_For_12_Template, 5, 2, "div", 47, _forTrack1);
+    __vite_ssr_import_2__.\u0275\u0275elementEnd();
+    __vite_ssr_import_2__.\u0275\u0275elementStart(13, "p", 48);
+    __vite_ssr_import_2__.\u0275\u0275text(14);
+    __vite_ssr_import_2__.\u0275\u0275elementEnd();
+    __vite_ssr_import_2__.\u0275\u0275elementStart(15, "div", 49)(16, "span", 50);
+    __vite_ssr_import_2__.\u0275\u0275text(17);
+    __vite_ssr_import_2__.\u0275\u0275elementEnd();
+    __vite_ssr_import_2__.\u0275\u0275conditionalCreate(18, IntroductionComponent_For_56_Conditional_18_Template, 3, 1, "button", 51);
+    __vite_ssr_import_2__.\u0275\u0275elementEnd()()();
+    __vite_ssr_import_2__.\u0275\u0275elementStart(19, "div", 52)(20, "div", 53);
+    __vite_ssr_import_2__.\u0275\u0275repeaterCreate(21, IntroductionComponent_For_56_For_22_Template, 11, 6, "figure", 54, _forTrack2);
+    __vite_ssr_import_2__.\u0275\u0275elementEnd()()();
+  };
+  if (rf & 2) {
+    const project_r6 = ctx.$implicit;
+    const ctx_r1 = __vite_ssr_import_2__.\u0275\u0275nextContext();
+    const shownImages_r13 = ctx_r1.visibleImages(project_r6);
+    __vite_ssr_import_2__.\u0275\u0275advance(6);
+    __vite_ssr_import_2__.\u0275\u0275textInterpolate2("Plate ", project_r6.index, " \xB7 ", project_r6.sector);
+    __vite_ssr_import_2__.\u0275\u0275advance(2);
+    __vite_ssr_import_2__.\u0275\u0275textInterpolate(project_r6.client);
+    __vite_ssr_import_2__.\u0275\u0275advance();
+    __vite_ssr_import_2__.\u0275\u0275conditional(!ctx_r1.hasImageFailed(project_r6.logoSrc) ? 9 : -1);
+    __vite_ssr_import_2__.\u0275\u0275advance(2);
+    __vite_ssr_import_2__.\u0275\u0275repeater(project_r6.brief);
+    __vite_ssr_import_2__.\u0275\u0275advance(3);
+    __vite_ssr_import_2__.\u0275\u0275textInterpolate(project_r6.description);
+    __vite_ssr_import_2__.\u0275\u0275advance(3);
+    __vite_ssr_import_2__.\u0275\u0275textInterpolate2(" Showing ", shownImages_r13.length, " of ", project_r6.images.length, " plates ");
+    __vite_ssr_import_2__.\u0275\u0275advance();
+    __vite_ssr_import_2__.\u0275\u0275conditional(ctx_r1.hasHiddenPlates(project_r6) ? 18 : -1);
+    __vite_ssr_import_2__.\u0275\u0275advance(2);
+    __vite_ssr_import_2__.\u0275\u0275classProp("exhibition-three", shownImages_r13.length === 3);
+    __vite_ssr_import_2__.\u0275\u0275advance();
+    __vite_ssr_import_2__.\u0275\u0275repeater(shownImages_r13);
+  }
+}
+function IntroductionComponent_Conditional_74_Conditional_2_Conditional_23_For_2_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r15 = __vite_ssr_import_2__.\u0275\u0275getCurrentView();
+    __vite_ssr_import_2__.\u0275\u0275elementStart(0, "button", 82);
+    __vite_ssr_import_2__.\u0275\u0275listener("click", function IntroductionComponent_Conditional_74_Conditional_2_Conditional_23_For_2_Template_button_click_0_listener($event) {
+      const \u0275$index_249_r16 = __vite_ssr_import_2__.\u0275\u0275restoreView(_r15).$index;
+      const ctx_r1 = __vite_ssr_import_2__.\u0275\u0275nextContext(4);
+      return __vite_ssr_import_2__.\u0275\u0275resetView(ctx_r1.selectModalImage(\u0275$index_249_r16, $event));
+    });
+    __vite_ssr_import_2__.\u0275\u0275elementStart(1, "span", 83);
+    __vite_ssr_import_2__.\u0275\u0275text(2);
+    __vite_ssr_import_2__.\u0275\u0275elementEnd()();
+  };
+  if (rf & 2) {
+    const thumb_r17 = ctx.$implicit;
+    const \u0275$index_249_r16 = ctx.$index;
+    const ctx_r1 = __vite_ssr_import_2__.\u0275\u0275nextContext(4);
+    __vite_ssr_import_2__.\u0275\u0275classProp("is-current", \u0275$index_249_r16 === ctx_r1.activeImageIndex());
+    __vite_ssr_import_2__.\u0275\u0275attribute("aria-selected", \u0275$index_249_r16 === ctx_r1.activeImageIndex())("aria-label", "View " + ctx_r1.formatFigure(\u0275$index_249_r16) + ": " + thumb_r17.caption);
+    __vite_ssr_import_2__.\u0275\u0275advance(2);
+    __vite_ssr_import_2__.\u0275\u0275textInterpolate(\u0275$index_249_r16 + 1 < 10 ? "0" + (\u0275$index_249_r16 + 1) : \u0275$index_249_r16 + 1);
+  }
+}
+function IntroductionComponent_Conditional_74_Conditional_2_Conditional_23_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_2__.\u0275\u0275elementStart(0, "div", 80);
+    __vite_ssr_import_2__.\u0275\u0275repeaterCreate(1, IntroductionComponent_Conditional_74_Conditional_2_Conditional_23_For_2_Template, 3, 5, "button", 81, _forTrack2);
+    __vite_ssr_import_2__.\u0275\u0275elementEnd();
+  };
+  if (rf & 2) {
+    __vite_ssr_import_2__.\u0275\u0275nextContext(2);
+    const project_r18 = __vite_ssr_import_2__.\u0275\u0275readContextLet(0);
+    __vite_ssr_import_2__.\u0275\u0275attribute("aria-label", project_r18.client + " plates");
+    __vite_ssr_import_2__.\u0275\u0275advance();
+    __vite_ssr_import_2__.\u0275\u0275repeater(project_r18.images);
+  }
+}
+function IntroductionComponent_Conditional_74_Conditional_2_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r14 = __vite_ssr_import_2__.\u0275\u0275getCurrentView();
+    __vite_ssr_import_2__.\u0275\u0275elementStart(0, "div", 66);
+    __vite_ssr_import_2__.\u0275\u0275listener("click", function IntroductionComponent_Conditional_74_Conditional_2_Template_div_click_0_listener() {
+      __vite_ssr_import_2__.\u0275\u0275restoreView(_r14);
+      const ctx_r1 = __vite_ssr_import_2__.\u0275\u0275nextContext(2);
+      return __vite_ssr_import_2__.\u0275\u0275resetView(ctx_r1.closeModal());
+    });
+    __vite_ssr_import_2__.\u0275\u0275elementStart(1, "div", 67);
+    __vite_ssr_import_2__.\u0275\u0275listener("click", function IntroductionComponent_Conditional_74_Conditional_2_Template_div_click_1_listener($event) {
+      return $event.stopPropagation();
+    });
+    __vite_ssr_import_2__.\u0275\u0275elementStart(2, "div", 68)(3, "div", 69)(4, "span", 70);
+    __vite_ssr_import_2__.\u0275\u0275text(5);
+    __vite_ssr_import_2__.\u0275\u0275elementEnd();
+    __vite_ssr_import_2__.\u0275\u0275elementStart(6, "strong", 71);
+    __vite_ssr_import_2__.\u0275\u0275text(7);
+    __vite_ssr_import_2__.\u0275\u0275elementEnd();
+    __vite_ssr_import_2__.\u0275\u0275elementStart(8, "span", 5);
+    __vite_ssr_import_2__.\u0275\u0275text(9, "\xB7");
+    __vite_ssr_import_2__.\u0275\u0275elementEnd();
+    __vite_ssr_import_2__.\u0275\u0275elementStart(10, "span", 72);
+    __vite_ssr_import_2__.\u0275\u0275text(11);
+    __vite_ssr_import_2__.\u0275\u0275elementEnd()();
+    __vite_ssr_import_2__.\u0275\u0275elementStart(12, "div", 73)(13, "span", 74);
+    __vite_ssr_import_2__.\u0275\u0275text(14);
+    __vite_ssr_import_2__.\u0275\u0275elementEnd();
+    __vite_ssr_import_2__.\u0275\u0275elementStart(15, "button", 75);
+    __vite_ssr_import_2__.\u0275\u0275listener("click", function IntroductionComponent_Conditional_74_Conditional_2_Template_button_click_15_listener($event) {
+      __vite_ssr_import_2__.\u0275\u0275restoreView(_r14);
+      const ctx_r1 = __vite_ssr_import_2__.\u0275\u0275nextContext(2);
+      return __vite_ssr_import_2__.\u0275\u0275resetView(ctx_r1.stepImage(-1, $event));
+    });
+    __vite_ssr_import_2__.\u0275\u0275text(16, "Prev");
+    __vite_ssr_import_2__.\u0275\u0275elementEnd();
+    __vite_ssr_import_2__.\u0275\u0275elementStart(17, "button", 76);
+    __vite_ssr_import_2__.\u0275\u0275listener("click", function IntroductionComponent_Conditional_74_Conditional_2_Template_button_click_17_listener($event) {
+      __vite_ssr_import_2__.\u0275\u0275restoreView(_r14);
+      const ctx_r1 = __vite_ssr_import_2__.\u0275\u0275nextContext(2);
+      return __vite_ssr_import_2__.\u0275\u0275resetView(ctx_r1.stepImage(1, $event));
+    });
+    __vite_ssr_import_2__.\u0275\u0275text(18, "Next");
+    __vite_ssr_import_2__.\u0275\u0275elementEnd();
+    __vite_ssr_import_2__.\u0275\u0275elementStart(19, "button", 77);
+    __vite_ssr_import_2__.\u0275\u0275listener("click", function IntroductionComponent_Conditional_74_Conditional_2_Template_button_click_19_listener() {
+      __vite_ssr_import_2__.\u0275\u0275restoreView(_r14);
+      const ctx_r1 = __vite_ssr_import_2__.\u0275\u0275nextContext(2);
+      return __vite_ssr_import_2__.\u0275\u0275resetView(ctx_r1.closeModal());
+    });
+    __vite_ssr_import_2__.\u0275\u0275text(20, "\xD7");
+    __vite_ssr_import_2__.\u0275\u0275elementEnd()()();
+    __vite_ssr_import_2__.\u0275\u0275elementStart(21, "div", 78);
+    __vite_ssr_import_2__.\u0275\u0275element(22, "img", 79);
+    __vite_ssr_import_2__.\u0275\u0275elementEnd();
+    __vite_ssr_import_2__.\u0275\u0275conditionalCreate(23, IntroductionComponent_Conditional_74_Conditional_2_Conditional_23_Template, 3, 1, "div", 80);
+    __vite_ssr_import_2__.\u0275\u0275elementEnd()();
+  };
+  if (rf & 2) {
+    __vite_ssr_import_2__.\u0275\u0275nextContext();
+    const project_r18 = __vite_ssr_import_2__.\u0275\u0275readContextLet(0);
+    const modalImg_r19 = __vite_ssr_import_2__.\u0275\u0275readContextLet(1);
+    const ctx_r1 = __vite_ssr_import_2__.\u0275\u0275nextContext();
+    __vite_ssr_import_2__.\u0275\u0275attribute("aria-label", project_r18.client + " media preview");
+    __vite_ssr_import_2__.\u0275\u0275advance(5);
+    __vite_ssr_import_2__.\u0275\u0275textInterpolate(ctx_r1.formatFigure(ctx_r1.activeImageIndex()));
+    __vite_ssr_import_2__.\u0275\u0275advance(2);
+    __vite_ssr_import_2__.\u0275\u0275textInterpolate(project_r18.client);
+    __vite_ssr_import_2__.\u0275\u0275advance(4);
+    __vite_ssr_import_2__.\u0275\u0275textInterpolate(modalImg_r19.caption);
+    __vite_ssr_import_2__.\u0275\u0275advance(3);
+    __vite_ssr_import_2__.\u0275\u0275textInterpolate2("", ctx_r1.activeImageIndex() + 1, " / ", project_r18.images.length);
+    __vite_ssr_import_2__.\u0275\u0275advance(8);
+    __vite_ssr_import_2__.\u0275\u0275property("src", modalImg_r19.src)("alt", modalImg_r19.alt);
+    __vite_ssr_import_2__.\u0275\u0275advance();
+    __vite_ssr_import_2__.\u0275\u0275conditional(project_r18.images.length > 1 ? 23 : -1);
+  }
+}
+function IntroductionComponent_Conditional_74_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_2__.\u0275\u0275declareLet(0)(1);
+    __vite_ssr_import_2__.\u0275\u0275conditionalCreate(2, IntroductionComponent_Conditional_74_Conditional_2_Template, 24, 9, "div", 65);
+  };
+  if (rf & 2) {
+    const ctx_r1 = __vite_ssr_import_2__.\u0275\u0275nextContext();
+    const project_r20 = __vite_ssr_import_2__.\u0275\u0275storeLet(ctx_r1.activeProject());
+    __vite_ssr_import_2__.\u0275\u0275advance();
+    const modalImg_r21 = __vite_ssr_import_2__.\u0275\u0275storeLet(ctx_r1.currentModalImage());
+    __vite_ssr_import_2__.\u0275\u0275advance();
+    __vite_ssr_import_2__.\u0275\u0275conditional(project_r20 && modalImg_r21 ? 2 : -1);
+  }
+}
+var IntroductionComponent = class _IntroductionComponent {
+  activeFilter = (0,__vite_ssr_import_0__.signal)(
+    "all",
+    ...ngDevMode ? [{ debugName: "activeFilter" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  failedImages = (0,__vite_ssr_import_0__.signal)(
+    /* @__PURE__ */ new Set(),
+    ...ngDevMode ? [{ debugName: "failedImages" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  expandedProjects = (0,__vite_ssr_import_0__.signal)(
+    /* @__PURE__ */ new Set(),
+    ...ngDevMode ? [{ debugName: "expandedProjects" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  modalVisible = (0,__vite_ssr_import_0__.signal)(
+    false,
+    ...ngDevMode ? [{ debugName: "modalVisible" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  activeProject = (0,__vite_ssr_import_0__.signal)(
+    null,
+    ...ngDevMode ? [{ debugName: "activeProject" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  activeImageIndex = (0,__vite_ssr_import_0__.signal)(
+    0,
+    ...ngDevMode ? [{ debugName: "activeImageIndex" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  projects = [
+    {
+      id: "halliburton",
+      index: "01",
+      client: "Halliburton",
+      sector: "3D Spatial Telemetry",
+      brief: [
+        { label: "Engagement", value: "Capgemini Contract" },
+        { label: "Core Stack", value: "Angular 16 \xB7 RxJS \xB7 NgRx" },
+        { label: "3D Engine", value: "Three.js \xB7 WebGL \xB7 GLSL \xB7 Maya" },
+        { label: "Quality", value: "Jasmine / Karma \xB7 Azure \xB7 Java REST" }
+      ],
+      logoSrc: "assets/images/Halliburton/halliburton.webp",
+      logoAlt: "Halliburton logo",
+      description: "Front-end developer at Capgemini working on a contract for Halliburton. We created a web-based 3D visualization of Halliburton's oil pipeline to help pipeline engineers analyze telemetry more efficiently. Built as an Angular component using Angular 16, RxJS, Three.js/WebGL, custom GLSL shaders, and Maya, with NgRx state management, Jasmine/Karma unit tests, Azure, and contributions to Java REST services.",
+      images: [
+        {
+          src: "assets/images/Halliburton/Pipeline_01.png",
+          alt: "Halliburton 3D oil pipeline WebGL visualization overview",
+          caption: "3D WebGL pipeline spatial inspection view"
+        },
+        {
+          src: "assets/images/Halliburton/pipeline_02.png",
+          alt: "Halliburton pipeline cross-section and telemetry view",
+          caption: "Custom GLSL shader inspection and telemetry overlay"
+        },
+        {
+          src: "assets/images/Halliburton/pipeline_03.png",
+          alt: "Halliburton pipeline detailed engineering interface",
+          caption: "Interactive Angular component controls and 3D viewport"
+        }
+      ]
+    },
+    {
+      id: "google",
+      index: "02",
+      client: "Google",
+      sector: "Data Center Infrastructure",
+      brief: [
+        { label: "Engagement", value: "InfoObjects \xB7 Sunnyvale, CA" },
+        { label: "Team", value: "Power Topology Engineering" },
+        { label: "Core Stack", value: "Angular 10 \xB7 Three.js \xB7 RxJS \xB7 TypeScript" },
+        { label: "Verification", value: "90% Jasmine / Karma Test Coverage" }
+      ],
+      logoSrc: "assets/images/Google/Google_2015_logo.svg.webp",
+      logoAlt: "Google logo",
+      description: "Contractor via InfoObjects on-site at Google in Sunnyvale, CA, partnering with Google's Power Topology team to build an Angular and Three.js interface. The application helps manage electricity distribution across Google data centers and configure individual racks for peak efficiency. Delivered interactive Three.js visualizations and RxJS-driven UI in TypeScript with 90% Jasmine/Karma test coverage.",
+      images: [
+        {
+          src: "assets/images/Google/Screen Shot 2021-07-28 at 4.55.51 PM.png",
+          alt: "Google Power Topology 3D rack visualization interface",
+          caption: "Data center power topology rack layout"
+        },
+        {
+          src: "assets/images/Google/Screen Shot 2021-07-28 at 4.55.55 PM.png",
+          alt: "Google Power Topology electrical distribution view",
+          caption: "Power distribution configuration workspace"
+        },
+        {
+          src: "assets/images/Google/Screen Shot 2021-07-28 at 4.56.11 PM.png",
+          alt: "Google Power Topology efficiency analysis panel",
+          caption: "Interactive efficiency diagnostics and rack states"
+        },
+        {
+          src: "assets/images/Google/Screen Shot 2021-07-28 at 4.56.56 PM.png",
+          alt: "Google Power Topology system overview",
+          caption: "Three.js visualization with Angular inspector panel"
+        }
+      ]
+    },
+    {
+      id: "its",
+      index: "03",
+      client: "ITS Logistics",
+      sector: "Enterprise Supply Chain",
+      brief: [
+        { label: "Engagement", value: "Nexient Contract" },
+        { label: "Core Stack", value: "Angular 12 \xB7 TypeScript \xB7 NgRx" },
+        { label: "Architecture", value: "Reusable Modules \xB7 Reactive Services" },
+        { label: "Scope", value: "Operations, Dispatch & Analytics UI" }
+      ],
+      logoSrc: "assets/images/ITS/its-logistics-icon.png",
+      logoAlt: "ITS Logistics logo",
+      description: "Front-end developer at Nexient delivering enterprise Angular applications for logistics and supply-chain operations. Built reusable Angular 12 components, NgRx state architecture, services, and unit tests in close collaboration with back-end engineering teams.",
+      curatedCount: 4,
+      images: [
+        { src: "assets/images/ITS/ITS_page_01.png", alt: "ITS Logistics application screen 1", caption: "Operations dashboard overview" },
+        { src: "assets/images/ITS/ITS_page_02.png", alt: "ITS Logistics application screen 2", caption: "Shipment scheduling workflow" },
+        { src: "assets/images/ITS/ITS_page_03.png", alt: "ITS Logistics application screen 3", caption: "Carrier management view" },
+        { src: "assets/images/ITS/ITS_page_04.png", alt: "ITS Logistics application screen 4", caption: "Order tracking details" },
+        { src: "assets/images/ITS/ITS_page_06.png", alt: "ITS Logistics application screen 5", caption: "Freight routing controls" },
+        { src: "assets/images/ITS/ITS_page_07.png", alt: "ITS Logistics application screen 6", caption: "Dispatch table and filtering" },
+        { src: "assets/images/ITS/ITS_page_08.png", alt: "ITS Logistics application screen 7", caption: "Warehouse allocation summary" },
+        { src: "assets/images/ITS/ITS_page_09.png", alt: "ITS Logistics application screen 8", caption: "Account configuration module" },
+        { src: "assets/images/ITS/ITS_page_10.png", alt: "ITS Logistics application screen 9", caption: "Reporting and analytics view" }
+      ]
+    },
+    {
+      id: "uline",
+      index: "04",
+      client: "Uline",
+      sector: "Design-System Commerce",
+      brief: [
+        { label: "Engagement", value: "Nexient Contract" },
+        { label: "Core Stack", value: "Angular 12 \xB7 TypeScript \xB7 NgRx" },
+        { label: "Design Ops", value: "Figma Specifications to Production UI" },
+        { label: "Focus", value: "High-Throughput Catalog & Fulfillment" }
+      ],
+      logoSrc: "assets/images/Uline/uline_icon.png",
+      logoAlt: "Uline logo",
+      description: "Enterprise front-end engagement through Nexient translating Figma specifications into accessible, high-throughput Angular 12 interfaces with NgRx state management and comprehensive unit testing.",
+      curatedCount: 4,
+      images: [
+        { src: "assets/images/Uline/Uline_Figma_Example.png", alt: "Uline Figma specification and component design", caption: "Figma design specification to Angular implementation" },
+        { src: "assets/images/Uline/Uline_page_01.png", alt: "Uline web application screen 1", caption: "Catalog and order interface" },
+        { src: "assets/images/Uline/Uline_page_02.png", alt: "Uline web application screen 2", caption: "Item detail and specification panel" },
+        { src: "assets/images/Uline/Uline_page_03.png", alt: "Uline web application screen 3", caption: "Fulfillment workflow view" },
+        { src: "assets/images/Uline/Uline_page_04.png", alt: "Uline web application screen 4", caption: "Account and inventory management" }
+      ]
+    }
+  ];
+  filteredProjects = (0,__vite_ssr_import_0__.computed)(
+    () => {
+      const filter = this.activeFilter();
+      if (filter === "all") {
+        return this.projects;
+      };
+      return this.projects.filter((project) => project.id === filter);
+    },
+    ...ngDevMode ? [{ debugName: "filteredProjects" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  currentModalImage = (0,__vite_ssr_import_0__.computed)(
+    () => {
+      const project = this.activeProject();
+      if (!project) {
+        return null;
+      };
+      return project.images[this.activeImageIndex()] ?? null;
+    },
+    ...ngDevMode ? [{ debugName: "currentModalImage" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  setFilter(filterId) {
+    this.activeFilter.set(filterId);
+  }
+  isProjectExpanded(projectId) {
+    return this.expandedProjects().has(projectId);
+  }
+  toggleProjectExpanded(projectId) {
+    this.expandedProjects.update((current) => {
+      const next = new Set(current);
+      if (next.has(projectId)) {
+        next.delete(projectId);
+      } else {
+        next.add(projectId);
+      };
+      return next;
+    });
+  }
+  visibleImages(project) {
+    if (!project.curatedCount || this.isProjectExpanded(project.id)) {
+      return project.images;
+    };
+    return project.images.slice(0, project.curatedCount);
+  }
+  hasHiddenPlates(project) {
+    return Boolean(project.curatedCount && project.images.length > project.curatedCount);
+  }
+  formatFigure(index) {
+    const num = index + 1;
+    return num < 10 ? `Fig. 0${num}` : `Fig. ${num}`;
+  }
+  scrollToWork() {
+    const el = document.getElementById("selected-work");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+  openModal(project, index) {
+    this.activeProject.set(project);
+    this.activeImageIndex.set(index);
+    this.modalVisible.set(true);
+  }
+  selectModalImage(index, event) {
+    if (event) {
+      event.stopPropagation();
+    };
+    this.activeImageIndex.set(index);
+  }
+  closeModal() {
+    this.modalVisible.set(false);
+    this.activeProject.set(null);
+    this.activeImageIndex.set(0);
+  }
+  stepImage(delta, event) {
+    if (event) {
+      event.stopPropagation();
+    };
+    const project = this.activeProject();
+    if (!project) {
+      return;
+    };
+    const total = project.images.length;
+    this.activeImageIndex.update((idx) => (idx + delta + total) % total);
+  }
+  onImageError(src) {
+    this.failedImages.update((current) => {
+      const next = new Set(current);
+      next.add(src);
+      return next;
+    });
+  }
+  hasImageFailed(src) {
+    return this.failedImages().has(src);
+  }
+  handleKeydown(event) {
+    if (!this.modalVisible()) {
+      return;
+    };
+    if (event.key === "Escape") {
+      this.closeModal();
+    } else if (event.key === "ArrowRight") {
+      this.stepImage(1);
+    } else if (event.key === "ArrowLeft") {
+      this.stepImage(-1);
+    }
+  }
+  static \u0275fac = function IntroductionComponent_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _IntroductionComponent)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_2__.\u0275\u0275defineComponent({ type: _IntroductionComponent, selectors: [["app-introduction"]], hostBindings: function IntroductionComponent_HostBindings(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_2__.\u0275\u0275listener("keydown", function IntroductionComponent_keydown_HostBindingHandler($event) {
+        return ctx.handleKeydown($event);
+      }, __vite_ssr_import_2__.\u0275\u0275resolveDocument);
+    }
+  }, decls: 75, vars: 5, consts: [[1, "hero-section"], [1, "container"], [1, "hero-grid"], [1, "hero-copy"], [1, "hero-kicker"], ["aria-hidden", "true"], [1, "hero-title"], [1, "hero-title-role"], ["aria-hidden", "true", 1, "scotch-rule", "scotch-rule-short", "hero-rule"], [1, "hero-standfirst"], ["aria-hidden", "true", 1, "standfirst-dash"], [1, "hero-body"], [1, "hero-actions"], ["type", "button", 1, "btn-primary", 3, "click"], ["routerLink", "/resume", 1, "btn-secondary"], [1, "hero-portrait"], [1, "portrait-frame"], ["src", "assets/images/Ben_Bathen.jpg", "alt", "Portrait of Ben Bathen", "referrerpolicy", "no-referrer", 1, "portrait-img"], [1, "media-fallback"], [1, "editorial-caption", "portrait-caption"], [1, "fig-num", "mono-num"], [1, "fig-text"], ["id", "selected-work", 1, "work-section"], [1, "work-header"], [1, "work-heading-block"], [1, "work-kicker", "mono-num"], [1, "section-heading"], [1, "section-subcopy"], ["role", "tablist", "aria-label", "Filter projects by client", 1, "filter-bar"], ["type", "button", "role", "tab", 1, "filter-btn", 3, "click"], ["type", "button", "role", "tab", 1, "filter-btn", 3, "is-active"], ["aria-hidden", "true", 1, "scotch-rule", "work-divider"], [1, "case-spread"], ["aria-label", "Section navigation", 1, "folio-nav"], [1, "folio-crumb"], [1, "folio-current"], ["routerLink", "/resume", 1, "folio-link"], ["aria-hidden", "true", 1, "folio-arrow"], ["src", "assets/images/Ben_Bathen.jpg", "alt", "Portrait of Ben Bathen", "referrerpolicy", "no-referrer", 1, "portrait-img", 3, "error"], [1, "case-marginalia"], [1, "marginalia-sticky"], [1, "case-top-row"], [1, "case-title-block"], [1, "case-index", "mono-num"], [1, "case-title"], [1, "client-logo-box"], [1, "brief-table"], [1, "brief-row"], [1, "case-description"], [1, "plate-footer"], [1, "plate-count", "mono-num"], ["type", "button", 1, "curate-toggle"], [1, "case-exhibition"], [1, "exhibition-grid"], [1, "plate-figure", 3, "is-hero-plate"], ["referrerpolicy", "no-referrer", "loading", "lazy", 1, "client-logo", 3, "error", "src", "alt"], [1, "brief-key"], [1, "brief-val"], ["type", "button", 1, "curate-toggle", 3, "click"], [1, "plate-figure"], ["type", "button", 1, "media-tile", 3, "click"], ["referrerpolicy", "no-referrer", "loading", "lazy", 1, "tile-img", 3, "src", "alt"], ["aria-hidden", "true", 1, "tile-inspect-cue"], [1, "editorial-caption"], ["referrerpolicy", "no-referrer", "loading", "lazy", 1, "tile-img", 3, "error", "src", "alt"], ["role", "dialog", "aria-modal", "true", 1, "lightbox-backdrop"], ["role", "dialog", "aria-modal", "true", 1, "lightbox-backdrop", 3, "click"], [1, "lightbox-dialog", 3, "click"], [1, "lightbox-topbar"], [1, "lightbox-meta"], [1, "lightbox-fig", "mono-num"], [1, "lightbox-client"], [1, "lightbox-caption"], [1, "lightbox-controls"], [1, "lightbox-counter", "mono-num"], ["type", "button", "aria-label", "Previous image", 1, "lightbox-btn", 3, "click"], ["type", "button", "aria-label", "Next image", 1, "lightbox-btn", 3, "click"], ["type", "button", "aria-label", "Close preview", 1, "lightbox-close", 3, "click"], [1, "lightbox-stage"], ["referrerpolicy", "no-referrer", 1, "lightbox-img", 3, "src", "alt"], ["role", "tablist", 1, "lightbox-strip"], ["type", "button", "role", "tab", 1, "lightbox-thumb", 3, "is-current"], ["type", "button", "role", "tab", 1, "lightbox-thumb", 3, "click"], [1, "mono-num"]], template: function IntroductionComponent_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_2__.\u0275\u0275elementStart(0, "section", 0)(1, "div", 1)(2, "div", 2)(3, "div", 3)(4, "p", 4)(5, "span");
+      __vite_ssr_import_2__.\u0275\u0275text(6, "Front-End Engineer");
+      __vite_ssr_import_2__.\u0275\u0275elementEnd();
+      __vite_ssr_import_2__.\u0275\u0275elementStart(7, "span", 5);
+      __vite_ssr_import_2__.\u0275\u0275text(8, "\xB7");
+      __vite_ssr_import_2__.\u0275\u0275elementEnd();
+      __vite_ssr_import_2__.\u0275\u0275elementStart(9, "span");
+      __vite_ssr_import_2__.\u0275\u0275text(10, "Angular & 3D WebGL");
+      __vite_ssr_import_2__.\u0275\u0275elementEnd();
+      __vite_ssr_import_2__.\u0275\u0275elementStart(11, "span", 5);
+      __vite_ssr_import_2__.\u0275\u0275text(12, "\xB7");
+      __vite_ssr_import_2__.\u0275\u0275elementEnd();
+      __vite_ssr_import_2__.\u0275\u0275elementStart(13, "span");
+      __vite_ssr_import_2__.\u0275\u0275text(14, "Santa Clara, CA");
+      __vite_ssr_import_2__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_2__.\u0275\u0275elementStart(15, "h1", 6);
+      __vite_ssr_import_2__.\u0275\u0275text(16, " Ben Bathen ");
+      __vite_ssr_import_2__.\u0275\u0275elementStart(17, "span", 7);
+      __vite_ssr_import_2__.\u0275\u0275text(18, "Front-End & 3D Visualization Developer");
+      __vite_ssr_import_2__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_2__.\u0275\u0275element(19, "div", 8);
+      __vite_ssr_import_2__.\u0275\u0275elementStart(20, "p", 9);
+      __vite_ssr_import_2__.\u0275\u0275element(21, "span", 10);
+      __vite_ssr_import_2__.\u0275\u0275text(22, " I am a front-end developer with extensive experience building dynamic, responsive web applications using Angular, TypeScript, RxJS, NgRx, and React. I have strong skills in HTML, CSS, JavaScript, and data visualization, including 3D and interactive graphics with Three.js, WebGL, and Google Charts. My background also includes three years of back-end development with RESTful Java services and Node.js, giving me full-stack insight and collaboration skills. ");
+      __vite_ssr_import_2__.\u0275\u0275elementEnd();
+      __vite_ssr_import_2__.\u0275\u0275elementStart(23, "p", 11);
+      __vite_ssr_import_2__.\u0275\u0275text(24, " I have delivered high-impact projects for clients such as Google (internal tools for Power Topology and Pixel teams), Halliburton (3D oil pipeline visualization), and Southern Company (migrating AngularJS to Angular 12). These roles highlight my expertise in modern Angular features, state management with NgRx, and upgrading legacy systems in agile environments. ");
+      __vite_ssr_import_2__.\u0275\u0275elementEnd();
+      __vite_ssr_import_2__.\u0275\u0275elementStart(25, "div", 12)(26, "button", 13);
+      __vite_ssr_import_2__.\u0275\u0275listener("click", function IntroductionComponent_Template_button_click_26_listener() {
+        return ctx.scrollToWork();
+      });
+      __vite_ssr_import_2__.\u0275\u0275text(27, "Explore Selected Work");
+      __vite_ssr_import_2__.\u0275\u0275elementEnd();
+      __vite_ssr_import_2__.\u0275\u0275elementStart(28, "a", 14);
+      __vite_ssr_import_2__.\u0275\u0275text(29, "View Full Resume");
+      __vite_ssr_import_2__.\u0275\u0275elementEnd()()();
+      __vite_ssr_import_2__.\u0275\u0275elementStart(30, "figure", 15)(31, "div", 16);
+      __vite_ssr_import_2__.\u0275\u0275conditionalCreate(32, IntroductionComponent_Conditional_32_Template, 1, 0, "img", 17)(33, IntroductionComponent_Conditional_33_Template, 3, 0, "div", 18);
+      __vite_ssr_import_2__.\u0275\u0275elementEnd();
+      __vite_ssr_import_2__.\u0275\u0275elementStart(34, "figcaption", 19)(35, "span", 20);
+      __vite_ssr_import_2__.\u0275\u0275text(36, "Fig. 00");
+      __vite_ssr_import_2__.\u0275\u0275elementEnd();
+      __vite_ssr_import_2__.\u0275\u0275elementStart(37, "span", 21);
+      __vite_ssr_import_2__.\u0275\u0275text(38, "Ben Bathen \xB7 Angular, TypeScript, Three.js / WebGL & NgRx");
+      __vite_ssr_import_2__.\u0275\u0275elementEnd()()()()()();
+      __vite_ssr_import_2__.\u0275\u0275elementStart(39, "section", 22)(40, "div", 1)(41, "div", 23)(42, "div", 24)(43, "p", 25);
+      __vite_ssr_import_2__.\u0275\u0275text(44, "01 \u2013 04 \xB7 Selected Exhibition");
+      __vite_ssr_import_2__.\u0275\u0275elementEnd();
+      __vite_ssr_import_2__.\u0275\u0275elementStart(45, "h2", 26);
+      __vite_ssr_import_2__.\u0275\u0275text(46, "Selected Work");
+      __vite_ssr_import_2__.\u0275\u0275elementEnd();
+      __vite_ssr_import_2__.\u0275\u0275elementStart(47, "p", 27);
+      __vite_ssr_import_2__.\u0275\u0275text(48, "Enterprise Angular applications and real-time Three.js / WebGL engineering interfaces.");
+      __vite_ssr_import_2__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_2__.\u0275\u0275elementStart(49, "div", 28)(50, "button", 29);
+      __vite_ssr_import_2__.\u0275\u0275listener("click", function IntroductionComponent_Template_button_click_50_listener() {
+        return ctx.setFilter("all");
+      });
+      __vite_ssr_import_2__.\u0275\u0275text(51, "All Work");
+      __vite_ssr_import_2__.\u0275\u0275elementEnd();
+      __vite_ssr_import_2__.\u0275\u0275repeaterCreate(52, IntroductionComponent_For_53_Template, 2, 4, "button", 30, _forTrack0);
+      __vite_ssr_import_2__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_2__.\u0275\u0275element(54, "div", 31);
+      __vite_ssr_import_2__.\u0275\u0275repeaterCreate(55, IntroductionComponent_For_56_Template, 23, 10, "article", 32, _forTrack0);
+      __vite_ssr_import_2__.\u0275\u0275elementStart(57, "nav", 33)(58, "div", 34)(59, "span", 35);
+      __vite_ssr_import_2__.\u0275\u0275text(60, "Overview");
+      __vite_ssr_import_2__.\u0275\u0275elementEnd();
+      __vite_ssr_import_2__.\u0275\u0275elementStart(61, "span", 5);
+      __vite_ssr_import_2__.\u0275\u0275text(62, "/");
+      __vite_ssr_import_2__.\u0275\u0275elementEnd();
+      __vite_ssr_import_2__.\u0275\u0275elementStart(63, "span", 35);
+      __vite_ssr_import_2__.\u0275\u0275text(64, "Selected Work");
+      __vite_ssr_import_2__.\u0275\u0275elementEnd();
+      __vite_ssr_import_2__.\u0275\u0275elementStart(65, "span", 5);
+      __vite_ssr_import_2__.\u0275\u0275text(66, ">");
+      __vite_ssr_import_2__.\u0275\u0275elementEnd();
+      __vite_ssr_import_2__.\u0275\u0275elementStart(67, "span");
+      __vite_ssr_import_2__.\u0275\u0275text(68, "Resume");
+      __vite_ssr_import_2__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_2__.\u0275\u0275elementStart(69, "a", 36)(70, "span");
+      __vite_ssr_import_2__.\u0275\u0275text(71, "Continue to Full Resume");
+      __vite_ssr_import_2__.\u0275\u0275elementEnd();
+      __vite_ssr_import_2__.\u0275\u0275elementStart(72, "span", 37);
+      __vite_ssr_import_2__.\u0275\u0275text(73, "\u2192");
+      __vite_ssr_import_2__.\u0275\u0275elementEnd()()()()();
+      __vite_ssr_import_2__.\u0275\u0275conditionalCreate(74, IntroductionComponent_Conditional_74_Template, 3, 3);
+    };
+    if (rf & 2) {
+      __vite_ssr_import_2__.\u0275\u0275advance(32);
+      __vite_ssr_import_2__.\u0275\u0275conditional(!ctx.hasImageFailed("assets/images/Ben_Bathen.jpg") ? 32 : 33);
+      __vite_ssr_import_2__.\u0275\u0275advance(18);
+      __vite_ssr_import_2__.\u0275\u0275classProp("is-active", ctx.activeFilter() === "all");
+      __vite_ssr_import_2__.\u0275\u0275attribute("aria-selected", ctx.activeFilter() === "all");
+      __vite_ssr_import_2__.\u0275\u0275advance(2);
+      __vite_ssr_import_2__.\u0275\u0275repeater(ctx.projects);
+      __vite_ssr_import_2__.\u0275\u0275advance(3);
+      __vite_ssr_import_2__.\u0275\u0275repeater(ctx.filteredProjects());
+      __vite_ssr_import_2__.\u0275\u0275advance(19);
+      __vite_ssr_import_2__.\u0275\u0275conditional(ctx.modalVisible() ? 74 : -1);
+    }
+  }, dependencies: [__vite_ssr_import_1__.RouterLink], styles: ["\n.hero-section[_ngcontent-%COMP%] {\n  padding: clamp(32px, 5vw, 64px) 0 clamp(32px, 4.5vw, 52px);\n  border-bottom: 1px solid var(--%NS%border-hairline);\n  background-color: var(--%NS%bg-surface);\n}\n.hero-grid[_ngcontent-%COMP%] {\n  display: grid;\n  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);\n  gap: clamp(28px, 4.5vw, 64px);\n  align-items: start;\n}\n.hero-copy[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  min-width: 0;\n}\n.hero-kicker[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 4px 8px;\n  margin: 0 0 16px;\n  font-family: var(--%NS%font-mono);\n  font-size: clamp(11px, 0.35vw + 10.2px, 12px);\n  font-weight: 500;\n  letter-spacing: 0.04em;\n  text-transform: uppercase;\n  color: var(--%NS%accent);\n}\n.hero-title[_ngcontent-%COMP%] {\n  margin: 0;\n  font-family: var(--%NS%font-display);\n  font-size: clamp(2.25rem, 5vw, 4.4rem);\n  font-weight: 700;\n  line-height: 1.03;\n  letter-spacing: -0.038em;\n  color: var(--%NS%text-primary);\n  text-wrap: balance;\n}\n.hero-title-role[_ngcontent-%COMP%] {\n  display: block;\n  margin-top: 10px;\n  font-family: var(--%NS%font-display);\n  font-size: clamp(1.1rem, 2.1vw, 1.7rem);\n  font-weight: 600;\n  line-height: 1.24;\n  letter-spacing: -0.02em;\n  color: var(--%NS%text-secondary);\n}\n.hero-rule[_ngcontent-%COMP%] {\n  margin: clamp(18px, 2.4vw, 26px) 0;\n}\n.hero-standfirst[_ngcontent-%COMP%] {\n  margin: 0 0 16px;\n  max-width: 58ch;\n  color: var(--%NS%text-primary);\n  font-size: clamp(15px, 0.4vw + 14px, 16.5px);\n  font-weight: 450;\n  line-height: 1.66;\n}\n.standfirst-dash[_ngcontent-%COMP%] {\n  display: inline-block;\n  width: 24px;\n  height: 2px;\n  margin-right: 10px;\n  vertical-align: middle;\n  background-color: var(--%NS%accent);\n}\n.hero-body[_ngcontent-%COMP%] {\n  margin: 0 0 16px;\n  max-width: 58ch;\n  color: var(--%NS%text-secondary);\n  font-size: clamp(14.5px, 0.25vw + 13.8px, 15px);\n  line-height: 1.72;\n}\n.hero-actions[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  flex-wrap: wrap;\n  margin-top: 12px;\n}\n.hero-portrait[_ngcontent-%COMP%] {\n  margin: 0;\n  display: flex;\n  flex-direction: column;\n  width: 100%;\n}\n.portrait-frame[_ngcontent-%COMP%] {\n  aspect-ratio: 4/5;\n  max-height: 460px;\n  border-radius: var(--%NS%radius-lg);\n  overflow: hidden;\n  border: 1px solid var(--%NS%border-hairline);\n  background-color: var(--%NS%bg-subtle);\n  box-shadow: var(--%NS%shadow-img);\n}\n.portrait-img[_ngcontent-%COMP%] {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  object-position: center 22%;\n}\n.editorial-caption[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: baseline;\n  gap: 10px;\n  margin-top: 12px;\n  padding-top: 8px;\n  border-top: 1px solid var(--%NS%border-strong);\n  font-size: 12.5px;\n  line-height: 1.45;\n  color: var(--%NS%text-secondary);\n}\n.fig-num[_ngcontent-%COMP%] {\n  font-size: 11px;\n  font-weight: 600;\n  letter-spacing: 0.04em;\n  text-transform: uppercase;\n  color: var(--%NS%accent);\n  white-space: nowrap;\n  flex-shrink: 0;\n}\n.fig-text[_ngcontent-%COMP%] {\n  color: var(--%NS%text-secondary);\n  min-width: 0;\n}\n.portrait-caption[_ngcontent-%COMP%] {\n  margin-top: 14px;\n}\n.work-section[_ngcontent-%COMP%] {\n  padding-top: clamp(44px, 6vw, 76px);\n  scroll-margin-top: 84px;\n}\n.work-header[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  gap: 20px 24px;\n  flex-wrap: wrap;\n  margin-bottom: 24px;\n}\n.work-heading-block[_ngcontent-%COMP%] {\n  min-width: 0;\n}\n.work-kicker[_ngcontent-%COMP%] {\n  margin: 0 0 8px;\n  font-size: 11.5px;\n  letter-spacing: 0.06em;\n  text-transform: uppercase;\n  color: var(--%NS%accent);\n}\n.section-heading[_ngcontent-%COMP%] {\n  margin: 0;\n  font-family: var(--%NS%font-display);\n  font-size: clamp(1.7rem, 3.2vw, 2.5rem);\n  font-weight: 700;\n  line-height: 1.08;\n  letter-spacing: -0.032em;\n  color: var(--%NS%text-primary);\n}\n.section-subcopy[_ngcontent-%COMP%] {\n  margin: 8px 0 0;\n  max-width: 52ch;\n  font-size: 15px;\n  color: var(--%NS%text-secondary);\n}\n.work-divider[_ngcontent-%COMP%] {\n  margin-bottom: 8px;\n}\n.filter-bar[_ngcontent-%COMP%] {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 4px;\n  max-width: 100%;\n  background-color: var(--%NS%bg-subtle);\n  border: 1px solid var(--%NS%border-strong);\n  border-radius: 10px;\n  flex-wrap: wrap;\n}\n.filter-btn[_ngcontent-%COMP%] {\n  padding: 7px 14px;\n  min-height: 38px;\n  border: none;\n  border-radius: 7px;\n  background: transparent;\n  color: var(--%NS%text-secondary);\n  font-size: 13.5px;\n  font-weight: 500;\n  white-space: nowrap;\n  flex-shrink: 0;\n  transition: background-color 150ms var(--%NS%ease-out), color 150ms var(--%NS%ease-out);\n}\n.filter-btn[_ngcontent-%COMP%]:hover {\n  color: var(--%NS%text-primary);\n}\n.filter-btn.is-active[_ngcontent-%COMP%] {\n  background-color: var(--%NS%bg-boxout);\n  color: var(--%NS%text-on-dark);\n  font-weight: 600;\n}\n.case-spread[_ngcontent-%COMP%] {\n  display: grid;\n  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);\n  gap: clamp(32px, 4vw, 52px);\n  padding: clamp(36px, 4.5vw, 54px) 0;\n  border-bottom: 1px solid var(--%NS%border-strong);\n  align-items: start;\n}\n.case-spread[_ngcontent-%COMP%]:last-of-type {\n  border-bottom: none;\n}\n.case-marginalia[_ngcontent-%COMP%] {\n  height: 100%;\n  min-width: 0;\n}\n.marginalia-sticky[_ngcontent-%COMP%] {\n  position: sticky;\n  top: 92px;\n}\n.case-top-row[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 14px;\n  flex-wrap: wrap;\n  margin-bottom: 20px;\n}\n.case-title-block[_ngcontent-%COMP%] {\n  min-width: 0;\n}\n.case-index[_ngcontent-%COMP%] {\n  display: block;\n  margin-bottom: 6px;\n  font-size: 11px;\n  font-weight: 600;\n  letter-spacing: 0.05em;\n  text-transform: uppercase;\n  color: var(--%NS%accent);\n}\n.case-title[_ngcontent-%COMP%] {\n  margin: 0;\n  font-family: var(--%NS%font-display);\n  font-size: clamp(1.45rem, 2.3vw, 2rem);\n  font-weight: 700;\n  line-height: 1.08;\n  letter-spacing: -0.028em;\n  color: var(--%NS%text-primary);\n}\n.client-logo-box[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  height: 40px;\n  padding: 6px 12px;\n  border-radius: var(--%NS%radius-sm);\n  background-color: var(--%NS%bg-surface);\n  border: 1px solid var(--%NS%border-hairline);\n  box-shadow: var(--%NS%shadow-logo);\n  flex-shrink: 0;\n}\n.client-logo[_ngcontent-%COMP%] {\n  max-height: 24px;\n  max-width: 108px;\n  width: auto;\n  object-fit: contain;\n}\n.brief-table[_ngcontent-%COMP%] {\n  margin: 0 0 22px;\n  border-top: 2px solid var(--%NS%border-ink);\n}\n.brief-row[_ngcontent-%COMP%] {\n  display: grid;\n  grid-template-columns: 92px minmax(0, 1fr);\n  gap: 12px;\n  padding: 8px 0;\n  border-bottom: 1px solid var(--%NS%border-hairline);\n  font-size: 12.5px;\n  line-height: 1.45;\n}\n.brief-key[_ngcontent-%COMP%] {\n  font-family: var(--%NS%font-mono);\n  font-size: 11px;\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n  color: var(--%NS%text-muted);\n  padding-top: 1px;\n}\n.brief-val[_ngcontent-%COMP%] {\n  margin: 0;\n  color: var(--%NS%text-primary);\n  font-weight: 500;\n  overflow-wrap: anywhere;\n}\n.case-description[_ngcontent-%COMP%] {\n  margin: 0 0 22px;\n  max-width: 44ch;\n  font-size: 14.5px;\n  line-height: 1.7;\n  color: var(--%NS%text-secondary);\n}\n.plate-footer[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  flex-wrap: wrap;\n  padding-top: 14px;\n  border-top: 1px solid var(--%NS%border-hairline);\n}\n.plate-count[_ngcontent-%COMP%] {\n  font-size: 11.5px;\n  color: var(--%NS%text-muted);\n}\n.curate-toggle[_ngcontent-%COMP%] {\n  padding: 6px 14px;\n  min-height: 38px;\n  border: 1px solid var(--%NS%border-ink);\n  border-radius: 6px;\n  background-color: var(--%NS%bg-surface);\n  color: var(--%NS%text-primary);\n  font-size: 12.5px;\n  font-weight: 600;\n  transition: background-color 150ms var(--%NS%ease-out), color 150ms var(--%NS%ease-out);\n}\n.curate-toggle[_ngcontent-%COMP%]:hover {\n  background-color: var(--%NS%bg-boxout);\n  color: var(--%NS%text-on-dark);\n}\n.case-exhibition[_ngcontent-%COMP%] {\n  min-width: 0;\n}\n.exhibition-grid[_ngcontent-%COMP%] {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: clamp(20px, 2.4vw, 28px) clamp(16px, 2vw, 24px);\n}\n.plate-figure[_ngcontent-%COMP%] {\n  margin: 0;\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n}\n.plate-figure.is-hero-plate[_ngcontent-%COMP%] {\n  grid-column: 1/-1;\n}\n.plate-figure.is-hero-plate[_ngcontent-%COMP%]   .media-tile[_ngcontent-%COMP%] {\n  aspect-ratio: 16/9;\n}\n.media-tile[_ngcontent-%COMP%] {\n  position: relative;\n  display: block;\n  padding: 0;\n  width: 100%;\n  aspect-ratio: 16/10;\n  border-radius: var(--%NS%radius-md);\n  overflow: hidden;\n  border: 1px solid var(--%NS%border-hairline);\n  background-color: var(--%NS%bg-subtle);\n  box-shadow: var(--%NS%shadow-img);\n  text-align: left;\n}\n.media-tile[_ngcontent-%COMP%]:hover   .tile-img[_ngcontent-%COMP%] {\n  transform: scale(1.022);\n}\n.media-tile[_ngcontent-%COMP%]:hover   .tile-inspect-cue[_ngcontent-%COMP%] {\n  opacity: 1;\n  transform: translateY(0);\n}\n.tile-img[_ngcontent-%COMP%] {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  transition: transform 220ms var(--%NS%ease-out);\n}\n.tile-inspect-cue[_ngcontent-%COMP%] {\n  position: absolute;\n  right: 12px;\n  bottom: 12px;\n  padding: 5px 10px;\n  border-radius: 6px;\n  background-color: rgba(15, 28, 51, 0.88);\n  color: #ffffff;\n  font-family: var(--%NS%font-mono);\n  font-size: 11.5px;\n  font-weight: 500;\n  letter-spacing: 0.02em;\n  opacity: 0;\n  transform: translateY(4px);\n  transition: opacity 180ms var(--%NS%ease-out), transform 180ms var(--%NS%ease-out);\n}\n@media (hover: none) {\n  .tile-inspect-cue[_ngcontent-%COMP%] {\n    opacity: 0.9;\n    transform: translateY(0);\n  }\n}\n.media-fallback[_ngcontent-%COMP%] {\n  width: 100%;\n  height: 100%;\n  min-height: 200px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 20px;\n  color: var(--%NS%text-muted);\n  font-size: 14px;\n  text-align: center;\n}\n.lightbox-backdrop[_ngcontent-%COMP%] {\n  position: fixed;\n  inset: 0;\n  z-index: 200;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: clamp(10px, 2.5vw, 24px);\n  background-color: rgba(11, 15, 25, 0.88);\n  -webkit-backdrop-filter: blur(8px);\n  backdrop-filter: blur(8px);\n}\n.lightbox-dialog[_ngcontent-%COMP%] {\n  width: 100%;\n  max-width: 1120px;\n  max-height: 94vh;\n  max-height: 94dvh;\n  display: flex;\n  flex-direction: column;\n  background-color: #111318;\n  border: 1px solid rgba(255, 255, 255, 0.14);\n  border-radius: var(--%NS%radius-lg);\n  overflow: hidden;\n}\n.lightbox-topbar[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px 16px;\n  padding: 12px 18px;\n  border-bottom: 1px solid rgba(255, 255, 255, 0.1);\n  color: #f8fafc;\n  flex-shrink: 0;\n}\n.lightbox-meta[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 8px 10px;\n  min-width: 0;\n  font-size: 14px;\n}\n.lightbox-fig[_ngcontent-%COMP%] {\n  font-size: 11.5px;\n  letter-spacing: 0.04em;\n  text-transform: uppercase;\n  color: var(--%NS%accent-on-dark);\n  white-space: nowrap;\n  flex-shrink: 0;\n}\n.lightbox-client[_ngcontent-%COMP%] {\n  font-family: var(--%NS%font-display);\n  white-space: nowrap;\n  flex-shrink: 0;\n}\n.lightbox-caption[_ngcontent-%COMP%] {\n  color: #cbd5e1;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.lightbox-controls[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-shrink: 0;\n}\n.lightbox-counter[_ngcontent-%COMP%] {\n  font-size: 12.5px;\n  color: #94a3b8;\n  margin-right: 4px;\n}\n.lightbox-btn[_ngcontent-%COMP%], \n.lightbox-close[_ngcontent-%COMP%] {\n  min-height: 38px;\n  padding: 0 12px;\n  border-radius: 6px;\n  border: 1px solid rgba(255, 255, 255, 0.18);\n  background: rgba(255, 255, 255, 0.06);\n  color: #ffffff;\n  font-size: 13px;\n  font-weight: 500;\n  transition: background-color 150ms var(--%NS%ease-out);\n}\n.lightbox-btn[_ngcontent-%COMP%]:hover, \n.lightbox-close[_ngcontent-%COMP%]:hover {\n  background: rgba(255, 255, 255, 0.16);\n}\n.lightbox-close[_ngcontent-%COMP%] {\n  width: 38px;\n  padding: 0;\n  font-size: 20px;\n  line-height: 1;\n}\n.lightbox-stage[_ngcontent-%COMP%] {\n  flex: 1;\n  min-height: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: clamp(10px, 2vw, 18px);\n  background-color: #0b0d12;\n}\n.lightbox-img[_ngcontent-%COMP%] {\n  max-width: 100%;\n  max-height: 68vh;\n  max-height: 68dvh;\n  width: auto;\n  height: auto;\n  border-radius: 6px;\n  box-shadow: 5px 5px 16px rgba(0, 0, 0, 0.62);\n}\n.lightbox-strip[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  flex-wrap: wrap;\n  padding: 10px 16px;\n  border-top: 1px solid rgba(255, 255, 255, 0.1);\n  background-color: #111318;\n  flex-shrink: 0;\n}\n.lightbox-thumb[_ngcontent-%COMP%] {\n  min-width: 36px;\n  height: 32px;\n  padding: 0 8px;\n  border-radius: 5px;\n  border: 1px solid rgba(255, 255, 255, 0.16);\n  background: transparent;\n  color: #94a3b8;\n  font-size: 12px;\n  transition:\n    background-color 150ms var(--%NS%ease-out),\n    color 150ms var(--%NS%ease-out),\n    border-color 150ms var(--%NS%ease-out);\n}\n.lightbox-thumb[_ngcontent-%COMP%]:hover {\n  color: #ffffff;\n  border-color: rgba(255, 255, 255, 0.4);\n}\n.lightbox-thumb.is-current[_ngcontent-%COMP%] {\n  background-color: var(--%NS%accent);\n  border-color: var(--%NS%accent);\n  color: #ffffff;\n  font-weight: 600;\n}\n@media (max-width: 1180px) {\n  .case-spread[_ngcontent-%COMP%] {\n    grid-template-columns: minmax(250px, 300px) minmax(0, 1fr);\n    gap: 32px;\n  }\n}\n@media (max-width: 1020px) {\n  .case-spread[_ngcontent-%COMP%] {\n    grid-template-columns: 1fr;\n    gap: 28px;\n  }\n  .marginalia-sticky[_ngcontent-%COMP%] {\n    position: static;\n  }\n  .brief-table[_ngcontent-%COMP%] {\n    display: grid;\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n    column-gap: 24px;\n  }\n  .case-description[_ngcontent-%COMP%] {\n    max-width: 68ch;\n  }\n}\n@media (max-width: 820px) {\n  .hero-grid[_ngcontent-%COMP%] {\n    grid-template-columns: 1fr;\n    gap: 32px;\n  }\n  .hero-portrait[_ngcontent-%COMP%] {\n    max-width: 400px;\n  }\n  .portrait-frame[_ngcontent-%COMP%] {\n    aspect-ratio: 4/5;\n    max-height: 440px;\n  }\n}\n@media (max-width: 640px) {\n  .hero-portrait[_ngcontent-%COMP%] {\n    max-width: 100%;\n  }\n  .filter-bar[_ngcontent-%COMP%] {\n    width: 100%;\n    flex-wrap: nowrap;\n    overflow-x: auto;\n    -webkit-overflow-scrolling: touch;\n    scrollbar-width: none;\n  }\n  .filter-bar[_ngcontent-%COMP%]::-webkit-scrollbar {\n    display: none;\n  }\n  .brief-table[_ngcontent-%COMP%] {\n    display: block;\n  }\n  .exhibition-grid[_ngcontent-%COMP%] {\n    grid-template-columns: 1fr;\n  }\n  .plate-figure.is-hero-plate[_ngcontent-%COMP%]   .media-tile[_ngcontent-%COMP%] {\n    aspect-ratio: 16/10;\n  }\n  .lightbox-topbar[_ngcontent-%COMP%] {\n    flex-direction: column;\n    align-items: stretch;\n    padding: 12px 14px;\n  }\n  .lightbox-meta[_ngcontent-%COMP%] {\n    flex-wrap: wrap;\n    font-size: 13px;\n  }\n  .lightbox-caption[_ngcontent-%COMP%] {\n    white-space: normal;\n    width: 100%;\n  }\n  .lightbox-controls[_ngcontent-%COMP%] {\n    justify-content: space-between;\n    width: 100%;\n  }\n  .lightbox-img[_ngcontent-%COMP%] {\n    max-height: 58vh;\n    max-height: 58dvh;\n  }\n}\n@media (max-width: 440px) {\n  .hero-actions[_ngcontent-%COMP%] {\n    flex-direction: column;\n    align-items: stretch;\n  }\n  .hero-actions[_ngcontent-%COMP%]   .btn-primary[_ngcontent-%COMP%], \n   .hero-actions[_ngcontent-%COMP%]   .btn-secondary[_ngcontent-%COMP%] {\n    width: 100%;\n  }\n  .brief-row[_ngcontent-%COMP%] {\n    grid-template-columns: 82px minmax(0, 1fr);\n    gap: 10px;\n  }\n  .curate-toggle[_ngcontent-%COMP%] {\n    width: 100%;\n    min-height: 42px;\n  }\n}"] });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassMetadata(IntroductionComponent, [{
+    type: __vite_ssr_import_0__.Component,
+    args: [{ selector: "app-introduction", imports: [__vite_ssr_import_1__.RouterLink], changeDetection: __vite_ssr_import_0__.ChangeDetectionStrategy.OnPush, host: {
+      "(document:keydown)": "handleKeydown($event)"
+    }, template: `<section class="hero-section">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker">
+          <span>Front-End Engineer</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>Angular &amp; 3D WebGL</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>Santa Clara, CA</span>
+        </p>
+
+        <h1 class="hero-title">
+          Ben Bathen
+          <span class="hero-title-role">Front-End &amp; 3D Visualization Developer</span>
+        </h1>
+
+        <div class="scotch-rule scotch-rule-short hero-rule" aria-hidden="true"></div>
+
+        <p class="hero-standfirst">
+          <span class="standfirst-dash" aria-hidden="true"></span>
+          I am a front-end developer with extensive experience building dynamic, responsive web applications using Angular, TypeScript, RxJS, NgRx, and React. I have strong skills in HTML, CSS, JavaScript, and data
+          visualization, including 3D and interactive graphics with Three.js, WebGL, and Google Charts. My background also
+          includes three years of back-end development with RESTful Java services and Node.js, giving me full-stack
+          insight and collaboration skills.
+        </p>
+
+        <p class="hero-body">
+          I have delivered high-impact projects for clients such as Google (internal tools for Power Topology and Pixel
+          teams), Halliburton (3D oil pipeline visualization), and Southern Company (migrating AngularJS to Angular 12).
+          These roles highlight my expertise in modern Angular features, state management with NgRx, and upgrading legacy
+          systems in agile environments.
+        </p>
+
+        <div class="hero-actions">
+          <button type="button" class="btn-primary" (click)="scrollToWork()">Explore Selected Work</button>
+          <a routerLink="/resume" class="btn-secondary">View Full Resume</a>
+        </div>
+      </div>
+
+      <figure class="hero-portrait">
+        <div class="portrait-frame">
+          @if (!hasImageFailed('assets/images/Ben_Bathen.jpg')) {
+            <img
+              src="assets/images/Ben_Bathen.jpg"
+              alt="Portrait of Ben Bathen"
+              referrerpolicy="no-referrer"
+              class="portrait-img"
+              (error)="onImageError('assets/images/Ben_Bathen.jpg')"
+            />
+          } @else {
+            <div class="media-fallback">
+              <span>Ben Bathen</span>
+            </div>
+          }
+        </div>
+        <figcaption class="editorial-caption portrait-caption">
+          <span class="fig-num mono-num">Fig. 00</span>
+          <span class="fig-text">Ben Bathen &middot; Angular, TypeScript, Three.js / WebGL &amp; NgRx</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="selected-work" class="work-section">
+  <div class="container">
+    <div class="work-header">
+      <div class="work-heading-block">
+        <p class="work-kicker mono-num">01 &ndash; 04 &middot; Selected Exhibition</p>
+        <h2 class="section-heading">Selected Work</h2>
+        <p class="section-subcopy">Enterprise Angular applications and real-time Three.js / WebGL engineering interfaces.</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter projects by client">
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="activeFilter() === 'all'"
+          class="filter-btn"
+          [class.is-active]="activeFilter() === 'all'"
+          (click)="setFilter('all')"
+        >All Work</button>
+        @for (project of projects; track project.id) {
+          <button
+            type="button"
+            role="tab"
+            [attr.aria-selected]="activeFilter() === project.id"
+            class="filter-btn"
+            [class.is-active]="activeFilter() === project.id"
+            (click)="setFilter(project.id)"
+          >{{ project.client }}</button>
+        }
+      </div>
+    </div>
+
+    <div class="scotch-rule work-divider" aria-hidden="true"></div>
+
+    @for (project of filteredProjects(); track project.id) {
+      @let shownImages = visibleImages(project);
+      <article class="case-spread">
+        <aside class="case-marginalia">
+          <div class="marginalia-sticky">
+            <div class="case-top-row">
+              <div class="case-title-block">
+                <span class="case-index mono-num">Plate {{ project.index }} &middot; {{ project.sector }}</span>
+                <h3 class="case-title">{{ project.client }}</h3>
+              </div>
+
+              @if (!hasImageFailed(project.logoSrc)) {
+                <div class="client-logo-box">
+                  <img
+                    [src]="project.logoSrc"
+                    [alt]="project.logoAlt"
+                    referrerpolicy="no-referrer"
+                    loading="lazy"
+                    class="client-logo"
+                    (error)="onImageError(project.logoSrc)"
+                  />
+                </div>
+              }
+            </div>
+
+            <dl class="brief-table">
+              @for (spec of project.brief; track spec.label) {
+                <div class="brief-row">
+                  <dt class="brief-key">{{ spec.label }}</dt>
+                  <dd class="brief-val">{{ spec.value }}</dd>
+                </div>
+              }
+            </dl>
+
+            <p class="case-description">{{ project.description }}</p>
+
+            <div class="plate-footer">
+              <span class="plate-count mono-num">
+                Showing {{ shownImages.length }} of {{ project.images.length }} plates
+              </span>
+              @if (hasHiddenPlates(project)) {
+                <button
+                  type="button"
+                  class="curate-toggle"
+                  (click)="toggleProjectExpanded(project.id)"
+                >
+                  @if (isProjectExpanded(project.id)) {
+                    Show curated {{ project.curatedCount }}
+                  } @else {
+                    Show all {{ project.images.length }} plates
+                  }
+                </button>
+              }
+            </div>
+          </div>
+        </aside>
+
+        <div class="case-exhibition">
+          <div
+            class="exhibition-grid"
+            [class.exhibition-three]="shownImages.length === 3"
+          >
+            @for (img of shownImages; track img.src; let idx = $index) {
+              <figure
+                class="plate-figure"
+                [class.is-hero-plate]="idx === 0"
+              >
+                <button
+                  type="button"
+                  class="media-tile"
+                  (click)="openModal(project, idx)"
+                  [attr.aria-label]="'Inspect ' + project.client + ' screenshot: ' + img.caption"
+                >
+                  @if (!hasImageFailed(img.src)) {
+                    <img
+                      [src]="img.src"
+                      [alt]="img.alt"
+                      referrerpolicy="no-referrer"
+                      loading="lazy"
+                      class="tile-img"
+                      (error)="onImageError(img.src)"
+                    />
+                  } @else {
+                    <div class="media-fallback">
+                      <span>{{ img.caption }}</span>
+                    </div>
+                  }
+                  <span class="tile-inspect-cue" aria-hidden="true">Inspect &#8599;</span>
+                </button>
+
+                <figcaption class="editorial-caption">
+                  <span class="fig-num mono-num">{{ formatFigure(idx) }}</span>
+                  <span class="fig-text">{{ img.caption }}</span>
+                </figcaption>
+              </figure>
+            }
+          </div>
+        </div>
+      </article>
+    }
+
+    <nav class="folio-nav" aria-label="Section navigation">
+      <div class="folio-crumb">
+        <span class="folio-current">Overview</span>
+        <span aria-hidden="true">/</span>
+        <span class="folio-current">Selected Work</span>
+        <span aria-hidden="true">&gt;</span>
+        <span>Resume</span>
+      </div>
+      <a routerLink="/resume" class="folio-link">
+        <span>Continue to Full Resume</span>
+        <span class="folio-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </nav>
+  </div>
+</section>
+
+@if (modalVisible()) {
+  @let project = activeProject();
+  @let modalImg = currentModalImage();
+  @if (project && modalImg) {
+    <div
+      class="lightbox-backdrop"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="project.client + ' media preview'"
+      (click)="closeModal()"
+    >
+      <div class="lightbox-dialog" (click)="$event.stopPropagation()">
+        <div class="lightbox-topbar">
+          <div class="lightbox-meta">
+            <span class="lightbox-fig mono-num">{{ formatFigure(activeImageIndex()) }}</span>
+            <strong class="lightbox-client">{{ project.client }}</strong>
+            <span aria-hidden="true">&middot;</span>
+            <span class="lightbox-caption">{{ modalImg.caption }}</span>
+          </div>
+          <div class="lightbox-controls">
+            <span class="lightbox-counter mono-num">{{ activeImageIndex() + 1 }} / {{ project.images.length }}</span>
+            <button type="button" class="lightbox-btn" (click)="stepImage(-1, $event)" aria-label="Previous image">Prev</button>
+            <button type="button" class="lightbox-btn" (click)="stepImage(1, $event)" aria-label="Next image">Next</button>
+            <button type="button" class="lightbox-close" (click)="closeModal()" aria-label="Close preview">&times;</button>
+          </div>
+        </div>
+
+        <div class="lightbox-stage">
+          <img
+            [src]="modalImg.src"
+            [alt]="modalImg.alt"
+            referrerpolicy="no-referrer"
+            class="lightbox-img"
+          />
+        </div>
+
+        @if (project.images.length > 1) {
+          <div class="lightbox-strip" role="tablist" [attr.aria-label]="project.client + ' plates'">
+            @for (thumb of project.images; track thumb.src; let tIdx = $index) {
+              <button
+                type="button"
+                role="tab"
+                class="lightbox-thumb"
+                [class.is-current]="tIdx === activeImageIndex()"
+                [attr.aria-selected]="tIdx === activeImageIndex()"
+                [attr.aria-label]="'View ' + formatFigure(tIdx) + ': ' + thumb.caption"
+                (click)="selectModalImage(tIdx, $event)"
+              >
+                <span class="mono-num">{{ tIdx + 1 < 10 ? '0' + (tIdx + 1) : tIdx + 1 }}</span>
+              </button>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  }
+}`, styles: ["/* src/app/introduction/introduction.component.sass */\n.hero-section {\n  padding: clamp(32px, 5vw, 64px) 0 clamp(32px, 4.5vw, 52px);\n  border-bottom: 1px solid var(--border-hairline);\n  background-color: var(--bg-surface);\n}\n.hero-grid {\n  display: grid;\n  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);\n  gap: clamp(28px, 4.5vw, 64px);\n  align-items: start;\n}\n.hero-copy {\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  min-width: 0;\n}\n.hero-kicker {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 4px 8px;\n  margin: 0 0 16px;\n  font-family: var(--font-mono);\n  font-size: clamp(11px, 0.35vw + 10.2px, 12px);\n  font-weight: 500;\n  letter-spacing: 0.04em;\n  text-transform: uppercase;\n  color: var(--accent);\n}\n.hero-title {\n  margin: 0;\n  font-family: var(--font-display);\n  font-size: clamp(2.25rem, 5vw, 4.4rem);\n  font-weight: 700;\n  line-height: 1.03;\n  letter-spacing: -0.038em;\n  color: var(--text-primary);\n  text-wrap: balance;\n}\n.hero-title-role {\n  display: block;\n  margin-top: 10px;\n  font-family: var(--font-display);\n  font-size: clamp(1.1rem, 2.1vw, 1.7rem);\n  font-weight: 600;\n  line-height: 1.24;\n  letter-spacing: -0.02em;\n  color: var(--text-secondary);\n}\n.hero-rule {\n  margin: clamp(18px, 2.4vw, 26px) 0;\n}\n.hero-standfirst {\n  margin: 0 0 16px;\n  max-width: 58ch;\n  color: var(--text-primary);\n  font-size: clamp(15px, 0.4vw + 14px, 16.5px);\n  font-weight: 450;\n  line-height: 1.66;\n}\n.standfirst-dash {\n  display: inline-block;\n  width: 24px;\n  height: 2px;\n  margin-right: 10px;\n  vertical-align: middle;\n  background-color: var(--accent);\n}\n.hero-body {\n  margin: 0 0 16px;\n  max-width: 58ch;\n  color: var(--text-secondary);\n  font-size: clamp(14.5px, 0.25vw + 13.8px, 15px);\n  line-height: 1.72;\n}\n.hero-actions {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  flex-wrap: wrap;\n  margin-top: 12px;\n}\n.hero-portrait {\n  margin: 0;\n  display: flex;\n  flex-direction: column;\n  width: 100%;\n}\n.portrait-frame {\n  aspect-ratio: 4/5;\n  max-height: 460px;\n  border-radius: var(--radius-lg);\n  overflow: hidden;\n  border: 1px solid var(--border-hairline);\n  background-color: var(--bg-subtle);\n  box-shadow: var(--shadow-img);\n}\n.portrait-img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  object-position: center 22%;\n}\n.editorial-caption {\n  display: flex;\n  align-items: baseline;\n  gap: 10px;\n  margin-top: 12px;\n  padding-top: 8px;\n  border-top: 1px solid var(--border-strong);\n  font-size: 12.5px;\n  line-height: 1.45;\n  color: var(--text-secondary);\n}\n.fig-num {\n  font-size: 11px;\n  font-weight: 600;\n  letter-spacing: 0.04em;\n  text-transform: uppercase;\n  color: var(--accent);\n  white-space: nowrap;\n  flex-shrink: 0;\n}\n.fig-text {\n  color: var(--text-secondary);\n  min-width: 0;\n}\n.portrait-caption {\n  margin-top: 14px;\n}\n.work-section {\n  padding-top: clamp(44px, 6vw, 76px);\n  scroll-margin-top: 84px;\n}\n.work-header {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  gap: 20px 24px;\n  flex-wrap: wrap;\n  margin-bottom: 24px;\n}\n.work-heading-block {\n  min-width: 0;\n}\n.work-kicker {\n  margin: 0 0 8px;\n  font-size: 11.5px;\n  letter-spacing: 0.06em;\n  text-transform: uppercase;\n  color: var(--accent);\n}\n.section-heading {\n  margin: 0;\n  font-family: var(--font-display);\n  font-size: clamp(1.7rem, 3.2vw, 2.5rem);\n  font-weight: 700;\n  line-height: 1.08;\n  letter-spacing: -0.032em;\n  color: var(--text-primary);\n}\n.section-subcopy {\n  margin: 8px 0 0;\n  max-width: 52ch;\n  font-size: 15px;\n  color: var(--text-secondary);\n}\n.work-divider {\n  margin-bottom: 8px;\n}\n.filter-bar {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 4px;\n  max-width: 100%;\n  background-color: var(--bg-subtle);\n  border: 1px solid var(--border-strong);\n  border-radius: 10px;\n  flex-wrap: wrap;\n}\n.filter-btn {\n  padding: 7px 14px;\n  min-height: 38px;\n  border: none;\n  border-radius: 7px;\n  background: transparent;\n  color: var(--text-secondary);\n  font-size: 13.5px;\n  font-weight: 500;\n  white-space: nowrap;\n  flex-shrink: 0;\n  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);\n}\n.filter-btn:hover {\n  color: var(--text-primary);\n}\n.filter-btn.is-active {\n  background-color: var(--bg-boxout);\n  color: var(--text-on-dark);\n  font-weight: 600;\n}\n.case-spread {\n  display: grid;\n  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);\n  gap: clamp(32px, 4vw, 52px);\n  padding: clamp(36px, 4.5vw, 54px) 0;\n  border-bottom: 1px solid var(--border-strong);\n  align-items: start;\n}\n.case-spread:last-of-type {\n  border-bottom: none;\n}\n.case-marginalia {\n  height: 100%;\n  min-width: 0;\n}\n.marginalia-sticky {\n  position: sticky;\n  top: 92px;\n}\n.case-top-row {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 14px;\n  flex-wrap: wrap;\n  margin-bottom: 20px;\n}\n.case-title-block {\n  min-width: 0;\n}\n.case-index {\n  display: block;\n  margin-bottom: 6px;\n  font-size: 11px;\n  font-weight: 600;\n  letter-spacing: 0.05em;\n  text-transform: uppercase;\n  color: var(--accent);\n}\n.case-title {\n  margin: 0;\n  font-family: var(--font-display);\n  font-size: clamp(1.45rem, 2.3vw, 2rem);\n  font-weight: 700;\n  line-height: 1.08;\n  letter-spacing: -0.028em;\n  color: var(--text-primary);\n}\n.client-logo-box {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  height: 40px;\n  padding: 6px 12px;\n  border-radius: var(--radius-sm);\n  background-color: var(--bg-surface);\n  border: 1px solid var(--border-hairline);\n  box-shadow: var(--shadow-logo);\n  flex-shrink: 0;\n}\n.client-logo {\n  max-height: 24px;\n  max-width: 108px;\n  width: auto;\n  object-fit: contain;\n}\n.brief-table {\n  margin: 0 0 22px;\n  border-top: 2px solid var(--border-ink);\n}\n.brief-row {\n  display: grid;\n  grid-template-columns: 92px minmax(0, 1fr);\n  gap: 12px;\n  padding: 8px 0;\n  border-bottom: 1px solid var(--border-hairline);\n  font-size: 12.5px;\n  line-height: 1.45;\n}\n.brief-key {\n  font-family: var(--font-mono);\n  font-size: 11px;\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n  color: var(--text-muted);\n  padding-top: 1px;\n}\n.brief-val {\n  margin: 0;\n  color: var(--text-primary);\n  font-weight: 500;\n  overflow-wrap: anywhere;\n}\n.case-description {\n  margin: 0 0 22px;\n  max-width: 44ch;\n  font-size: 14.5px;\n  line-height: 1.7;\n  color: var(--text-secondary);\n}\n.plate-footer {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  flex-wrap: wrap;\n  padding-top: 14px;\n  border-top: 1px solid var(--border-hairline);\n}\n.plate-count {\n  font-size: 11.5px;\n  color: var(--text-muted);\n}\n.curate-toggle {\n  padding: 6px 14px;\n  min-height: 38px;\n  border: 1px solid var(--border-ink);\n  border-radius: 6px;\n  background-color: var(--bg-surface);\n  color: var(--text-primary);\n  font-size: 12.5px;\n  font-weight: 600;\n  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);\n}\n.curate-toggle:hover {\n  background-color: var(--bg-boxout);\n  color: var(--text-on-dark);\n}\n.case-exhibition {\n  min-width: 0;\n}\n.exhibition-grid {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: clamp(20px, 2.4vw, 28px) clamp(16px, 2vw, 24px);\n}\n.plate-figure {\n  margin: 0;\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n}\n.plate-figure.is-hero-plate {\n  grid-column: 1/-1;\n}\n.plate-figure.is-hero-plate .media-tile {\n  aspect-ratio: 16/9;\n}\n.media-tile {\n  position: relative;\n  display: block;\n  padding: 0;\n  width: 100%;\n  aspect-ratio: 16/10;\n  border-radius: var(--radius-md);\n  overflow: hidden;\n  border: 1px solid var(--border-hairline);\n  background-color: var(--bg-subtle);\n  box-shadow: var(--shadow-img);\n  text-align: left;\n}\n.media-tile:hover .tile-img {\n  transform: scale(1.022);\n}\n.media-tile:hover .tile-inspect-cue {\n  opacity: 1;\n  transform: translateY(0);\n}\n.tile-img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  transition: transform 220ms var(--ease-out);\n}\n.tile-inspect-cue {\n  position: absolute;\n  right: 12px;\n  bottom: 12px;\n  padding: 5px 10px;\n  border-radius: 6px;\n  background-color: rgba(15, 28, 51, 0.88);\n  color: #ffffff;\n  font-family: var(--font-mono);\n  font-size: 11.5px;\n  font-weight: 500;\n  letter-spacing: 0.02em;\n  opacity: 0;\n  transform: translateY(4px);\n  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);\n}\n@media (hover: none) {\n  .tile-inspect-cue {\n    opacity: 0.9;\n    transform: translateY(0);\n  }\n}\n.media-fallback {\n  width: 100%;\n  height: 100%;\n  min-height: 200px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 20px;\n  color: var(--text-muted);\n  font-size: 14px;\n  text-align: center;\n}\n.lightbox-backdrop {\n  position: fixed;\n  inset: 0;\n  z-index: 200;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: clamp(10px, 2.5vw, 24px);\n  background-color: rgba(11, 15, 25, 0.88);\n  -webkit-backdrop-filter: blur(8px);\n  backdrop-filter: blur(8px);\n}\n.lightbox-dialog {\n  width: 100%;\n  max-width: 1120px;\n  max-height: 94vh;\n  max-height: 94dvh;\n  display: flex;\n  flex-direction: column;\n  background-color: #111318;\n  border: 1px solid rgba(255, 255, 255, 0.14);\n  border-radius: var(--radius-lg);\n  overflow: hidden;\n}\n.lightbox-topbar {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px 16px;\n  padding: 12px 18px;\n  border-bottom: 1px solid rgba(255, 255, 255, 0.1);\n  color: #f8fafc;\n  flex-shrink: 0;\n}\n.lightbox-meta {\n  display: flex;\n  align-items: center;\n  gap: 8px 10px;\n  min-width: 0;\n  font-size: 14px;\n}\n.lightbox-fig {\n  font-size: 11.5px;\n  letter-spacing: 0.04em;\n  text-transform: uppercase;\n  color: var(--accent-on-dark);\n  white-space: nowrap;\n  flex-shrink: 0;\n}\n.lightbox-client {\n  font-family: var(--font-display);\n  white-space: nowrap;\n  flex-shrink: 0;\n}\n.lightbox-caption {\n  color: #cbd5e1;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.lightbox-controls {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-shrink: 0;\n}\n.lightbox-counter {\n  font-size: 12.5px;\n  color: #94a3b8;\n  margin-right: 4px;\n}\n.lightbox-btn,\n.lightbox-close {\n  min-height: 38px;\n  padding: 0 12px;\n  border-radius: 6px;\n  border: 1px solid rgba(255, 255, 255, 0.18);\n  background: rgba(255, 255, 255, 0.06);\n  color: #ffffff;\n  font-size: 13px;\n  font-weight: 500;\n  transition: background-color 150ms var(--ease-out);\n}\n.lightbox-btn:hover,\n.lightbox-close:hover {\n  background: rgba(255, 255, 255, 0.16);\n}\n.lightbox-close {\n  width: 38px;\n  padding: 0;\n  font-size: 20px;\n  line-height: 1;\n}\n.lightbox-stage {\n  flex: 1;\n  min-height: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: clamp(10px, 2vw, 18px);\n  background-color: #0b0d12;\n}\n.lightbox-img {\n  max-width: 100%;\n  max-height: 68vh;\n  max-height: 68dvh;\n  width: auto;\n  height: auto;\n  border-radius: 6px;\n  box-shadow: 5px 5px 16px rgba(0, 0, 0, 0.62);\n}\n.lightbox-strip {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  flex-wrap: wrap;\n  padding: 10px 16px;\n  border-top: 1px solid rgba(255, 255, 255, 0.1);\n  background-color: #111318;\n  flex-shrink: 0;\n}\n.lightbox-thumb {\n  min-width: 36px;\n  height: 32px;\n  padding: 0 8px;\n  border-radius: 5px;\n  border: 1px solid rgba(255, 255, 255, 0.16);\n  background: transparent;\n  color: #94a3b8;\n  font-size: 12px;\n  transition:\n    background-color 150ms var(--ease-out),\n    color 150ms var(--ease-out),\n    border-color 150ms var(--ease-out);\n}\n.lightbox-thumb:hover {\n  color: #ffffff;\n  border-color: rgba(255, 255, 255, 0.4);\n}\n.lightbox-thumb.is-current {\n  background-color: var(--accent);\n  border-color: var(--accent);\n  color: #ffffff;\n  font-weight: 600;\n}\n@media (max-width: 1180px) {\n  .case-spread {\n    grid-template-columns: minmax(250px, 300px) minmax(0, 1fr);\n    gap: 32px;\n  }\n}\n@media (max-width: 1020px) {\n  .case-spread {\n    grid-template-columns: 1fr;\n    gap: 28px;\n  }\n  .marginalia-sticky {\n    position: static;\n  }\n  .brief-table {\n    display: grid;\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n    column-gap: 24px;\n  }\n  .case-description {\n    max-width: 68ch;\n  }\n}\n@media (max-width: 820px) {\n  .hero-grid {\n    grid-template-columns: 1fr;\n    gap: 32px;\n  }\n  .hero-portrait {\n    max-width: 400px;\n  }\n  .portrait-frame {\n    aspect-ratio: 4/5;\n    max-height: 440px;\n  }\n}\n@media (max-width: 640px) {\n  .hero-portrait {\n    max-width: 100%;\n  }\n  .filter-bar {\n    width: 100%;\n    flex-wrap: nowrap;\n    overflow-x: auto;\n    -webkit-overflow-scrolling: touch;\n    scrollbar-width: none;\n  }\n  .filter-bar::-webkit-scrollbar {\n    display: none;\n  }\n  .brief-table {\n    display: block;\n  }\n  .exhibition-grid {\n    grid-template-columns: 1fr;\n  }\n  .plate-figure.is-hero-plate .media-tile {\n    aspect-ratio: 16/10;\n  }\n  .lightbox-topbar {\n    flex-direction: column;\n    align-items: stretch;\n    padding: 12px 14px;\n  }\n  .lightbox-meta {\n    flex-wrap: wrap;\n    font-size: 13px;\n  }\n  .lightbox-caption {\n    white-space: normal;\n    width: 100%;\n  }\n  .lightbox-controls {\n    justify-content: space-between;\n    width: 100%;\n  }\n  .lightbox-img {\n    max-height: 58vh;\n    max-height: 58dvh;\n  }\n}\n@media (max-width: 440px) {\n  .hero-actions {\n    flex-direction: column;\n    align-items: stretch;\n  }\n  .hero-actions .btn-primary,\n  .hero-actions .btn-secondary {\n    width: 100%;\n  }\n  .brief-row {\n    grid-template-columns: 82px minmax(0, 1fr);\n    gap: 10px;\n  }\n  .curate-toggle {\n    width: 100%;\n    min-height: 42px;\n  }\n}\n"] }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassDebugInfo(IntroductionComponent, { className: "IntroductionComponent", filePath: "src/app/introduction/introduction.component.ts", lineNumber: 38 });
+})();
+
+
+//# debugId=d5984c8e-38b5-5da3-9a1c-ee51665211d6
+//# sourceMappingURL=chunk-DBNLM7BB.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIi9hcHAvYXBwbGV0L2NodW5rLURCTkxNN0JCLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiXSxbXSxbIjciLCI4Il0se30sIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvcm91dGVyL2Zlc20yMDIyL3JvdXRlci5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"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","names":[],"ignoreList":[],"sources":["src/app/introduction/introduction.component.ts","src/app/introduction/introduction.component.html"],"sourcesContent":["import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';\nimport { RouterLink } from '@angular/router';\n\nexport interface ProjectImage {\n  src: string;\n  alt: string;\n  caption: string;\n}\n\nexport interface ProjectBriefSpec {\n  label: string;\n  value: string;\n}\n\nexport interface PortfolioProject {\n  id: string;\n  index: string;\n  client: string;\n  sector: string;\n  brief: ProjectBriefSpec[];\n  logoSrc: string;\n  logoAlt: string;\n  description: string;\n  curatedCount?: number;\n  images: ProjectImage[];\n}\n\n@Component({\n  selector: 'app-introduction',\n  imports: [RouterLink],\n  templateUrl: './introduction.component.html',\n  styleUrl: './introduction.component.sass',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  host: {\n    '(document:keydown)': 'handleKeydown($event)'\n  }\n})\nexport class IntroductionComponent {\n  readonly activeFilter = signal<string>('all');\n  readonly failedImages = signal<ReadonlySet<string>>(new Set());\n  readonly expandedProjects = signal<ReadonlySet<string>>(new Set());\n\n  readonly modalVisible = signal<boolean>(false);\n  readonly activeProject = signal<PortfolioProject | null>(null);\n  readonly activeImageIndex = signal<number>(0);\n\n  readonly projects: PortfolioProject[] = [\n    {\n      id: 'halliburton',\n      index: '01',\n      client: 'Halliburton',\n      sector: '3D Spatial Telemetry',\n      brief: [\n        { label: 'Engagement', value: 'Capgemini Contract' },\n        { label: 'Core Stack', value: 'Angular 16 · RxJS · NgRx' },\n        { label: '3D Engine', value: 'Three.js · WebGL · GLSL · Maya' },\n        { label: 'Quality', value: 'Jasmine / Karma · Azure · Java REST' }\n      ],\n      logoSrc: 'assets/images/Halliburton/halliburton.webp',\n      logoAlt: 'Halliburton logo',\n      description:\n        'Front-end developer at Capgemini working on a contract for Halliburton. We created a web-based 3D visualization of Halliburton\\'s oil pipeline to help pipeline engineers analyze telemetry more efficiently. Built as an Angular component using Angular 16, RxJS, Three.js/WebGL, custom GLSL shaders, and Maya, with NgRx state management, Jasmine/Karma unit tests, Azure, and contributions to Java REST services.',\n      images: [\n        {\n          src: 'assets/images/Halliburton/Pipeline_01.png',\n          alt: 'Halliburton 3D oil pipeline WebGL visualization overview',\n          caption: '3D WebGL pipeline spatial inspection view'\n        },\n        {\n          src: 'assets/images/Halliburton/pipeline_02.png',\n          alt: 'Halliburton pipeline cross-section and telemetry view',\n          caption: 'Custom GLSL shader inspection and telemetry overlay'\n        },\n        {\n          src: 'assets/images/Halliburton/pipeline_03.png',\n          alt: 'Halliburton pipeline detailed engineering interface',\n          caption: 'Interactive Angular component controls and 3D viewport'\n        }\n      ]\n    },\n    {\n      id: 'google',\n      index: '02',\n      client: 'Google',\n      sector: 'Data Center Infrastructure',\n      brief: [\n        { label: 'Engagement', value: 'InfoObjects · Sunnyvale, CA' },\n        { label: 'Team', value: 'Power Topology Engineering' },\n        { label: 'Core Stack', value: 'Angular 10 · Three.js · RxJS · TypeScript' },\n        { label: 'Verification', value: '90% Jasmine / Karma Test Coverage' }\n      ],\n      logoSrc: 'assets/images/Google/Google_2015_logo.svg.webp',\n      logoAlt: 'Google logo',\n      description:\n        'Contractor via InfoObjects on-site at Google in Sunnyvale, CA, partnering with Google\\'s Power Topology team to build an Angular and Three.js interface. The application helps manage electricity distribution across Google data centers and configure individual racks for peak efficiency. Delivered interactive Three.js visualizations and RxJS-driven UI in TypeScript with 90% Jasmine/Karma test coverage.',\n      images: [\n        {\n          src: 'assets/images/Google/Screen Shot 2021-07-28 at 4.55.51 PM.png',\n          alt: 'Google Power Topology 3D rack visualization interface',\n          caption: 'Data center power topology rack layout'\n        },\n        {\n          src: 'assets/images/Google/Screen Shot 2021-07-28 at 4.55.55 PM.png',\n          alt: 'Google Power Topology electrical distribution view',\n          caption: 'Power distribution configuration workspace'\n        },\n        {\n          src: 'assets/images/Google/Screen Shot 2021-07-28 at 4.56.11 PM.png',\n          alt: 'Google Power Topology efficiency analysis panel',\n          caption: 'Interactive efficiency diagnostics and rack states'\n        },\n        {\n          src: 'assets/images/Google/Screen Shot 2021-07-28 at 4.56.56 PM.png',\n          alt: 'Google Power Topology system overview',\n          caption: 'Three.js visualization with Angular inspector panel'\n        }\n      ]\n    },\n    {\n      id: 'its',\n      index: '03',\n      client: 'ITS Logistics',\n      sector: 'Enterprise Supply Chain',\n      brief: [\n        { label: 'Engagement', value: 'Nexient Contract' },\n        { label: 'Core Stack', value: 'Angular 12 · TypeScript · NgRx' },\n        { label: 'Architecture', value: 'Reusable Modules · Reactive Services' },\n        { label: 'Scope', value: 'Operations, Dispatch & Analytics UI' }\n      ],\n      logoSrc: 'assets/images/ITS/its-logistics-icon.png',\n      logoAlt: 'ITS Logistics logo',\n      description:\n        'Front-end developer at Nexient delivering enterprise Angular applications for logistics and supply-chain operations. Built reusable Angular 12 components, NgRx state architecture, services, and unit tests in close collaboration with back-end engineering teams.',\n      curatedCount: 4,\n      images: [\n        { src: 'assets/images/ITS/ITS_page_01.png', alt: 'ITS Logistics application screen 1', caption: 'Operations dashboard overview' },\n        { src: 'assets/images/ITS/ITS_page_02.png', alt: 'ITS Logistics application screen 2', caption: 'Shipment scheduling workflow' },\n        { src: 'assets/images/ITS/ITS_page_03.png', alt: 'ITS Logistics application screen 3', caption: 'Carrier management view' },\n        { src: 'assets/images/ITS/ITS_page_04.png', alt: 'ITS Logistics application screen 4', caption: 'Order tracking details' },\n        { src: 'assets/images/ITS/ITS_page_06.png', alt: 'ITS Logistics application screen 5', caption: 'Freight routing controls' },\n        { src: 'assets/images/ITS/ITS_page_07.png', alt: 'ITS Logistics application screen 6', caption: 'Dispatch table and filtering' },\n        { src: 'assets/images/ITS/ITS_page_08.png', alt: 'ITS Logistics application screen 7', caption: 'Warehouse allocation summary' },\n        { src: 'assets/images/ITS/ITS_page_09.png', alt: 'ITS Logistics application screen 8', caption: 'Account configuration module' },\n        { src: 'assets/images/ITS/ITS_page_10.png', alt: 'ITS Logistics application screen 9', caption: 'Reporting and analytics view' }\n      ]\n    },\n    {\n      id: 'uline',\n      index: '04',\n      client: 'Uline',\n      sector: 'Design-System Commerce',\n      brief: [\n        { label: 'Engagement', value: 'Nexient Contract' },\n        { label: 'Core Stack', value: 'Angular 12 · TypeScript · NgRx' },\n        { label: 'Design Ops', value: 'Figma Specifications to Production UI' },\n        { label: 'Focus', value: 'High-Throughput Catalog & Fulfillment' }\n      ],\n      logoSrc: 'assets/images/Uline/uline_icon.png',\n      logoAlt: 'Uline logo',\n      description:\n        'Enterprise front-end engagement through Nexient translating Figma specifications into accessible, high-throughput Angular 12 interfaces with NgRx state management and comprehensive unit testing.',\n      curatedCount: 4,\n      images: [\n        { src: 'assets/images/Uline/Uline_Figma_Example.png', alt: 'Uline Figma specification and component design', caption: 'Figma design specification to Angular implementation' },\n        { src: 'assets/images/Uline/Uline_page_01.png', alt: 'Uline web application screen 1', caption: 'Catalog and order interface' },\n        { src: 'assets/images/Uline/Uline_page_02.png', alt: 'Uline web application screen 2', caption: 'Item detail and specification panel' },\n        { src: 'assets/images/Uline/Uline_page_03.png', alt: 'Uline web application screen 3', caption: 'Fulfillment workflow view' },\n        { src: 'assets/images/Uline/Uline_page_04.png', alt: 'Uline web application screen 4', caption: 'Account and inventory management' }\n      ]\n    }\n  ];\n\n  readonly filteredProjects = computed(() => {\n    const filter = this.activeFilter();\n    if (filter === 'all') {\n      return this.projects;\n    }\n    return this.projects.filter((project) => project.id === filter);\n  });\n\n  readonly currentModalImage = computed<ProjectImage | null>(() => {\n    const project = this.activeProject();\n    if (!project) {\n      return null;\n    }\n    return project.images[this.activeImageIndex()] ?? null;\n  });\n\n  setFilter(filterId: string): void {\n    this.activeFilter.set(filterId);\n  }\n\n  isProjectExpanded(projectId: string): boolean {\n    return this.expandedProjects().has(projectId);\n  }\n\n  toggleProjectExpanded(projectId: string): void {\n    this.expandedProjects.update((current) => {\n      const next = new Set(current);\n      if (next.has(projectId)) {\n        next.delete(projectId);\n      } else {\n        next.add(projectId);\n      }\n      return next;\n    });\n  }\n\n  visibleImages(project: PortfolioProject): ProjectImage[] {\n    if (!project.curatedCount || this.isProjectExpanded(project.id)) {\n      return project.images;\n    }\n    return project.images.slice(0, project.curatedCount);\n  }\n\n  hasHiddenPlates(project: PortfolioProject): boolean {\n    return Boolean(project.curatedCount && project.images.length > project.curatedCount);\n  }\n\n  formatFigure(index: number): string {\n    const num = index + 1;\n    return num < 10 ? `Fig. 0${num}` : `Fig. ${num}`;\n  }\n\n  scrollToWork(): void {\n    const el = document.getElementById('selected-work');\n    if (el) {\n      el.scrollIntoView({ behavior: 'smooth', block: 'start' });\n    }\n  }\n\n  openModal(project: PortfolioProject, index: number): void {\n    this.activeProject.set(project);\n    this.activeImageIndex.set(index);\n    this.modalVisible.set(true);\n  }\n\n  selectModalImage(index: number, event?: Event): void {\n    if (event) {\n      event.stopPropagation();\n    }\n    this.activeImageIndex.set(index);\n  }\n\n  closeModal(): void {\n    this.modalVisible.set(false);\n    this.activeProject.set(null);\n    this.activeImageIndex.set(0);\n  }\n\n  stepImage(delta: number, event?: Event): void {\n    if (event) {\n      event.stopPropagation();\n    }\n    const project = this.activeProject();\n    if (!project) {\n      return;\n    }\n    const total = project.images.length;\n    this.activeImageIndex.update((idx) => (idx + delta + total) % total);\n  }\n\n  onImageError(src: string): void {\n    this.failedImages.update((current) => {\n      const next = new Set(current);\n      next.add(src);\n      return next;\n    });\n  }\n\n  hasImageFailed(src: string): boolean {\n    return this.failedImages().has(src);\n  }\n\n  handleKeydown(event: KeyboardEvent): void {\n    if (!this.modalVisible()) {\n      return;\n    }\n    if (event.key === 'Escape') {\n      this.closeModal();\n    } else if (event.key === 'ArrowRight') {\n      this.stepImage(1);\n    } else if (event.key === 'ArrowLeft') {\n      this.stepImage(-1);\n    }\n  }\n}\n","<section class=\"hero-section\">\n  <div class=\"container\">\n    <div class=\"hero-grid\">\n      <div class=\"hero-copy\">\n        <p class=\"hero-kicker\">\n          <span>Front-End Engineer</span>\n          <span aria-hidden=\"true\">&middot;</span>\n          <span>Angular &amp; 3D WebGL</span>\n          <span aria-hidden=\"true\">&middot;</span>\n          <span>Santa Clara, CA</span>\n        </p>\n\n        <h1 class=\"hero-title\">\n          Ben Bathen\n          <span class=\"hero-title-role\">Front-End &amp; 3D Visualization Developer</span>\n        </h1>\n\n        <div class=\"scotch-rule scotch-rule-short hero-rule\" aria-hidden=\"true\"></div>\n\n        <p class=\"hero-standfirst\">\n          <span class=\"standfirst-dash\" aria-hidden=\"true\"></span>\n          I am a front-end developer with extensive experience building dynamic, responsive web applications using Angular, TypeScript, RxJS, NgRx, and React. I have strong skills in HTML, CSS, JavaScript, and data\n          visualization, including 3D and interactive graphics with Three.js, WebGL, and Google Charts. My background also\n          includes three years of back-end development with RESTful Java services and Node.js, giving me full-stack\n          insight and collaboration skills.\n        </p>\n\n        <p class=\"hero-body\">\n          I have delivered high-impact projects for clients such as Google (internal tools for Power Topology and Pixel\n          teams), Halliburton (3D oil pipeline visualization), and Southern Company (migrating AngularJS to Angular 12).\n          These roles highlight my expertise in modern Angular features, state management with NgRx, and upgrading legacy\n          systems in agile environments.\n        </p>\n\n        <div class=\"hero-actions\">\n          <button type=\"button\" class=\"btn-primary\" (click)=\"scrollToWork()\">Explore Selected Work</button>\n          <a routerLink=\"/resume\" class=\"btn-secondary\">View Full Resume</a>\n        </div>\n      </div>\n\n      <figure class=\"hero-portrait\">\n        <div class=\"portrait-frame\">\n          @if (!hasImageFailed('assets/images/Ben_Bathen.jpg')) {\n            <img\n              src=\"assets/images/Ben_Bathen.jpg\"\n              alt=\"Portrait of Ben Bathen\"\n              referrerpolicy=\"no-referrer\"\n              class=\"portrait-img\"\n              (error)=\"onImageError('assets/images/Ben_Bathen.jpg')\"\n            />\n          } @else {\n            <div class=\"media-fallback\">\n              <span>Ben Bathen</span>\n            </div>\n          }\n        </div>\n        <figcaption class=\"editorial-caption portrait-caption\">\n          <span class=\"fig-num mono-num\">Fig. 00</span>\n          <span class=\"fig-text\">Ben Bathen &middot; Angular, TypeScript, Three.js / WebGL &amp; NgRx</span>\n        </figcaption>\n      </figure>\n    </div>\n  </div>\n</section>\n\n<section id=\"selected-work\" class=\"work-section\">\n  <div class=\"container\">\n    <div class=\"work-header\">\n      <div class=\"work-heading-block\">\n        <p class=\"work-kicker mono-num\">01 &ndash; 04 &middot; Selected Exhibition</p>\n        <h2 class=\"section-heading\">Selected Work</h2>\n        <p class=\"section-subcopy\">Enterprise Angular applications and real-time Three.js / WebGL engineering interfaces.</p>\n      </div>\n\n      <div class=\"filter-bar\" role=\"tablist\" aria-label=\"Filter projects by client\">\n        <button\n          type=\"button\"\n          role=\"tab\"\n          [attr.aria-selected]=\"activeFilter() === 'all'\"\n          class=\"filter-btn\"\n          [class.is-active]=\"activeFilter() === 'all'\"\n          (click)=\"setFilter('all')\"\n        >All Work</button>\n        @for (project of projects; track project.id) {\n          <button\n            type=\"button\"\n            role=\"tab\"\n            [attr.aria-selected]=\"activeFilter() === project.id\"\n            class=\"filter-btn\"\n            [class.is-active]=\"activeFilter() === project.id\"\n            (click)=\"setFilter(project.id)\"\n          >{{ project.client }}</button>\n        }\n      </div>\n    </div>\n\n    <div class=\"scotch-rule work-divider\" aria-hidden=\"true\"></div>\n\n    @for (project of filteredProjects(); track project.id) {\n      @let shownImages = visibleImages(project);\n      <article class=\"case-spread\">\n        <aside class=\"case-marginalia\">\n          <div class=\"marginalia-sticky\">\n            <div class=\"case-top-row\">\n              <div class=\"case-title-block\">\n                <span class=\"case-index mono-num\">Plate {{ project.index }} &middot; {{ project.sector }}</span>\n                <h3 class=\"case-title\">{{ project.client }}</h3>\n              </div>\n\n              @if (!hasImageFailed(project.logoSrc)) {\n                <div class=\"client-logo-box\">\n                  <img\n                    [src]=\"project.logoSrc\"\n                    [alt]=\"project.logoAlt\"\n                    referrerpolicy=\"no-referrer\"\n                    loading=\"lazy\"\n                    class=\"client-logo\"\n                    (error)=\"onImageError(project.logoSrc)\"\n                  />\n                </div>\n              }\n            </div>\n\n            <dl class=\"brief-table\">\n              @for (spec of project.brief; track spec.label) {\n                <div class=\"brief-row\">\n                  <dt class=\"brief-key\">{{ spec.label }}</dt>\n                  <dd class=\"brief-val\">{{ spec.value }}</dd>\n                </div>\n              }\n            </dl>\n\n            <p class=\"case-description\">{{ project.description }}</p>\n\n            <div class=\"plate-footer\">\n              <span class=\"plate-count mono-num\">\n                Showing {{ shownImages.length }} of {{ project.images.length }} plates\n              </span>\n              @if (hasHiddenPlates(project)) {\n                <button\n                  type=\"button\"\n                  class=\"curate-toggle\"\n                  (click)=\"toggleProjectExpanded(project.id)\"\n                >\n                  @if (isProjectExpanded(project.id)) {\n                    Show curated {{ project.curatedCount }}\n                  } @else {\n                    Show all {{ project.images.length }} plates\n                  }\n                </button>\n              }\n            </div>\n          </div>\n        </aside>\n\n        <div class=\"case-exhibition\">\n          <div\n            class=\"exhibition-grid\"\n            [class.exhibition-three]=\"shownImages.length === 3\"\n          >\n            @for (img of shownImages; track img.src; let idx = $index) {\n              <figure\n                class=\"plate-figure\"\n                [class.is-hero-plate]=\"idx === 0\"\n              >\n                <button\n                  type=\"button\"\n                  class=\"media-tile\"\n                  (click)=\"openModal(project, idx)\"\n                  [attr.aria-label]=\"'Inspect ' + project.client + ' screenshot: ' + img.caption\"\n                >\n                  @if (!hasImageFailed(img.src)) {\n                    <img\n                      [src]=\"img.src\"\n                      [alt]=\"img.alt\"\n                      referrerpolicy=\"no-referrer\"\n                      loading=\"lazy\"\n                      class=\"tile-img\"\n                      (error)=\"onImageError(img.src)\"\n                    />\n                  } @else {\n                    <div class=\"media-fallback\">\n                      <span>{{ img.caption }}</span>\n                    </div>\n                  }\n                  <span class=\"tile-inspect-cue\" aria-hidden=\"true\">Inspect &#8599;</span>\n                </button>\n\n                <figcaption class=\"editorial-caption\">\n                  <span class=\"fig-num mono-num\">{{ formatFigure(idx) }}</span>\n                  <span class=\"fig-text\">{{ img.caption }}</span>\n                </figcaption>\n              </figure>\n            }\n          </div>\n        </div>\n      </article>\n    }\n\n    <nav class=\"folio-nav\" aria-label=\"Section navigation\">\n      <div class=\"folio-crumb\">\n        <span class=\"folio-current\">Overview</span>\n        <span aria-hidden=\"true\">/</span>\n        <span class=\"folio-current\">Selected Work</span>\n        <span aria-hidden=\"true\">&gt;</span>\n        <span>Resume</span>\n      </div>\n      <a routerLink=\"/resume\" class=\"folio-link\">\n        <span>Continue to Full Resume</span>\n        <span class=\"folio-arrow\" aria-hidden=\"true\">&rarr;</span>\n      </a>\n    </nav>\n  </div>\n</section>\n\n@if (modalVisible()) {\n  @let project = activeProject();\n  @let modalImg = currentModalImage();\n  @if (project && modalImg) {\n    <div\n      class=\"lightbox-backdrop\"\n      role=\"dialog\"\n      aria-modal=\"true\"\n      [attr.aria-label]=\"project.client + ' media preview'\"\n      (click)=\"closeModal()\"\n    >\n      <div class=\"lightbox-dialog\" (click)=\"$event.stopPropagation()\">\n        <div class=\"lightbox-topbar\">\n          <div class=\"lightbox-meta\">\n            <span class=\"lightbox-fig mono-num\">{{ formatFigure(activeImageIndex()) }}</span>\n            <strong class=\"lightbox-client\">{{ project.client }}</strong>\n            <span aria-hidden=\"true\">&middot;</span>\n            <span class=\"lightbox-caption\">{{ modalImg.caption }}</span>\n          </div>\n          <div class=\"lightbox-controls\">\n            <span class=\"lightbox-counter mono-num\">{{ activeImageIndex() + 1 }} / {{ project.images.length }}</span>\n            <button type=\"button\" class=\"lightbox-btn\" (click)=\"stepImage(-1, $event)\" aria-label=\"Previous image\">Prev</button>\n            <button type=\"button\" class=\"lightbox-btn\" (click)=\"stepImage(1, $event)\" aria-label=\"Next image\">Next</button>\n            <button type=\"button\" class=\"lightbox-close\" (click)=\"closeModal()\" aria-label=\"Close preview\">&times;</button>\n          </div>\n        </div>\n\n        <div class=\"lightbox-stage\">\n          <img\n            [src]=\"modalImg.src\"\n            [alt]=\"modalImg.alt\"\n            referrerpolicy=\"no-referrer\"\n            class=\"lightbox-img\"\n          />\n        </div>\n\n        @if (project.images.length > 1) {\n          <div class=\"lightbox-strip\" role=\"tablist\" [attr.aria-label]=\"project.client + ' plates'\">\n            @for (thumb of project.images; track thumb.src; let tIdx = $index) {\n              <button\n                type=\"button\"\n                role=\"tab\"\n                class=\"lightbox-thumb\"\n                [class.is-current]=\"tIdx === activeImageIndex()\"\n                [attr.aria-selected]=\"tIdx === activeImageIndex()\"\n                [attr.aria-label]=\"'View ' + formatFigure(tIdx) + ': ' + thumb.caption\"\n                (click)=\"selectModalImage(tIdx, $event)\"\n              >\n                <span class=\"mono-num\">{{ tIdx + 1 < 10 ? '0' + (tIdx + 1) : tIdx + 1 }}</span>\n              </button>\n            }\n          </div>\n        }\n      </div>\n    </div>\n  }\n}"],"file":"/chunk-DBNLM7BB.js"}
