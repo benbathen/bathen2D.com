@@ -1,0 +1,167 @@
+.resume-page
+  padding: 48px 0 16px
+
+.resume-sheet
+  max-width: 980px
+
+.resume-header
+  display: flex
+  align-items: flex-end
+  justify-content: space-between
+  gap: 24px
+  flex-wrap: wrap
+  padding-bottom: 32px
+  border-bottom: 1px solid var(--border-hairline)
+
+.resume-kicker
+  margin: 0 0 10px
+  font-size: 13.5px
+  font-weight: 600
+  color: var(--accent)
+
+.resume-name
+  margin: 0
+  font-family: var(--font-display)
+  font-size: clamp(2.25rem, 4vw, 3.25rem)
+  font-weight: 700
+  line-height: 1.05
+  letter-spacing: -0.03em
+  color: var(--text-primary)
+
+.resume-contact
+  display: flex
+  align-items: center
+  flex-wrap: wrap
+  gap: 8px
+  margin: 12px 0 0
+  font-size: 14.5px
+  color: var(--text-secondary)
+
+  a
+    color: var(--text-primary)
+    border-bottom: 1px solid var(--border-strong)
+    transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out)
+
+    &:hover
+      color: var(--accent)
+      border-color: var(--accent)
+
+.resume-actions
+  display: flex
+  align-items: center
+  gap: 10px
+  flex-wrap: wrap
+
+.resume-section
+  display: grid
+  grid-template-columns: 200px minmax(0, 1fr)
+  gap: 32px
+  padding: 36px 0
+  border-bottom: 1px solid var(--border-hairline)
+
+.section-label
+  margin: 0
+  font-family: var(--font-display)
+  font-size: 15px
+  font-weight: 700
+  color: var(--text-primary)
+  padding-top: 2px
+
+.summary-text, .software-list
+  margin: 0
+  max-width: 68ch
+  color: var(--text-secondary)
+  line-height: 1.7
+
+.skills-grid
+  display: grid
+  grid-template-columns: repeat(2, minmax(0, 1fr))
+  gap: 24px 32px
+
+.skill-group
+  h3
+    margin: 0 0 6px
+    font-size: 14px
+    font-weight: 600
+    color: var(--text-primary)
+
+  p
+    margin: 0
+    font-size: 14.5px
+    color: var(--text-secondary)
+    line-height: 1.6
+
+.job-list
+  display: flex
+  flex-direction: column
+  gap: 28px
+
+.job
+  padding-bottom: 24px
+  border-bottom: 1px solid var(--border-hairline)
+
+  &:last-child
+    padding-bottom: 0
+    border-bottom: none
+
+  p
+    margin: 10px 0 0
+    max-width: 68ch
+    font-size: 14.5px
+    color: var(--text-secondary)
+    line-height: 1.68
+
+.job-header
+  display: flex
+  align-items: baseline
+  justify-content: space-between
+  gap: 12px
+  flex-wrap: wrap
+
+  h3
+    margin: 0
+    font-family: var(--font-display)
+    font-size: 17px
+    font-weight: 700
+    color: var(--text-primary)
+
+.job-meta
+  font-size: 13px
+  color: var(--text-muted)
+
+.education-list
+  margin: 0
+  padding: 0
+  list-style: none
+  display: flex
+  flex-direction: column
+  gap: 12px
+  color: var(--text-secondary)
+  font-size: 15px
+
+  strong
+    color: var(--text-primary)
+    font-weight: 600
+
+.resume-footer
+  padding-top: 28px
+  font-size: 14px
+  color: var(--text-muted)
+
+  p
+    margin: 0
+
+  a
+    color: var(--accent)
+    font-weight: 500
+
+    &:hover
+      text-decoration: underline
+
+@media (max-width: 820px)
+  .resume-section
+    grid-template-columns: 1fr
+    gap: 16px
+
+  .skills-grid
+    grid-template-columns: 1fr

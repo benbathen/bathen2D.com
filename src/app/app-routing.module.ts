@@ -4,13 +4,19 @@ import { IntroductionComponent } from './introduction/introduction.component';
 import { ResumeComponent } from './resume/resume.component';
 
 const routes: Routes = [
+  { path: '', redirectTo: 'introduction', pathMatch: 'full' },
   { path: 'introduction', component: IntroductionComponent },
   { path: 'resume', component: ResumeComponent },
-  { path: '**', component: IntroductionComponent }
+  { path: '**', redirectTo: 'introduction' }
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [
+    RouterModule.forRoot(routes, {
+      scrollPositionRestoration: 'enabled',
+      anchorScrolling: 'enabled'
+    })
+  ],
   exports: [RouterModule]
 })
 export class AppRoutingModule { }

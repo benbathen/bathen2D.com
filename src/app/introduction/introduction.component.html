@@ -1,101 +1,202 @@
-<div class="desc">
-    <img src="../assets/images/Ben_Bathen.jpg" class="selfpic" />
+<section class="hero-section">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker">
+          <span>Front-End Engineer</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>Angular &amp; 3D WebGL</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>Washington, DC</span>
+        </p>
 
-    <p class="text1">
-        I am a front-end developer with extensive experience building dynamic, responsive web applications using Angular
-        (up to v20), TypeScript, RxJS, NgRx, and React. I have strong skills in HTML, CSS, JavaScript, and data
-        visualization, including 3D and interactive graphics with Three.js, WebGL, and Google Charts. My background also
-        includes three years of back-end development with RESTful Java services and Node.js, giving me full-stack
-        insight and collaboration skills.
-    </p>
+        <h1 class="hero-title">
+          Ben Bathen
+          <span class="hero-title-role">Front-End &amp; 3D Visualization Developer</span>
+        </h1>
 
-    <p class="text1">
-        I have delivered high-impact projects for clients such as Google (internal tools for Power Topology and Pixel
-        teams), Halliburton (3D oil pipeline visualization), and Southern Company (migrating Angular.js to Angular 12).
-        These roles highlight my expertise in modern Angular features, state management with NgRx, and upgrading legacy
-        systems. Experienced in agile environments, I contribute through code reviews, Scrum participation, and a focus
-        on building innovative, user-friendly applications.
-    </p>
-</div>
+        <div class="title-rule" aria-hidden="true"></div>
 
+        <p class="hero-lead">
+          I am a front-end developer with extensive experience building dynamic, responsive web applications using Angular
+          (up to v20), TypeScript, RxJS, NgRx, and React. I have strong skills in HTML, CSS, JavaScript, and data
+          visualization, including 3D and interactive graphics with Three.js, WebGL, and Google Charts. My background also
+          includes three years of back-end development with RESTful Java services and Node.js, giving me full-stack
+          insight and collaboration skills.
+        </p>
 
+        <p class="hero-body">
+          I have delivered high-impact projects for clients such as Google (internal tools for Power Topology and Pixel
+          teams), Halliburton (3D oil pipeline visualization), and Southern Company (migrating AngularJS to Angular 12).
+          These roles highlight my expertise in modern Angular features, state management with NgRx, and upgrading legacy
+          systems in agile environments.
+        </p>
 
+        <div class="hero-actions">
+          <button type="button" class="btn-primary" (click)="scrollToWork()">Explore Selected Work</button>
+          <a routerLink="/resume" class="btn-secondary">View Full Resume</a>
+        </div>
+      </div>
 
-
-
-<div class="galleryBKG">
-    <div class="gallerySection">
-        <img src="../assets/images/Halliburton/halliburton.webp" class="GalleryIcon" />
-
-        <p>I am a front end developer at a software consulting company called Capgemini working on a contract for
-            Halliburton the petroleum company. We created a web based 3D visualization of Halliburton's oil pipeline to
-            help the pipeline engineers become more efficient. We used Angular 16, RxJs, Three.js/WebGL, GLSL shaders,
-            and Maya, to create the visualization as an angular component. Other technologies include RxJs, Jasmine,
-            Karma, Azure, and Git. The back end REST services that I contributed to were written in Java. NgRx was used
-            for managing state across the application.</p>
-
-        <video width="640" height="360" class="gallerypic" controls>
-            <source src="../assets/images/Halliburton/InnerVue_ScreenCapture_2024-04-11.mp4">
-            Your browser does not support the video tag.
-        </video>
-        <img src="../assets/images/Halliburton/Pipeline_01.png" class="gallerypic" (click)="inspectImage($event)" />
-        <img src="../assets/images/Halliburton/pipeline_02.png" class="gallerypic" (click)="inspectImage($event)" />
-        <img src="../assets/images/Halliburton/pipeline_03.png" class="gallerypic" (click)="inspectImage($event)" />
+      <figure class="hero-portrait">
+        <div class="portrait-frame">
+          <img
+            *ngIf="!hasImageFailed('assets/images/Ben_Bathen.jpg')"
+            src="assets/images/Ben_Bathen.jpg"
+            alt="Portrait of Ben Bathen"
+            referrerpolicy="no-referrer"
+            class="portrait-img"
+            (error)="onImageError('assets/images/Ben_Bathen.jpg')"
+          />
+          <div *ngIf="hasImageFailed('assets/images/Ben_Bathen.jpg')" class="media-fallback">
+            <span>Ben Bathen</span>
+          </div>
+        </div>
+        <figcaption class="portrait-caption">
+          <span>Angular</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>TypeScript</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>Three.js / WebGL</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>NgRx</span>
+        </figcaption>
+      </figure>
     </div>
 
+    <div class="proof-strip" aria-label="Career highlights">
+      <div class="proof-item" *ngFor="let item of highlights">
+        <span class="proof-index mono-num">{{ item.index }}</span>
+        <strong class="proof-title">{{ item.title }}</strong>
+        <span class="proof-detail">{{ item.detail }}</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <div class="gallerySection">
-        <img src="../assets/images/Google/Google_2015_logo.svg.webp" class="GalleryIcon" />
+<section id="selected-work" class="work-section">
+  <div class="container">
+    <div class="work-header">
+      <div>
+        <h2 class="section-heading">Selected Work</h2>
+        <p class="section-subcopy">Enterprise Angular applications and real-time Three.js / WebGL engineering interfaces.</p>
+      </div>
 
-        <p>I am a contractor for a technology firm called InfoObjects on site at Google in Sunnyvale, CA. I work with
-            Google’s power topology team to create a user interface in Angular and Three.js. The project I am on helps
-            manage the electricity for googles data centers and configure individual racks for the best possible
-            efficiency. I did the data visualization in three.js and used Angular 10 with RXJS for the rest of the UI.
-            We achieved 90% code coverage on this project with Jasmine and Karma for unit testing. The code was written
-            in Typescript.</p>
-
-        <img src="../assets/images/Google/Screen Shot 2021-07-28 at 4.55.51 PM.png" class="gallerypic"
-            (click)="inspectImage($event)" />
-        <img src="../assets/images/Google/Screen Shot 2021-07-28 at 4.55.55 PM.png" class="gallerypic"
-            (click)="inspectImage($event)" />
-        <img src="../assets/images/Google/Screen Shot 2021-07-28 at 4.56.11 PM.png" class="gallerypic"
-            (click)="inspectImage($event)" />
-        <img src="../assets/images/Google/Screen Shot 2021-07-28 at 4.56.56 PM.png" class="gallerypic"
-            (click)="inspectImage($event)" />
+      <div class="filter-bar" role="tablist" aria-label="Filter projects by client">
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="activeFilter === 'all'"
+          class="filter-btn"
+          [class.is-active]="activeFilter === 'all'"
+          (click)="setFilter('all')"
+        >All Work</button>
+        <button
+          *ngFor="let project of projects"
+          type="button"
+          role="tab"
+          [attr.aria-selected]="activeFilter === project.id"
+          class="filter-btn"
+          [class.is-active]="activeFilter === project.id"
+          (click)="setFilter(project.id)"
+        >{{ project.client }}</button>
+      </div>
     </div>
 
+    <article class="case-study" *ngFor="let project of filteredProjects">
+      <div class="case-header">
+        <div class="case-heading-group">
+          <div class="case-title-row">
+            <span class="case-index mono-num">{{ project.index }}</span>
+            <h3 class="case-title">{{ project.client }}</h3>
+          </div>
+          <p class="case-meta">
+            <ng-container *ngFor="let meta of project.roleMeta; let last = last">
+              <span>{{ meta }}</span>
+              <span *ngIf="!last" class="meta-sep" aria-hidden="true">&middot;</span>
+            </ng-container>
+          </p>
+        </div>
 
-    <div class="gallerySection">
-        <img src="../assets/images/ITS/its-logistics-icon.png" class="GalleryIcon" />
-        <p>I am a front end developer at a software consulting company called Nexient. We worked for multiple clients
-            including ITS Logistics and Uline. I contribute to the front end of web based applications written in the
-            Angular framework. We are currently using Angular 12, with NgRx for state management. I write components,
-            services and unit tests and work with the back end developers. We have completed contracts for both ITS
-            Logistics and Uline.</p>
+        <div class="client-logo-box" *ngIf="!hasImageFailed(project.logoSrc)">
+          <img
+            [src]="project.logoSrc"
+            [alt]="project.logoAlt"
+            referrerpolicy="no-referrer"
+            loading="lazy"
+            class="client-logo"
+            (error)="onImageError(project.logoSrc)"
+          />
+        </div>
+      </div>
 
-        <img src="../assets/images/ITS/ITS_page_01.png" class="gallerypic" (click)="inspectImage($event)" />
-        <img src="../assets/images/ITS/ITS_page_02.png" class="gallerypic" (click)="inspectImage($event)" />
-        <img src="../assets/images/ITS/ITS_page_03.png" class="gallerypic" (click)="inspectImage($event)" />
-        <img src="../assets/images/ITS/ITS_page_04.png" class="gallerypic" (click)="inspectImage($event)" />
-        <img src="../assets/images/ITS/ITS_page_06.png" class="gallerypic" (click)="inspectImage($event)" />
-        <img src="../assets/images/ITS/ITS_page_07.png" class="gallerypic" (click)="inspectImage($event)" />
-        <img src="../assets/images/ITS/ITS_page_08.png" class="gallerypic" (click)="inspectImage($event)" />
-        <img src="../assets/images/ITS/ITS_page_09.png" class="gallerypic" (click)="inspectImage($event)" />
-        <img src="../assets/images/ITS/ITS_page_10.png" class="gallerypic" (click)="inspectImage($event)" />
+      <p class="case-description">{{ project.description }}</p>
+
+      <div
+        class="bento-grid"
+        [class.bento-three]="project.images.length === 3"
+        [class.bento-four]="project.images.length === 4"
+      >
+        <button
+          type="button"
+          class="media-tile"
+          *ngFor="let img of project.images; let idx = index"
+          [class.is-featured]="idx === 0 && project.images.length !== 4"
+          (click)="openModal(project, idx)"
+          [attr.aria-label]="'Inspect ' + project.client + ' screenshot: ' + img.caption"
+        >
+          <img
+            *ngIf="!hasImageFailed(img.src)"
+            [src]="img.src"
+            [alt]="img.alt"
+            referrerpolicy="no-referrer"
+            loading="lazy"
+            class="tile-img"
+            (error)="onImageError(img.src)"
+          />
+          <div *ngIf="hasImageFailed(img.src)" class="media-fallback">
+            <span>{{ img.caption }}</span>
+          </div>
+          <span class="tile-overlay">
+            <span class="tile-caption">{{ img.caption }}</span>
+            <span class="tile-action">Inspect</span>
+          </span>
+        </button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div
+  *ngIf="modalVisible && activeProject && currentModalImage"
+  class="lightbox-backdrop"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-label]="activeProject.client + ' media preview'"
+  (click)="closeModal()"
+>
+  <div class="lightbox-dialog" (click)="$event.stopPropagation()">
+    <div class="lightbox-topbar">
+      <div class="lightbox-meta">
+        <strong class="lightbox-client">{{ activeProject.client }}</strong>
+        <span aria-hidden="true">&middot;</span>
+        <span class="lightbox-caption">{{ currentModalImage.caption }}</span>
+      </div>
+      <div class="lightbox-controls">
+        <span class="lightbox-counter mono-num">{{ activeImageIndex + 1 }} / {{ activeProject.images.length }}</span>
+        <button type="button" class="lightbox-btn" (click)="stepImage(-1, $event)" aria-label="Previous image">Prev</button>
+        <button type="button" class="lightbox-btn" (click)="stepImage(1, $event)" aria-label="Next image">Next</button>
+        <button type="button" class="lightbox-close" (click)="closeModal()" aria-label="Close preview">&times;</button>
+      </div>
     </div>
 
-    <div class="gallerySection">
-        <img src="../assets/images/Uline/uline_icon.png" class="GalleryIcon" />
-
-        <img src="../assets/images/Uline/Uline_Figma_Example.png" class="gallerypic" (click)="inspectImage($event)" />
-        <img src="../assets/images/Uline/Uline_page_01.png" class="gallerypic" (click)="inspectImage($event)" />
-        <img src="../assets/images/Uline/Uline_page_02.png" class="gallerypic" (click)="inspectImage($event)" />
-        <img src="../assets/images/Uline/Uline_page_03.png" class="gallerypic" (click)="inspectImage($event)" />
-        <img src="../assets/images/Uline/Uline_page_04.png" class="gallerypic" (click)="inspectImage($event)" />
-
+    <div class="lightbox-stage">
+      <img
+        [src]="currentModalImage.src"
+        [alt]="currentModalImage.alt"
+        referrerpolicy="no-referrer"
+        class="lightbox-img"
+      />
     </div>
-</div>
-
-<div *ngIf="modalVisible" class="modal">
-    <img src="{{imgSrc}}" (click)="inspectImage($event)" class="modalImg">
+  </div>
 </div>

@@ -1,64 +1,447 @@
+.hero-section
+  padding: 56px 0 40px
+  border-bottom: 1px solid var(--border-hairline)
+  background-color: var(--bg-surface)
 
-.selfpic
-    float: left
-    width: 10vw
-    height: auto
-    margin: 5vh
+.hero-grid
+  display: grid
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr)
+  gap: 56px
+  align-items: stretch
 
-.desc
-    display: block
-    padding: 5%
-    font-family: Arial
-    font-size: large
+.hero-copy
+  display: flex
+  flex-direction: column
+  justify-content: center
 
-.gallerypic
-    width: 25vw
-    height: auto
-    margin: 5px
+.hero-kicker
+  display: flex
+  align-items: center
+  flex-wrap: wrap
+  gap: 8px
+  margin: 0 0 18px
+  font-size: 13.5px
+  font-weight: 600
+  color: var(--accent)
 
-.galleryBKG
-    background: rgba(255, 255, 255, 0.5)
-    width: 85vw
-    margin-left: auto
-    margin-right: auto
-    border-radius: 20px
+.hero-title
+  margin: 0
+  font-family: var(--font-display)
+  font-size: clamp(2.75rem, 5vw, 4.25rem)
+  font-weight: 700
+  line-height: 1.04
+  letter-spacing: -0.035em
+  color: var(--text-primary)
+  text-wrap: balance
 
-.gallerySection
-    border: 1px rgb(240 240 240)
-    display: flex
-    margin: 10vh
-    flex-flow: row wrap
+.hero-title-role
+  display: block
+  margin-top: 12px
+  font-family: var(--font-display)
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem)
+  font-weight: 600
+  line-height: 1.25
+  letter-spacing: -0.02em
+  color: var(--text-secondary)
 
-.GalleryTitle
-    margin-left: auto
-    margin-right: auto
-    text-align: center
-    font-family: Arial
-    font-size: 36pt
-    font-weight: bold
-    color: blue
+.title-rule
+  width: 56px
+  height: 3px
+  margin: 24px 0
+  border-radius: 2px
+  background-color: var(--accent)
 
-.GalleryIcon
-    width: 20vw
-    height: auto
-    margin-left: 50%
-    transform: translateX(-50%)
+.hero-lead, .hero-body
+  margin: 0 0 16px
+  max-width: 64ch
+  color: var(--text-secondary)
+  font-size: 15.5px
+  line-height: 1.7
 
-.modal
-    position: fixed
-    left: 50%
-    top: 50%
-    transform: translate(-50%, -50%)
-    width: 70vw
-    height: auto
-    z-index: 100
-    background-color: white
-    overflow: hidden
-    box-shadow: 10px 10px 10px 3px rgba(0, 0, 0, 0.5)
-    border: 5px solid black
+.hero-actions
+  display: flex
+  align-items: center
+  gap: 12px
+  flex-wrap: wrap
+  margin-top: 12px
 
-.modalImg
-    width: 100%
-    height: 100%
+.hero-portrait
+  margin: 0
+  display: flex
+  flex-direction: column
+  justify-content: space-between
 
+.portrait-frame
+  flex: 1
+  min-height: 360px
+  border-radius: var(--radius-lg)
+  overflow: hidden
+  border: 1px solid var(--border-hairline)
+  background-color: var(--bg-subtle)
 
+.portrait-img
+  width: 100%
+  height: 100%
+  object-fit: cover
+  object-position: center 18%
+
+.portrait-caption
+  display: flex
+  align-items: center
+  justify-content: center
+  flex-wrap: wrap
+  gap: 8px
+  margin-top: 12px
+  font-size: 12.5px
+  color: var(--text-muted)
+
+.proof-strip
+  display: grid
+  grid-template-columns: repeat(4, minmax(0, 1fr))
+  gap: 24px
+  margin-top: 48px
+  padding-top: 28px
+  border-top: 1px solid var(--border-hairline)
+
+.proof-item
+  display: flex
+  flex-direction: column
+  gap: 4px
+
+.proof-index
+  font-size: 12px
+  color: var(--accent)
+
+.proof-title
+  font-family: var(--font-display)
+  font-size: 17px
+  font-weight: 700
+  color: var(--text-primary)
+
+.proof-detail
+  font-size: 13.5px
+  color: var(--text-secondary)
+  line-height: 1.5
+
+.work-section
+  padding-top: 64px
+
+.work-header
+  display: flex
+  align-items: flex-end
+  justify-content: space-between
+  gap: 24px
+  flex-wrap: wrap
+  margin-bottom: 44px
+
+.section-heading
+  margin: 0
+  font-family: var(--font-display)
+  font-size: clamp(1.75rem, 3vw, 2.35rem)
+  font-weight: 700
+  letter-spacing: -0.03em
+  color: var(--text-primary)
+
+.section-subcopy
+  margin: 6px 0 0
+  font-size: 15px
+  color: var(--text-secondary)
+
+.filter-bar
+  display: inline-flex
+  align-items: center
+  gap: 4px
+  padding: 4px
+  background-color: var(--bg-subtle)
+  border: 1px solid var(--border-hairline)
+  border-radius: 10px
+  flex-wrap: wrap
+
+.filter-btn
+  padding: 7px 14px
+  min-height: 36px
+  border: none
+  border-radius: 7px
+  background: transparent
+  color: var(--text-secondary)
+  font-size: 13.5px
+  font-weight: 500
+  white-space: nowrap
+  flex-shrink: 0
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out)
+
+  &:hover
+    color: var(--text-primary)
+
+  &.is-active
+    background-color: var(--bg-surface)
+    color: var(--text-primary)
+    font-weight: 600
+    box-shadow: 0 1px 2px rgba(17, 19, 24, 0.08)
+
+.case-study
+  padding: 44px 0
+  border-top: 1px solid var(--border-hairline)
+
+.case-header
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 24px
+  flex-wrap: wrap
+  margin-bottom: 16px
+
+.case-title-row
+  display: flex
+  align-items: baseline
+  gap: 10px
+
+.case-index
+  font-size: 14px
+  color: var(--accent)
+  font-weight: 500
+
+.case-title
+  margin: 0
+  font-family: var(--font-display)
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem)
+  font-weight: 700
+  letter-spacing: -0.025em
+  color: var(--text-primary)
+
+.case-meta
+  display: flex
+  align-items: center
+  flex-wrap: wrap
+  gap: 8px
+  margin: 6px 0 0
+  font-size: 13px
+  color: var(--text-muted)
+
+.client-logo-box
+  display: flex
+  align-items: center
+  justify-content: center
+  height: 44px
+  padding: 6px 14px
+  border-radius: var(--radius-sm)
+  background-color: var(--bg-surface)
+  border: 1px solid var(--border-hairline)
+
+.client-logo
+  max-height: 28px
+  max-width: 132px
+  width: auto
+  object-fit: contain
+
+.case-description
+  margin: 0 0 28px
+  max-width: 72ch
+  font-size: 15px
+  line-height: 1.7
+  color: var(--text-secondary)
+
+.bento-grid
+  display: grid
+  grid-template-columns: repeat(3, minmax(0, 1fr))
+  gap: 16px
+
+.bento-four
+  grid-template-columns: repeat(2, minmax(0, 1fr))
+
+.bento-three
+  grid-template-columns: repeat(2, minmax(0, 1fr))
+
+.media-tile
+  position: relative
+  display: block
+  padding: 0
+  width: 100%
+  aspect-ratio: 16 / 10
+  border-radius: var(--radius-md)
+  overflow: hidden
+  border: 1px solid var(--border-hairline)
+  background-color: var(--bg-subtle)
+  text-align: left
+
+  &.is-featured
+    grid-column: span 2
+    grid-row: span 2
+    aspect-ratio: auto
+    min-height: 360px
+
+  &:hover .tile-img
+    transform: scale(1.025)
+
+  &:hover .tile-overlay
+    opacity: 1
+
+.bento-three .media-tile.is-featured
+  grid-column: 1 / -1
+  grid-row: span 1
+  aspect-ratio: 16 / 9
+
+.tile-img
+  width: 100%
+  height: 100%
+  object-fit: cover
+  transition: transform 200ms var(--ease-out)
+
+.tile-overlay
+  position: absolute
+  inset: 0
+  display: flex
+  align-items: flex-end
+  justify-content: space-between
+  gap: 12px
+  padding: 16px
+  background: linear-gradient(to top, rgba(17, 19, 24, 0.82) 0%, rgba(17, 19, 24, 0.25) 45%, transparent 100%)
+  opacity: 0
+  transition: opacity 180ms var(--ease-out)
+
+.tile-caption
+  color: #ffffff
+  font-size: 13.5px
+  font-weight: 500
+  line-height: 1.35
+
+.tile-action
+  color: #ffffff
+  font-size: 12.5px
+  font-weight: 600
+  white-space: nowrap
+  flex-shrink: 0
+  border-bottom: 1px solid rgba(255, 255, 255, 0.7)
+
+.media-fallback
+  width: 100%
+  height: 100%
+  min-height: 200px
+  display: flex
+  align-items: center
+  justify-content: center
+  padding: 20px
+  color: var(--text-muted)
+  font-size: 14px
+  text-align: center
+
+.lightbox-backdrop
+  position: fixed
+  inset: 0
+  z-index: 200
+  display: flex
+  align-items: center
+  justify-content: center
+  padding: 24px
+  background-color: rgba(11, 15, 25, 0.88)
+  backdrop-filter: blur(8px)
+
+.lightbox-dialog
+  width: 100%
+  max-width: 1120px
+  background-color: #111318
+  border: 1px solid rgba(255, 255, 255, 0.14)
+  border-radius: var(--radius-lg)
+  overflow: hidden
+
+.lightbox-topbar
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 16px
+  padding: 14px 20px
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1)
+  color: #f8fafc
+
+.lightbox-meta
+  display: flex
+  align-items: center
+  gap: 8px
+  min-width: 0
+  font-size: 14px
+
+.lightbox-client
+  font-family: var(--font-display)
+  white-space: nowrap
+
+.lightbox-caption
+  color: #cbd5e1
+  overflow: hidden
+  text-overflow: ellipsis
+  white-space: nowrap
+
+.lightbox-controls
+  display: flex
+  align-items: center
+  gap: 8px
+  flex-shrink: 0
+
+.lightbox-counter
+  font-size: 12.5px
+  color: #94a3b8
+  margin-right: 6px
+
+.lightbox-btn, .lightbox-close
+  min-height: 36px
+  padding: 0 12px
+  border-radius: 6px
+  border: 1px solid rgba(255, 255, 255, 0.18)
+  background: rgba(255, 255, 255, 0.06)
+  color: #ffffff
+  font-size: 13px
+  font-weight: 500
+  transition: background-color 150ms var(--ease-out)
+
+  &:hover
+    background: rgba(255, 255, 255, 0.16)
+
+.lightbox-close
+  width: 36px
+  padding: 0
+  font-size: 20px
+  line-height: 1
+
+.lightbox-stage
+  display: flex
+  align-items: center
+  justify-content: center
+  padding: 16px
+  background-color: #0b0d12
+
+.lightbox-img
+  max-width: 100%
+  max-height: 76vh
+  width: auto
+  height: auto
+  border-radius: 6px
+
+@media (max-width: 960px)
+  .hero-grid
+    grid-template-columns: 1fr
+    gap: 32px
+
+  .portrait-frame
+    max-height: 440px
+
+  .proof-strip
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+
+  .bento-grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+
+  .media-tile.is-featured
+    grid-column: 1 / -1
+    grid-row: span 1
+    min-height: 260px
+    aspect-ratio: 16 / 10
+
+@media (max-width: 600px)
+  .hero-section
+    padding: 36px 0 28px
+
+  .proof-strip, .bento-grid, .bento-four, .bento-three
+    grid-template-columns: 1fr
+
+  .lightbox-topbar
+    flex-direction: column
+    align-items: flex-start

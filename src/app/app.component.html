@@ -1,19 +1,17 @@
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * The content below * * * * * * * * * * * -->
-<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * -->
-<!-- * * * * * * * * * * and can be replaced. * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * Delete the template below * * * * * * * * * * -->
-<!-- * * * * * * * to get started with your project! * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-
-
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * The content above * * * * * * * * * * * -->
-<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * -->
-<!-- * * * * * * * * * * and can be replaced. * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * End of Placeholder * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<banner></banner>
-<router-outlet></router-outlet>
+<div class="site-shell">
+  <banner></banner>
+  <main class="site-main">
+    <router-outlet></router-outlet>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Ben Bathen &middot; Front-End &amp; 3D WebGL Developer</span>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a routerLink="/introduction">Portfolio</a>
+        <a routerLink="/resume">Resume</a>
+        <a href="https://www.bathen3d.com" target="_blank" rel="noopener noreferrer">bathen3d.com</a>
+        <a href="mailto:info@bathen3d.com">info@bathen3d.com</a>
+      </nav>
+    </div>
+  </footer>
+</div>
