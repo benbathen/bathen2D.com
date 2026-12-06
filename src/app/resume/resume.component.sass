@@ -111,6 +111,23 @@
     color: var(--text-secondary)
     line-height: 1.68
 
+.job-bullets
+  margin: 12px 0 0
+  padding-left: 18px
+  max-width: 68ch
+  display: flex
+  flex-direction: column
+  gap: 8px
+  font-size: 14.5px
+  color: var(--text-secondary)
+  line-height: 1.65
+
+  li::marker
+    color: var(--accent)
+
+.standalone-bullets
+  margin-top: 0
+
 .job-header
   display: flex
   align-items: baseline
@@ -125,9 +142,19 @@
     font-weight: 700
     color: var(--text-primary)
 
+.job-link
+  color: var(--accent)
+  border-bottom: 1px solid rgba(37, 99, 235, 0.35)
+  transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out)
+
+  &:hover
+    color: var(--accent-hover)
+    border-color: var(--accent-hover)
+
 .job-meta
   font-size: 13px
   color: var(--text-muted)
+  white-space: nowrap
 
 .education-list
   margin: 0

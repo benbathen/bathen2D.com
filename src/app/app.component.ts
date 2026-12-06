@@ -1,10 +1,14 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { BannerComponent } from './banner/banner.component';
 
 @Component({
   selector: 'app-root',
+  imports: [RouterOutlet, RouterLink, BannerComponent],
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.sass']
+  styleUrl: './app.component.sass',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AppComponent {
-  title = 'bathen2D';
+  readonly title = 'bathen2D';
 }

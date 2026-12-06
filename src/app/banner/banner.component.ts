@@ -1,13 +1,15 @@
-import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'banner',
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './banner.component.html',
-  styleUrls: ['./banner.component.sass']
+  styleUrl: './banner.component.sass',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class BannerComponent {
-  constructor(private router: Router) {}
+  private readonly router = inject(Router);
 
   goToWork(event: Event): void {
     event.preventDefault();

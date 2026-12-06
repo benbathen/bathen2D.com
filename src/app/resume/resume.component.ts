@@ -1,15 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-resume',
+  imports: [RouterLink],
   templateUrl: './resume.component.html',
-  styleUrls: ['./resume.component.sass']
+  styleUrl: './resume.component.sass',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class ResumeComponent implements OnInit {
-
-  constructor() { }
-
-  ngOnInit(): void {
-  }
-
-}
+export class ResumeComponent {}

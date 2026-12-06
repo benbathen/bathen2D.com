@@ -1,4 +1,5 @@
-import { Component, HostListener } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 export interface ProjectImage {
   src: string;
@@ -19,16 +20,21 @@ export interface PortfolioProject {
 
 @Component({
   selector: 'app-introduction',
+  imports: [RouterLink],
   templateUrl: './introduction.component.html',
-  styleUrls: ['./introduction.component.sass']
+  styleUrl: './introduction.component.sass',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '(document:keydown)': 'handleKeydown($event)'
+  }
 })
 export class IntroductionComponent {
-  activeFilter = 'all';
-  failedImages = new Set<string>();
+  readonly activeFilter = signal<string>('all');
+  readonly failedImages = signal<ReadonlySet<string>>(new Set());
 
-  modalVisible = false;
-  activeProject: PortfolioProject | null = null;
-  activeImageIndex = 0;
+  readonly modalVisible = signal<boolean>(false);
+  readonly activeProject = signal<PortfolioProject | null>(null);
+  readonly activeImageIndex = signal<number>(0);
 
   readonly highlights = [
     {
@@ -153,22 +159,24 @@ export class IntroductionComponent {
     }
   ];
 
-  get filteredProjects(): PortfolioProject[] {
-    if (this.activeFilter === 'all') {
+  readonly filteredProjects = computed(() => {
+    const filter = this.activeFilter();
+    if (filter === 'all') {
       return this.projects;
     }
-    return this.projects.filter(project => project.id === this.activeFilter);
-  }
+    return this.projects.filter((project) => project.id === filter);
+  });
 
-  get currentModalImage(): ProjectImage | null {
-    if (!this.activeProject) {
+  readonly currentModalImage = computed<ProjectImage | null>(() => {
+    const project = this.activeProject();
+    if (!project) {
       return null;
     }
-    return this.activeProject.images[this.activeImageIndex] || null;
-  }
+    return project.images[this.activeImageIndex()] ?? null;
+  });
 
   setFilter(filterId: string): void {
-    this.activeFilter = filterId;
+    this.activeFilter.set(filterId);
   }
 
   scrollToWork(): void {
@@ -179,39 +187,43 @@ export class IntroductionComponent {
   }
 
   openModal(project: PortfolioProject, index: number): void {
-    this.activeProject = project;
-    this.activeImageIndex = index;
-    this.modalVisible = true;
+    this.activeProject.set(project);
+    this.activeImageIndex.set(index);
+    this.modalVisible.set(true);
   }
 
   closeModal(): void {
-    this.modalVisible = false;
-    this.activeProject = null;
-    this.activeImageIndex = 0;
+    this.modalVisible.set(false);
+    this.activeProject.set(null);
+    this.activeImageIndex.set(0);
   }
 
   stepImage(delta: number, event?: Event): void {
     if (event) {
       event.stopPropagation();
     }
-    if (!this.activeProject) {
+    const project = this.activeProject();
+    if (!project) {
       return;
     }
-    const total = this.activeProject.images.length;
-    this.activeImageIndex = (this.activeImageIndex + delta + total) % total;
+    const total = project.images.length;
+    this.activeImageIndex.update((idx) => (idx + delta + total) % total);
   }
 
   onImageError(src: string): void {
-    this.failedImages.add(src);
+    this.failedImages.update((current) => {
+      const next = new Set(current);
+      next.add(src);
+      return next;
+    });
   }
 
   hasImageFailed(src: string): boolean {
-    return this.failedImages.has(src);
+    return this.failedImages().has(src);
   }
 
-  @HostListener('document:keydown', ['$event'])
   handleKeydown(event: KeyboardEvent): void {
-    if (!this.modalVisible) {
+    if (!this.modalVisible()) {
       return;
     }
     if (event.key === 'Escape') {
