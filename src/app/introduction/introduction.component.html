@@ -15,9 +15,10 @@
           <span class="hero-title-role">Front-End &amp; 3D Visualization Developer</span>
         </h1>
 
-        <div class="title-rule" aria-hidden="true"></div>
+        <div class="scotch-rule scotch-rule-short hero-rule" aria-hidden="true"></div>
 
-        <p class="hero-lead">
+        <p class="hero-standfirst">
+          <span class="standfirst-dash" aria-hidden="true"></span>
           I am a front-end developer with extensive experience building dynamic, responsive web applications using Angular, TypeScript, RxJS, NgRx, and React. I have strong skills in HTML, CSS, JavaScript, and data
           visualization, including 3D and interactive graphics with Three.js, WebGL, and Google Charts. My background also
           includes three years of back-end development with RESTful Java services and Node.js, giving me full-stack
@@ -53,26 +54,11 @@
             </div>
           }
         </div>
-        <figcaption class="portrait-caption">
-          <span>Angular</span>
-          <span aria-hidden="true">&middot;</span>
-          <span>TypeScript</span>
-          <span aria-hidden="true">&middot;</span>
-          <span>Three.js / WebGL</span>
-          <span aria-hidden="true">&middot;</span>
-          <span>NgRx</span>
+        <figcaption class="editorial-caption portrait-caption">
+          <span class="fig-num mono-num">Fig. 00</span>
+          <span class="fig-text">Ben Bathen &middot; Angular, TypeScript, Three.js / WebGL &amp; NgRx</span>
         </figcaption>
       </figure>
-    </div>
-
-    <div class="proof-strip" aria-label="Career highlights">
-      @for (item of highlights; track item.index) {
-        <div class="proof-item">
-          <span class="proof-index mono-num">{{ item.index }}</span>
-          <strong class="proof-title">{{ item.title }}</strong>
-          <span class="proof-detail">{{ item.detail }}</span>
-        </div>
-      }
     </div>
   </div>
 </section>
@@ -80,7 +66,8 @@
 <section id="selected-work" class="work-section">
   <div class="container">
     <div class="work-header">
-      <div>
+      <div class="work-heading-block">
+        <p class="work-kicker mono-num">01 &ndash; 04 &middot; Selected Exhibition</p>
         <h2 class="section-heading">Selected Work</h2>
         <p class="section-subcopy">Enterprise Angular applications and real-time Three.js / WebGL engineering interfaces.</p>
       </div>
@@ -107,76 +94,122 @@
       </div>
     </div>
 
+    <div class="scotch-rule work-divider" aria-hidden="true"></div>
+
     @for (project of filteredProjects(); track project.id) {
-      <article class="case-study">
-        <div class="case-header">
-          <div class="case-heading-group">
-            <div class="case-title-row">
-              <span class="case-index mono-num">{{ project.index }}</span>
-              <h3 class="case-title">{{ project.client }}</h3>
-            </div>
-            <p class="case-meta">
-              @for (meta of project.roleMeta; track meta; let isLast = $last) {
-                <span>{{ meta }}</span>
-                @if (!isLast) {
-                  <span class="meta-sep" aria-hidden="true">&middot;</span>
-                }
-              }
-            </p>
-          </div>
+      @let shownImages = visibleImages(project);
+      <article class="case-spread">
+        <aside class="case-marginalia">
+          <div class="marginalia-sticky">
+            <div class="case-top-row">
+              <div class="case-title-block">
+                <span class="case-index mono-num">Plate {{ project.index }} &middot; {{ project.sector }}</span>
+                <h3 class="case-title">{{ project.client }}</h3>
+              </div>
 
-          @if (!hasImageFailed(project.logoSrc)) {
-            <div class="client-logo-box">
-              <img
-                [src]="project.logoSrc"
-                [alt]="project.logoAlt"
-                referrerpolicy="no-referrer"
-                loading="lazy"
-                class="client-logo"
-                (error)="onImageError(project.logoSrc)"
-              />
-            </div>
-          }
-        </div>
-
-        <p class="case-description">{{ project.description }}</p>
-
-        <div
-          class="bento-grid"
-          [class.bento-three]="project.images.length === 3"
-          [class.bento-four]="project.images.length === 4"
-        >
-          @for (img of project.images; track img.src; let idx = $index) {
-            <button
-              type="button"
-              class="media-tile"
-              [class.is-featured]="idx === 0 && project.images.length !== 4"
-              (click)="openModal(project, idx)"
-              [attr.aria-label]="'Inspect ' + project.client + ' screenshot: ' + img.caption"
-            >
-              @if (!hasImageFailed(img.src)) {
-                <img
-                  [src]="img.src"
-                  [alt]="img.alt"
-                  referrerpolicy="no-referrer"
-                  loading="lazy"
-                  class="tile-img"
-                  (error)="onImageError(img.src)"
-                />
-              } @else {
-                <div class="media-fallback">
-                  <span>{{ img.caption }}</span>
+              @if (!hasImageFailed(project.logoSrc)) {
+                <div class="client-logo-box">
+                  <img
+                    [src]="project.logoSrc"
+                    [alt]="project.logoAlt"
+                    referrerpolicy="no-referrer"
+                    loading="lazy"
+                    class="client-logo"
+                    (error)="onImageError(project.logoSrc)"
+                  />
                 </div>
               }
-              <span class="tile-overlay">
-                <span class="tile-caption">{{ img.caption }}</span>
-                <span class="tile-action">Inspect</span>
+            </div>
+
+            <dl class="brief-table">
+              @for (spec of project.brief; track spec.label) {
+                <div class="brief-row">
+                  <dt class="brief-key">{{ spec.label }}</dt>
+                  <dd class="brief-val">{{ spec.value }}</dd>
+                </div>
+              }
+            </dl>
+
+            <p class="case-description">{{ project.description }}</p>
+
+            <div class="plate-footer">
+              <span class="plate-count mono-num">
+                Showing {{ shownImages.length }} of {{ project.images.length }} plates
               </span>
-            </button>
-          }
+              @if (hasHiddenPlates(project)) {
+                <button
+                  type="button"
+                  class="curate-toggle"
+                  (click)="toggleProjectExpanded(project.id)"
+                >
+                  @if (isProjectExpanded(project.id)) {
+                    Show curated {{ project.curatedCount }}
+                  } @else {
+                    Show all {{ project.images.length }} plates
+                  }
+                </button>
+              }
+            </div>
+          </div>
+        </aside>
+
+        <div class="case-exhibition">
+          <div
+            class="exhibition-grid"
+            [class.exhibition-three]="shownImages.length === 3"
+          >
+            @for (img of shownImages; track img.src; let idx = $index) {
+              <figure
+                class="plate-figure"
+                [class.is-hero-plate]="idx === 0"
+              >
+                <button
+                  type="button"
+                  class="media-tile"
+                  (click)="openModal(project, idx)"
+                  [attr.aria-label]="'Inspect ' + project.client + ' screenshot: ' + img.caption"
+                >
+                  @if (!hasImageFailed(img.src)) {
+                    <img
+                      [src]="img.src"
+                      [alt]="img.alt"
+                      referrerpolicy="no-referrer"
+                      loading="lazy"
+                      class="tile-img"
+                      (error)="onImageError(img.src)"
+                    />
+                  } @else {
+                    <div class="media-fallback">
+                      <span>{{ img.caption }}</span>
+                    </div>
+                  }
+                  <span class="tile-inspect-cue" aria-hidden="true">Inspect &#8599;</span>
+                </button>
+
+                <figcaption class="editorial-caption">
+                  <span class="fig-num mono-num">{{ formatFigure(idx) }}</span>
+                  <span class="fig-text">{{ img.caption }}</span>
+                </figcaption>
+              </figure>
+            }
+          </div>
         </div>
       </article>
     }
+
+    <nav class="folio-nav" aria-label="Section navigation">
+      <div class="folio-crumb">
+        <span class="folio-current">Overview</span>
+        <span aria-hidden="true">/</span>
+        <span class="folio-current">Selected Work</span>
+        <span aria-hidden="true">&gt;</span>
+        <span>Resume</span>
+      </div>
+      <a routerLink="/resume" class="folio-link">
+        <span>Continue to Full Resume</span>
+        <span class="folio-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </nav>
   </div>
 </section>
 
@@ -194,6 +227,7 @@
       <div class="lightbox-dialog" (click)="$event.stopPropagation()">
         <div class="lightbox-topbar">
           <div class="lightbox-meta">
+            <span class="lightbox-fig mono-num">{{ formatFigure(activeImageIndex()) }}</span>
             <strong class="lightbox-client">{{ project.client }}</strong>
             <span aria-hidden="true">&middot;</span>
             <span class="lightbox-caption">{{ modalImg.caption }}</span>
@@ -214,6 +248,24 @@
             class="lightbox-img"
           />
         </div>
+
+        @if (project.images.length > 1) {
+          <div class="lightbox-strip" role="tablist" [attr.aria-label]="project.client + ' plates'">
+            @for (thumb of project.images; track thumb.src; let tIdx = $index) {
+              <button
+                type="button"
+                role="tab"
+                class="lightbox-thumb"
+                [class.is-current]="tIdx === activeImageIndex()"
+                [attr.aria-selected]="tIdx === activeImageIndex()"
+                [attr.aria-label]="'View ' + formatFigure(tIdx) + ': ' + thumb.caption"
+                (click)="selectModalImage(tIdx, $event)"
+              >
+                <span class="mono-num">{{ tIdx + 1 < 10 ? '0' + (tIdx + 1) : tIdx + 1 }}</span>
+              </button>
+            }
+          </div>
+        }
       </div>
     </div>
   }

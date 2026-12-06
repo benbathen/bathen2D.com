@@ -1,62 +1,78 @@
 .hero-section
-  padding: 56px 0 40px
+  padding: clamp(32px, 5vw, 64px) 0 clamp(32px, 4.5vw, 52px)
   border-bottom: 1px solid var(--border-hairline)
   background-color: var(--bg-surface)
 
 .hero-grid
   display: grid
-  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr)
-  gap: 56px
-  align-items: stretch
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr)
+  gap: clamp(28px, 4.5vw, 64px)
+  align-items: start
 
 .hero-copy
   display: flex
   flex-direction: column
   justify-content: center
+  min-width: 0
 
 .hero-kicker
   display: flex
   align-items: center
   flex-wrap: wrap
-  gap: 8px
-  margin: 0 0 18px
-  font-size: 13.5px
-  font-weight: 600
+  gap: 4px 8px
+  margin: 0 0 16px
+  font-family: var(--font-mono)
+  font-size: clamp(11px, 0.35vw + 10.2px, 12px)
+  font-weight: 500
+  letter-spacing: 0.04em
+  text-transform: uppercase
   color: var(--accent)
 
 .hero-title
   margin: 0
   font-family: var(--font-display)
-  font-size: clamp(2.75rem, 5vw, 4.25rem)
+  font-size: clamp(2.25rem, 5vw, 4.4rem)
   font-weight: 700
-  line-height: 1.04
-  letter-spacing: -0.035em
+  line-height: 1.03
+  letter-spacing: -0.038em
   color: var(--text-primary)
   text-wrap: balance
 
 .hero-title-role
   display: block
-  margin-top: 12px
+  margin-top: 10px
   font-family: var(--font-display)
-  font-size: clamp(1.25rem, 2.2vw, 1.75rem)
+  font-size: clamp(1.1rem, 2.1vw, 1.7rem)
   font-weight: 600
-  line-height: 1.25
+  line-height: 1.24
   letter-spacing: -0.02em
   color: var(--text-secondary)
 
-.title-rule
-  width: 56px
-  height: 3px
-  margin: 24px 0
-  border-radius: 2px
+.hero-rule
+  margin: clamp(18px, 2.4vw, 26px) 0
+
+.hero-standfirst
+  margin: 0 0 16px
+  max-width: 58ch
+  color: var(--text-primary)
+  font-size: clamp(15px, 0.4vw + 14px, 16.5px)
+  font-weight: 450
+  line-height: 1.66
+
+.standfirst-dash
+  display: inline-block
+  width: 24px
+  height: 2px
+  margin-right: 10px
+  vertical-align: middle
   background-color: var(--accent)
 
-.hero-lead, .hero-body
+.hero-body
   margin: 0 0 16px
-  max-width: 64ch
+  max-width: 58ch
   color: var(--text-secondary)
-  font-size: 15.5px
-  line-height: 1.7
+  font-size: clamp(14.5px, 0.25vw + 13.8px, 15px)
+  line-height: 1.72
 
 .hero-actions
   display: flex
@@ -69,98 +85,106 @@
   margin: 0
   display: flex
   flex-direction: column
-  justify-content: space-between
+  width: 100%
 
 .portrait-frame
-  flex: 1
-  min-height: 360px
+  aspect-ratio: 4 / 5
+  max-height: 460px
   border-radius: var(--radius-lg)
   overflow: hidden
   border: 1px solid var(--border-hairline)
   background-color: var(--bg-subtle)
-  box-shadow: 5px 5px 12px rgba(11, 21, 38, 0.34), 2px 2px 4px rgba(11, 21, 38, 0.16)
+  box-shadow: var(--shadow-img)
 
 .portrait-img
   width: 100%
   height: 100%
   object-fit: cover
-  object-position: center 18%
+  object-position: center 22%
+
+/* Editorial figure caption with crisp top hairline rule */
+.editorial-caption
+  display: flex
+  align-items: baseline
+  gap: 10px
+  margin-top: 12px
+  padding-top: 8px
+  border-top: 1px solid var(--border-strong)
+  font-size: 12.5px
+  line-height: 1.45
+  color: var(--text-secondary)
+
+.fig-num
+  font-size: 11px
+  font-weight: 600
+  letter-spacing: 0.04em
+  text-transform: uppercase
+  color: var(--accent)
+  white-space: nowrap
+  flex-shrink: 0
+
+.fig-text
+  color: var(--text-secondary)
+  min-width: 0
 
 .portrait-caption
-  display: flex
-  align-items: center
-  justify-content: center
-  flex-wrap: wrap
-  gap: 8px
-  margin-top: 12px
-  font-size: 12.5px
-  color: var(--text-muted)
+  margin-top: 14px
 
-.proof-strip
-  display: grid
-  grid-template-columns: repeat(4, minmax(0, 1fr))
-  gap: 24px
-  margin-top: 48px
-  padding-top: 28px
-  border-top: 1px solid var(--border-hairline)
-
-.proof-item
-  display: flex
-  flex-direction: column
-  gap: 4px
-
-.proof-index
-  font-size: 12px
-  color: var(--accent)
-
-.proof-title
-  font-family: var(--font-display)
-  font-size: 17px
-  font-weight: 700
-  color: var(--text-primary)
-
-.proof-detail
-  font-size: 13.5px
-  color: var(--text-secondary)
-  line-height: 1.5
-
+/* Selected Work Section */
 .work-section
-  padding-top: 64px
+  padding-top: clamp(44px, 6vw, 76px)
+  scroll-margin-top: 84px
 
 .work-header
   display: flex
   align-items: flex-end
   justify-content: space-between
-  gap: 24px
+  gap: 20px 24px
   flex-wrap: wrap
-  margin-bottom: 44px
+  margin-bottom: 24px
+
+.work-heading-block
+  min-width: 0
+
+.work-kicker
+  margin: 0 0 8px
+  font-size: 11.5px
+  letter-spacing: 0.06em
+  text-transform: uppercase
+  color: var(--accent)
 
 .section-heading
   margin: 0
   font-family: var(--font-display)
-  font-size: clamp(1.75rem, 3vw, 2.35rem)
+  font-size: clamp(1.7rem, 3.2vw, 2.5rem)
   font-weight: 700
-  letter-spacing: -0.03em
+  line-height: 1.08
+  letter-spacing: -0.032em
   color: var(--text-primary)
 
 .section-subcopy
-  margin: 6px 0 0
+  margin: 8px 0 0
+  max-width: 52ch
   font-size: 15px
   color: var(--text-secondary)
+
+.work-divider
+  margin-bottom: 8px
 
 .filter-bar
   display: inline-flex
   align-items: center
   gap: 4px
   padding: 4px
+  max-width: 100%
   background-color: var(--bg-subtle)
-  border: 1px solid var(--border-hairline)
+  border: 1px solid var(--border-strong)
   border-radius: 10px
   flex-wrap: wrap
 
 .filter-btn
   padding: 7px 14px
-  min-height: 36px
+  min-height: 38px
   border: none
   border-radius: 7px
   background: transparent
@@ -175,84 +199,160 @@
     color: var(--text-primary)
 
   &.is-active
-    background-color: var(--bg-surface)
-    color: var(--text-primary)
+    background-color: var(--bg-boxout)
+    color: var(--text-on-dark)
     font-weight: 600
-    box-shadow: 0 1px 2px rgba(17, 19, 24, 0.08)
 
-.case-study
-  padding: 44px 0
-  border-top: 1px solid var(--border-hairline)
+/* Asymmetrical editorial case-study spread */
+.case-spread
+  display: grid
+  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr)
+  gap: clamp(32px, 4vw, 52px)
+  padding: clamp(36px, 4.5vw, 54px) 0
+  border-bottom: 1px solid var(--border-strong)
+  align-items: start
 
-.case-header
+  &:last-of-type
+    border-bottom: none
+
+.case-marginalia
+  height: 100%
+  min-width: 0
+
+.marginalia-sticky
+  position: sticky
+  top: 92px
+
+.case-top-row
   display: flex
-  align-items: center
+  align-items: flex-start
   justify-content: space-between
-  gap: 24px
+  gap: 14px
   flex-wrap: wrap
-  margin-bottom: 16px
+  margin-bottom: 20px
 
-.case-title-row
-  display: flex
-  align-items: baseline
-  gap: 10px
+.case-title-block
+  min-width: 0
 
 .case-index
-  font-size: 14px
+  display: block
+  margin-bottom: 6px
+  font-size: 11px
+  font-weight: 600
+  letter-spacing: 0.05em
+  text-transform: uppercase
   color: var(--accent)
-  font-weight: 500
 
 .case-title
   margin: 0
   font-family: var(--font-display)
-  font-size: clamp(1.45rem, 2.4vw, 1.9rem)
+  font-size: clamp(1.45rem, 2.3vw, 2rem)
   font-weight: 700
-  letter-spacing: -0.025em
+  line-height: 1.08
+  letter-spacing: -0.028em
   color: var(--text-primary)
-
-.case-meta
-  display: flex
-  align-items: center
-  flex-wrap: wrap
-  gap: 8px
-  margin: 6px 0 0
-  font-size: 13px
-  color: var(--text-muted)
 
 .client-logo-box
   display: flex
   align-items: center
   justify-content: center
-  height: 44px
-  padding: 6px 14px
+  height: 40px
+  padding: 6px 12px
   border-radius: var(--radius-sm)
   background-color: var(--bg-surface)
   border: 1px solid var(--border-hairline)
-  box-shadow: 5px 5px 10px rgba(11, 21, 38, 0.26), 2px 2px 4px rgba(11, 21, 38, 0.12)
+  box-shadow: var(--shadow-logo)
+  flex-shrink: 0
 
 .client-logo
-  max-height: 28px
-  max-width: 132px
+  max-height: 24px
+  max-width: 108px
   width: auto
   object-fit: contain
 
+/* Structured key-value Project Brief in the marginalia */
+.brief-table
+  margin: 0 0 22px
+  border-top: 2px solid var(--border-ink)
+
+.brief-row
+  display: grid
+  grid-template-columns: 92px minmax(0, 1fr)
+  gap: 12px
+  padding: 8px 0
+  border-bottom: 1px solid var(--border-hairline)
+  font-size: 12.5px
+  line-height: 1.45
+
+.brief-key
+  font-family: var(--font-mono)
+  font-size: 11px
+  text-transform: uppercase
+  letter-spacing: 0.04em
+  color: var(--text-muted)
+  padding-top: 1px
+
+.brief-val
+  margin: 0
+  color: var(--text-primary)
+  font-weight: 500
+  overflow-wrap: anywhere
+
 .case-description
-  margin: 0 0 28px
-  max-width: 72ch
-  font-size: 15px
+  margin: 0 0 22px
+  max-width: 44ch
+  font-size: 14.5px
   line-height: 1.7
   color: var(--text-secondary)
 
-.bento-grid
+.plate-footer
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 12px
+  flex-wrap: wrap
+  padding-top: 14px
+  border-top: 1px solid var(--border-hairline)
+
+.plate-count
+  font-size: 11.5px
+  color: var(--text-muted)
+
+.curate-toggle
+  padding: 6px 14px
+  min-height: 38px
+  border: 1px solid var(--border-ink)
+  border-radius: 6px
+  background-color: var(--bg-surface)
+  color: var(--text-primary)
+  font-size: 12.5px
+  font-weight: 600
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out)
+
+  &:hover
+    background-color: var(--bg-boxout)
+    color: var(--text-on-dark)
+
+/* Exhibition Gallery Plates */
+.case-exhibition
+  min-width: 0
+
+.exhibition-grid
   display: grid
-  grid-template-columns: repeat(3, minmax(0, 1fr))
-  gap: 16px
-
-.bento-four
   grid-template-columns: repeat(2, minmax(0, 1fr))
+  gap: clamp(20px, 2.4vw, 28px) clamp(16px, 2vw, 24px)
 
-.bento-three
-  grid-template-columns: repeat(2, minmax(0, 1fr))
+.plate-figure
+  margin: 0
+  display: flex
+  flex-direction: column
+  min-width: 0
+
+  &.is-hero-plate
+    grid-column: 1 / -1
+
+    .media-tile
+      aspect-ratio: 16 / 9
 
 .media-tile
   position: relative
@@ -264,57 +364,42 @@
   overflow: hidden
   border: 1px solid var(--border-hairline)
   background-color: var(--bg-subtle)
-  box-shadow: 5px 5px 12px rgba(11, 21, 38, 0.34), 2px 2px 4px rgba(11, 21, 38, 0.16)
+  box-shadow: var(--shadow-img)
   text-align: left
 
-  &.is-featured
-    grid-column: span 2
-    grid-row: span 2
-    aspect-ratio: auto
-    min-height: 360px
-
   &:hover .tile-img
-    transform: scale(1.025)
+    transform: scale(1.022)
 
-  &:hover .tile-overlay
+  &:hover .tile-inspect-cue
     opacity: 1
-
-.bento-three .media-tile.is-featured
-  grid-column: 1 / -1
-  grid-row: span 1
-  aspect-ratio: 16 / 9
+    transform: translateY(0)
 
 .tile-img
   width: 100%
   height: 100%
   object-fit: cover
-  transition: transform 200ms var(--ease-out)
+  transition: transform 220ms var(--ease-out)
 
-.tile-overlay
+.tile-inspect-cue
   position: absolute
-  inset: 0
-  display: flex
-  align-items: flex-end
-  justify-content: space-between
-  gap: 12px
-  padding: 16px
-  background: linear-gradient(to top, rgba(17, 19, 24, 0.82) 0%, rgba(17, 19, 24, 0.25) 45%, transparent 100%)
-  opacity: 0
-  transition: opacity 180ms var(--ease-out)
-
-.tile-caption
+  right: 12px
+  bottom: 12px
+  padding: 5px 10px
+  border-radius: 6px
+  background-color: rgba(15, 28, 51, 0.88)
   color: #ffffff
-  font-size: 13.5px
+  font-family: var(--font-mono)
+  font-size: 11.5px
   font-weight: 500
-  line-height: 1.35
+  letter-spacing: 0.02em
+  opacity: 0
+  transform: translateY(4px)
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out)
 
-.tile-action
-  color: #ffffff
-  font-size: 12.5px
-  font-weight: 600
-  white-space: nowrap
-  flex-shrink: 0
-  border-bottom: 1px solid rgba(255, 255, 255, 0.7)
+@media (hover: none)
+  .tile-inspect-cue
+    opacity: 0.9
+    transform: translateY(0)
 
 .media-fallback
   width: 100%
@@ -328,6 +413,7 @@
   font-size: 14px
   text-align: center
 
+/* Lightbox Modal */
 .lightbox-backdrop
   position: fixed
   inset: 0
@@ -335,13 +421,17 @@
   display: flex
   align-items: center
   justify-content: center
-  padding: 24px
+  padding: clamp(10px, 2.5vw, 24px)
   background-color: rgba(11, 15, 25, 0.88)
   backdrop-filter: blur(8px)
 
 .lightbox-dialog
   width: 100%
   max-width: 1120px
+  max-height: 94vh
+  max-height: 94dvh
+  display: flex
+  flex-direction: column
   background-color: #111318
   border: 1px solid rgba(255, 255, 255, 0.14)
   border-radius: var(--radius-lg)
@@ -351,21 +441,31 @@
   display: flex
   align-items: center
   justify-content: space-between
-  gap: 16px
-  padding: 14px 20px
+  gap: 12px 16px
+  padding: 12px 18px
   border-bottom: 1px solid rgba(255, 255, 255, 0.1)
   color: #f8fafc
+  flex-shrink: 0
 
 .lightbox-meta
   display: flex
   align-items: center
-  gap: 8px
+  gap: 8px 10px
   min-width: 0
   font-size: 14px
+
+.lightbox-fig
+  font-size: 11.5px
+  letter-spacing: 0.04em
+  text-transform: uppercase
+  color: var(--accent-on-dark)
+  white-space: nowrap
+  flex-shrink: 0
 
 .lightbox-client
   font-family: var(--font-display)
   white-space: nowrap
+  flex-shrink: 0
 
 .lightbox-caption
   color: #cbd5e1
@@ -382,10 +482,10 @@
 .lightbox-counter
   font-size: 12.5px
   color: #94a3b8
-  margin-right: 6px
+  margin-right: 4px
 
 .lightbox-btn, .lightbox-close
-  min-height: 36px
+  min-height: 38px
   padding: 0 12px
   border-radius: 6px
   border: 1px solid rgba(255, 255, 255, 0.18)
@@ -399,53 +499,154 @@
     background: rgba(255, 255, 255, 0.16)
 
 .lightbox-close
-  width: 36px
+  width: 38px
   padding: 0
   font-size: 20px
   line-height: 1
 
 .lightbox-stage
+  flex: 1
+  min-height: 0
   display: flex
   align-items: center
   justify-content: center
-  padding: 16px
+  padding: clamp(10px, 2vw, 18px)
   background-color: #0b0d12
 
 .lightbox-img
   max-width: 100%
-  max-height: 76vh
+  max-height: 68vh
+  max-height: 68dvh
   width: auto
   height: auto
   border-radius: 6px
   box-shadow: 5px 5px 16px rgba(0, 0, 0, 0.62)
 
-@media (max-width: 960px)
+.lightbox-strip
+  display: flex
+  align-items: center
+  justify-content: center
+  gap: 6px
+  flex-wrap: wrap
+  padding: 10px 16px
+  border-top: 1px solid rgba(255, 255, 255, 0.1)
+  background-color: #111318
+  flex-shrink: 0
+
+.lightbox-thumb
+  min-width: 36px
+  height: 32px
+  padding: 0 8px
+  border-radius: 5px
+  border: 1px solid rgba(255, 255, 255, 0.16)
+  background: transparent
+  color: #94a3b8
+  font-size: 12px
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out)
+
+  &:hover
+    color: #ffffff
+    border-color: rgba(255, 255, 255, 0.4)
+
+  &.is-current
+    background-color: var(--accent)
+    border-color: var(--accent)
+    color: #ffffff
+    font-weight: 600
+
+/* Intermediate laptops & iPad landscape */
+@media (max-width: 1180px)
+  .case-spread
+    grid-template-columns: minmax(250px, 300px) minmax(0, 1fr)
+    gap: 32px
+
+/* Tablets & narrow screens */
+@media (max-width: 1020px)
+  .case-spread
+    grid-template-columns: 1fr
+    gap: 28px
+
+  .marginalia-sticky
+    position: static
+
+  .brief-table
+    display: grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+    column-gap: 24px
+
+  .case-description
+    max-width: 68ch
+
+@media (max-width: 820px)
   .hero-grid
     grid-template-columns: 1fr
     gap: 32px
 
+  .hero-portrait
+    max-width: 400px
+
   .portrait-frame
+    aspect-ratio: 4 / 5
     max-height: 440px
 
-  .proof-strip
-    grid-template-columns: repeat(2, minmax(0, 1fr))
+/* Mobile phones */
+@media (max-width: 640px)
+  .hero-portrait
+    max-width: 100%
 
-  .bento-grid
-    grid-template-columns: repeat(2, minmax(0, 1fr))
+  .filter-bar
+    width: 100%
+    flex-wrap: nowrap
+    overflow-x: auto
+    -webkit-overflow-scrolling: touch
+    scrollbar-width: none
 
-  .media-tile.is-featured
-    grid-column: 1 / -1
-    grid-row: span 1
-    min-height: 260px
-    aspect-ratio: 16 / 10
+    &::-webkit-scrollbar
+      display: none
 
-@media (max-width: 600px)
-  .hero-section
-    padding: 36px 0 28px
+  .brief-table
+    display: block
 
-  .proof-strip, .bento-grid, .bento-four, .bento-three
+  .exhibition-grid
     grid-template-columns: 1fr
+
+  .plate-figure.is-hero-plate .media-tile
+    aspect-ratio: 16 / 10
 
   .lightbox-topbar
     flex-direction: column
-    align-items: flex-start
+    align-items: stretch
+    padding: 12px 14px
+
+  .lightbox-meta
+    flex-wrap: wrap
+    font-size: 13px
+
+  .lightbox-caption
+    white-space: normal
+    width: 100%
+
+  .lightbox-controls
+    justify-content: space-between
+    width: 100%
+
+  .lightbox-img
+    max-height: 58vh
+    max-height: 58dvh
+
+/* Compact phones (320px - 440px) */
+@media (max-width: 440px)
+  .hero-actions
+    flex-direction: column
+    align-items: stretch
+
+    .btn-primary, .btn-secondary
+      width: 100%
+
+  .brief-row
+    grid-template-columns: 82px minmax(0, 1fr)
+    gap: 10px
+
+  .curate-toggle
+    width: 100%
+    min-height: 42px

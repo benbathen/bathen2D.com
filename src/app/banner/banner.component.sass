@@ -3,13 +3,14 @@
   top: 0
   z-index: 50
   background-color: rgba(214, 226, 240, 0.96)
+  border-top: 2px solid var(--border-ink)
   border-bottom: 1px solid var(--border-hairline)
 
 .header-inner
   display: flex
   align-items: center
   justify-content: space-between
-  gap: 32px
+  gap: 28px
   height: 68px
 
 .brand-wordmark
@@ -17,7 +18,7 @@
   align-items: center
   gap: 10px
   font-family: var(--font-display)
-  font-size: 1.3rem
+  font-size: clamp(1.1rem, 1.4vw, 1.3rem)
   font-weight: 700
   letter-spacing: -0.03em
   color: var(--text-primary)
@@ -31,7 +32,7 @@
 .primary-nav
   display: flex
   align-items: center
-  gap: 28px
+  gap: clamp(18px, 2.2vw, 28px)
 
 .nav-link
   position: relative
@@ -71,6 +72,7 @@
 .header-action
   display: flex
   align-items: center
+  gap: 10px
   flex-shrink: 0
 
 .header-cta
@@ -78,24 +80,109 @@
   min-height: 38px
   font-size: 13.5px
 
-@media (max-width: 720px)
+.menu-toggle
+  display: none
+  align-items: center
+  justify-content: center
+  width: 44px
+  height: 44px
+  padding: 0
+  border-radius: var(--radius-sm)
+  border: 1px solid var(--border-strong)
+  background-color: var(--bg-surface)
+  color: var(--text-primary)
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out)
+
+  &:hover
+    background-color: var(--bg-subtle)
+    border-color: var(--border-ink)
+
+.menu-bars
+  position: relative
+  display: block
+  width: 18px
+  height: 14px
+
+  span
+    position: absolute
+    left: 0
+    width: 100%
+    height: 2px
+    border-radius: 1px
+    background-color: currentColor
+    transition: transform 180ms var(--ease-out), opacity 150ms var(--ease-out), top 180ms var(--ease-out)
+
+    &:nth-child(1)
+      top: 0
+
+    &:nth-child(2)
+      top: 6px
+
+    &:nth-child(3)
+      top: 12px
+
+  &.is-open
+    span:nth-child(1)
+      top: 6px
+      transform: rotate(45deg)
+
+    span:nth-child(2)
+      opacity: 0
+
+    span:nth-child(3)
+      top: 6px
+      transform: rotate(-45deg)
+
+.mobile-nav
+  border-top: 1px solid var(--border-hairline)
+  background-color: var(--bg-surface)
+  box-shadow: 0 12px 28px rgba(11, 21, 38, 0.14)
+
+.mobile-nav-inner
+  display: flex
+  flex-direction: column
+  padding-top: 8px
+  padding-bottom: 18px
+
+.mobile-nav-link
+  display: flex
+  align-items: center
+  justify-content: space-between
+  min-height: 48px
+  padding: 10px 4px
+  border-bottom: 1px solid var(--border-hairline)
+  font-family: var(--font-display)
+  font-size: 16px
+  font-weight: 600
+  color: var(--text-primary)
+  transition: color 150ms var(--ease-out)
+
+  &:hover, &.is-active
+    color: var(--accent)
+
+.mobile-nav-num
+  font-size: 11.5px
+  color: var(--text-muted)
+
+.mobile-nav-cta
+  display: none
+  width: 100%
+  margin-top: 14px
+
+@media (max-width: 799px)
   .header-inner
-    gap: 16px
-    height: 60px
-
-  .primary-nav
-    gap: 16px
-
-  .nav-link
-    font-size: 13.5px
-
-  .header-cta
-    padding: 7px 14px
-    font-size: 13px
-
-@media (max-width: 520px)
-  .primary-nav
+    height: 62px
     gap: 12px
 
-  .primary-nav .nav-link:last-child
+  .primary-nav
     display: none
+
+  .menu-toggle
+    display: inline-flex
+
+@media (max-width: 420px)
+  .header-cta
+    display: none
+
+  .mobile-nav-cta
+    display: inline-flex

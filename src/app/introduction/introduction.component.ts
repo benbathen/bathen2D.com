@@ -7,14 +7,21 @@ export interface ProjectImage {
   caption: string;
 }
 
+export interface ProjectBriefSpec {
+  label: string;
+  value: string;
+}
+
 export interface PortfolioProject {
   id: string;
   index: string;
   client: string;
-  roleMeta: string[];
+  sector: string;
+  brief: ProjectBriefSpec[];
   logoSrc: string;
   logoAlt: string;
   description: string;
+  curatedCount?: number;
   images: ProjectImage[];
 }
 
@@ -31,40 +38,24 @@ export interface PortfolioProject {
 export class IntroductionComponent {
   readonly activeFilter = signal<string>('all');
   readonly failedImages = signal<ReadonlySet<string>>(new Set());
+  readonly expandedProjects = signal<ReadonlySet<string>>(new Set());
 
   readonly modalVisible = signal<boolean>(false);
   readonly activeProject = signal<PortfolioProject | null>(null);
   readonly activeImageIndex = signal<number>(0);
 
-  readonly highlights = [
-    {
-      index: '01',
-      title: 'Google',
-      detail: 'Power Topology & Pixel internal engineering tools'
-    },
-    {
-      index: '02',
-      title: 'Halliburton',
-      detail: 'Interactive 3D WebGL oil pipeline visualization'
-    },
-    {
-      index: '03',
-      title: 'Angular & NgRx',
-      detail: 'Enterprise architecture & legacy AngularJS migrations'
-    },
-    {
-      index: '04',
-      title: 'Three.js & GLSL',
-      detail: 'Custom shaders, Maya pipelines & spatial interfaces'
-    }
-  ];
-
   readonly projects: PortfolioProject[] = [
     {
       id: 'halliburton',
-      index: '01.',
+      index: '01',
       client: 'Halliburton',
-      roleMeta: ['Capgemini Contract', 'Angular 16', 'Three.js / WebGL', 'GLSL & Maya', 'NgRx'],
+      sector: '3D Spatial Telemetry',
+      brief: [
+        { label: 'Engagement', value: 'Capgemini Contract' },
+        { label: 'Core Stack', value: 'Angular 16 · RxJS · NgRx' },
+        { label: '3D Engine', value: 'Three.js · WebGL · GLSL · Maya' },
+        { label: 'Quality', value: 'Jasmine / Karma · Azure · Java REST' }
+      ],
       logoSrc: 'assets/images/Halliburton/halliburton.webp',
       logoAlt: 'Halliburton logo',
       description:
@@ -89,9 +80,15 @@ export class IntroductionComponent {
     },
     {
       id: 'google',
-      index: '02.',
+      index: '02',
       client: 'Google',
-      roleMeta: ['InfoObjects Contract', 'Sunnyvale, CA', 'Angular 10', 'Three.js', 'RxJS', '90% Test Coverage'],
+      sector: 'Data Center Infrastructure',
+      brief: [
+        { label: 'Engagement', value: 'InfoObjects · Sunnyvale, CA' },
+        { label: 'Team', value: 'Power Topology Engineering' },
+        { label: 'Core Stack', value: 'Angular 10 · Three.js · RxJS · TypeScript' },
+        { label: 'Verification', value: '90% Jasmine / Karma Test Coverage' }
+      ],
       logoSrc: 'assets/images/Google/Google_2015_logo.svg.webp',
       logoAlt: 'Google logo',
       description:
@@ -121,13 +118,20 @@ export class IntroductionComponent {
     },
     {
       id: 'its',
-      index: '03.',
+      index: '03',
       client: 'ITS Logistics',
-      roleMeta: ['Nexient Contract', 'Angular 12', 'NgRx', 'Enterprise Logistics'],
+      sector: 'Enterprise Supply Chain',
+      brief: [
+        { label: 'Engagement', value: 'Nexient Contract' },
+        { label: 'Core Stack', value: 'Angular 12 · TypeScript · NgRx' },
+        { label: 'Architecture', value: 'Reusable Modules · Reactive Services' },
+        { label: 'Scope', value: 'Operations, Dispatch & Analytics UI' }
+      ],
       logoSrc: 'assets/images/ITS/its-logistics-icon.png',
       logoAlt: 'ITS Logistics logo',
       description:
         'Front-end developer at Nexient delivering enterprise Angular applications for logistics and supply-chain operations. Built reusable Angular 12 components, NgRx state architecture, services, and unit tests in close collaboration with back-end engineering teams.',
+      curatedCount: 4,
       images: [
         { src: 'assets/images/ITS/ITS_page_01.png', alt: 'ITS Logistics application screen 1', caption: 'Operations dashboard overview' },
         { src: 'assets/images/ITS/ITS_page_02.png', alt: 'ITS Logistics application screen 2', caption: 'Shipment scheduling workflow' },
@@ -142,13 +146,20 @@ export class IntroductionComponent {
     },
     {
       id: 'uline',
-      index: '04.',
+      index: '04',
       client: 'Uline',
-      roleMeta: ['Nexient Contract', 'Angular 12', 'NgRx', 'Figma Design System'],
+      sector: 'Design-System Commerce',
+      brief: [
+        { label: 'Engagement', value: 'Nexient Contract' },
+        { label: 'Core Stack', value: 'Angular 12 · TypeScript · NgRx' },
+        { label: 'Design Ops', value: 'Figma Specifications to Production UI' },
+        { label: 'Focus', value: 'High-Throughput Catalog & Fulfillment' }
+      ],
       logoSrc: 'assets/images/Uline/uline_icon.png',
       logoAlt: 'Uline logo',
       description:
         'Enterprise front-end engagement through Nexient translating Figma specifications into accessible, high-throughput Angular 12 interfaces with NgRx state management and comprehensive unit testing.',
+      curatedCount: 4,
       images: [
         { src: 'assets/images/Uline/Uline_Figma_Example.png', alt: 'Uline Figma specification and component design', caption: 'Figma design specification to Angular implementation' },
         { src: 'assets/images/Uline/Uline_page_01.png', alt: 'Uline web application screen 1', caption: 'Catalog and order interface' },
@@ -179,6 +190,38 @@ export class IntroductionComponent {
     this.activeFilter.set(filterId);
   }
 
+  isProjectExpanded(projectId: string): boolean {
+    return this.expandedProjects().has(projectId);
+  }
+
+  toggleProjectExpanded(projectId: string): void {
+    this.expandedProjects.update((current) => {
+      const next = new Set(current);
+      if (next.has(projectId)) {
+        next.delete(projectId);
+      } else {
+        next.add(projectId);
+      }
+      return next;
+    });
+  }
+
+  visibleImages(project: PortfolioProject): ProjectImage[] {
+    if (!project.curatedCount || this.isProjectExpanded(project.id)) {
+      return project.images;
+    }
+    return project.images.slice(0, project.curatedCount);
+  }
+
+  hasHiddenPlates(project: PortfolioProject): boolean {
+    return Boolean(project.curatedCount && project.images.length > project.curatedCount);
+  }
+
+  formatFigure(index: number): string {
+    const num = index + 1;
+    return num < 10 ? `Fig. 0${num}` : `Fig. ${num}`;
+  }
+
   scrollToWork(): void {
     const el = document.getElementById('selected-work');
     if (el) {
@@ -190,6 +233,13 @@ export class IntroductionComponent {
     this.activeProject.set(project);
     this.activeImageIndex.set(index);
     this.modalVisible.set(true);
+  }
+
+  selectModalImage(index: number, event?: Event): void {
+    if (event) {
+      event.stopPropagation();
+    }
+    this.activeImageIndex.set(index);
   }
 
   closeModal(): void {

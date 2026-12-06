@@ -1,45 +1,54 @@
 .resume-page
-  padding: 48px 0 16px
+  padding: clamp(28px, 4.5vw, 56px) 0 16px
 
 .resume-sheet
-  max-width: 980px
+  max-width: 1040px
 
 .resume-header
   display: flex
   align-items: flex-end
   justify-content: space-between
-  gap: 24px
+  gap: 20px 24px
   flex-wrap: wrap
-  padding-bottom: 32px
-  border-bottom: 1px solid var(--border-hairline)
+  padding-bottom: clamp(20px, 3vw, 28px)
+
+.resume-title-block
+  min-width: 0
+
+.resume-rule
+  margin-bottom: 6px
 
 .resume-kicker
   margin: 0 0 10px
-  font-size: 13.5px
+  font-size: clamp(11px, 0.35vw + 10.2px, 12px)
   font-weight: 600
+  letter-spacing: 0.05em
+  text-transform: uppercase
   color: var(--accent)
 
 .resume-name
   margin: 0
   font-family: var(--font-display)
-  font-size: clamp(2.25rem, 4vw, 3.25rem)
+  font-size: clamp(2rem, 4.2vw, 3.4rem)
   font-weight: 700
-  line-height: 1.05
-  letter-spacing: -0.03em
+  line-height: 1.04
+  letter-spacing: -0.035em
   color: var(--text-primary)
 
 .resume-contact
   display: flex
   align-items: center
   flex-wrap: wrap
-  gap: 8px
-  margin: 12px 0 0
-  font-size: 14.5px
+  gap: 6px 8px
+  margin: 14px 0 0
+  font-size: clamp(13.5px, 0.3vw + 12.8px, 14.5px)
+  line-height: 1.5
   color: var(--text-secondary)
 
   a
     color: var(--text-primary)
     border-bottom: 1px solid var(--border-strong)
+    overflow-wrap: anywhere
     transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out)
 
     &:hover
@@ -54,35 +63,66 @@
 
 .resume-section
   display: grid
-  grid-template-columns: 200px minmax(0, 1fr)
-  gap: 32px
-  padding: 36px 0
-  border-bottom: 1px solid var(--border-hairline)
+  grid-template-columns: 224px minmax(0, 1fr)
+  gap: 36px
+  padding: clamp(26px, 3.5vw, 38px) 0
+  border-bottom: 1px solid var(--border-strong)
+
+.resume-section-last
+  border-bottom: none
+
+.section-rail
+  display: flex
+  flex-direction: column
+  gap: 4px
+  padding-top: 2px
+
+.section-index
+  font-size: 11px
+  font-weight: 600
+  letter-spacing: 0.06em
+  color: var(--accent)
 
 .section-label
   margin: 0
   font-family: var(--font-display)
-  font-size: 15px
+  font-size: 16px
   font-weight: 700
+  letter-spacing: -0.015em
   color: var(--text-primary)
-  padding-top: 2px
 
-.summary-text, .software-list
+.section-content
+  min-width: 0
+
+.summary-text
   margin: 0
-  max-width: 68ch
-  color: var(--text-secondary)
+  max-width: 62ch
+  font-size: clamp(15px, 0.35vw + 14px, 16px)
+  color: var(--text-primary)
   line-height: 1.7
+
+.standfirst-dash
+  display: inline-block
+  width: 24px
+  height: 2px
+  margin-right: 10px
+  vertical-align: middle
+  background-color: var(--accent)
 
 .skills-grid
   display: grid
   grid-template-columns: repeat(2, minmax(0, 1fr))
-  gap: 24px 32px
+  gap: 22px 32px
 
 .skill-group
+  padding-top: 12px
+  border-top: 1px solid var(--border-hairline)
+
   h3
     margin: 0 0 6px
+    font-family: var(--font-display)
     font-size: 14px
-    font-weight: 600
+    font-weight: 700
     color: var(--text-primary)
 
   p
@@ -94,7 +134,7 @@
 .job-list
   display: flex
   flex-direction: column
-  gap: 28px
+  gap: 26px
 
 .job
   padding-bottom: 24px
@@ -104,47 +144,39 @@
     padding-bottom: 0
     border-bottom: none
 
-  p
-    margin: 10px 0 0
-    max-width: 68ch
-    font-size: 14.5px
-    color: var(--text-secondary)
-    line-height: 1.68
-
 .job-bullets
   margin: 12px 0 0
   padding-left: 18px
-  max-width: 68ch
+  max-width: 64ch
   display: flex
   flex-direction: column
   gap: 8px
   font-size: 14.5px
   color: var(--text-secondary)
-  line-height: 1.65
+  line-height: 1.66
 
   li::marker
     color: var(--accent)
-
-.standalone-bullets
-  margin-top: 0
 
 .job-header
   display: flex
   align-items: baseline
   justify-content: space-between
-  gap: 12px
+  gap: 6px 14px
   flex-wrap: wrap
 
   h3
     margin: 0
     font-family: var(--font-display)
-    font-size: 17px
+    font-size: clamp(16px, 0.4vw + 15px, 17.5px)
     font-weight: 700
+    line-height: 1.3
+    letter-spacing: -0.015em
     color: var(--text-primary)
 
 .job-link
   color: var(--accent)
-  border-bottom: 1px solid rgba(37, 99, 235, 0.35)
+  border-bottom: 1px solid rgba(37, 99, 235, 0.4)
   transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out)
 
   &:hover
@@ -156,6 +188,52 @@
   color: var(--text-muted)
   white-space: nowrap
 
+/* Dark-ink Ambrose Box-Out for Additional Technical Background */
+.resume-boxout
+  display: grid
+  grid-template-columns: 224px minmax(0, 1fr)
+  gap: 36px
+  margin: 28px 0 4px
+  padding: clamp(20px, 3vw, 32px)
+  border-radius: var(--radius-md)
+  background-color: var(--bg-boxout)
+  color: var(--text-on-dark)
+  box-shadow: var(--shadow-img)
+
+.boxout-rail
+  display: flex
+  flex-direction: column
+  gap: 6px
+
+.boxout-index
+  font-size: 11px
+  font-weight: 600
+  letter-spacing: 0.06em
+  text-transform: uppercase
+  color: var(--accent-on-dark)
+
+.boxout-heading
+  margin: 0
+  font-family: var(--font-display)
+  font-size: 17px
+  font-weight: 700
+  line-height: 1.25
+  color: var(--text-on-dark)
+
+.boxout-bullets
+  margin: 0
+  padding-left: 18px
+  max-width: 62ch
+  display: flex
+  flex-direction: column
+  gap: 10px
+  font-size: 14.5px
+  color: var(--text-on-dark-muted)
+  line-height: 1.65
+
+  li::marker
+    color: var(--accent-on-dark)
+
 .education-list
   margin: 0
   padding: 0
@@ -163,15 +241,18 @@
   display: flex
   flex-direction: column
   gap: 12px
+  max-width: 64ch
   color: var(--text-secondary)
   font-size: 15px
+  line-height: 1.65
 
   strong
     color: var(--text-primary)
     font-weight: 600
 
 .resume-footer
-  padding-top: 28px
+  padding-top: 22px
+  border-top: 1px solid var(--border-hairline)
   font-size: 14px
   color: var(--text-muted)
 
@@ -185,10 +266,30 @@
     &:hover
       text-decoration: underline
 
+/* Tablets & smaller laptops */
+@media (max-width: 1040px)
+  .resume-section, .resume-boxout
+    grid-template-columns: 184px minmax(0, 1fr)
+    gap: 28px
+
 @media (max-width: 820px)
-  .resume-section
+  .resume-section, .resume-boxout
     grid-template-columns: 1fr
     gap: 16px
 
   .skills-grid
     grid-template-columns: 1fr
+
+/* Mobile phones */
+@media (max-width: 640px)
+  .job-meta
+    white-space: normal
+
+@media (max-width: 480px)
+  .resume-actions
+    width: 100%
+    flex-direction: column
+    align-items: stretch
+
+    .btn-primary, .btn-secondary
+      width: 100%

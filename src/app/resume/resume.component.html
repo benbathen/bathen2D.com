@@ -2,7 +2,7 @@
   <div class="container resume-sheet">
     <header class="resume-header">
       <div class="resume-title-block">
-        <p class="resume-kicker">Resume &middot; Front-End Engineer</p>
+        <p class="resume-kicker mono-num">Curriculum Vitae &middot; Front-End Engineer</p>
         <h1 class="resume-name">Benjamin Bathen</h1>
         <p class="resume-contact">
           <span>Santa Clara, CA</span>
@@ -27,10 +27,16 @@
       </div>
     </header>
 
+    <div class="scotch-rule resume-rule" aria-hidden="true"></div>
+
     <section class="resume-section">
-      <h2 class="section-label">Summary</h2>
+      <div class="section-rail">
+        <span class="section-index mono-num">01</span>
+        <h2 class="section-label">Summary</h2>
+      </div>
       <div class="section-content">
         <p class="summary-text">
+          <span class="standfirst-dash" aria-hidden="true"></span>
           Front-end engineer with 10+ years building enterprise web applications and internal tools, including
           multiple on-site contracts at Google. Strong TypeScript/JavaScript foundation with Angular v20. Experienced
           delivering production UI in Agile teams, integrating REST APIs, consuming data from gRPCs, writing unit
@@ -41,7 +47,10 @@
     </section>
 
     <section class="resume-section">
-      <h2 class="section-label">Technical Skills</h2>
+      <div class="section-rail">
+        <span class="section-index mono-num">02</span>
+        <h2 class="section-label">Technical Skills</h2>
+      </div>
       <div class="section-content skills-grid">
         <div class="skill-group">
           <h3>Languages</h3>
@@ -67,7 +76,10 @@
     </section>
 
     <section class="resume-section">
-      <h2 class="section-label">Professional Experience</h2>
+      <div class="section-rail">
+        <span class="section-index mono-num">03</span>
+        <h2 class="section-label">Professional Experience</h2>
+      </div>
       <div class="section-content job-list">
         <article class="job">
           <div class="job-header">
@@ -158,7 +170,10 @@
     </section>
 
     <section class="resume-section">
-      <h2 class="section-label">Earlier Java Experience</h2>
+      <div class="section-rail">
+        <span class="section-index mono-num">04</span>
+        <h2 class="section-label">Earlier Java Experience</h2>
+      </div>
       <div class="section-content job-list">
         <article class="job">
           <div class="job-header">
@@ -186,10 +201,13 @@
       </div>
     </section>
 
-    <section class="resume-section">
-      <h2 class="section-label">Additional Technical Background</h2>
+    <section class="resume-boxout" aria-labelledby="additional-bg-heading">
+      <div class="boxout-rail">
+        <span class="boxout-index mono-num">05 &middot; Box-Out</span>
+        <h2 id="additional-bg-heading" class="boxout-heading">Additional Technical Background</h2>
+      </div>
       <div class="section-content">
-        <ul class="job-bullets standalone-bullets">
+        <ul class="boxout-bullets">
           <li>Extensive Google environment experience across multiple contracts, including internal tools, configuration UIs, and visualization-heavy interfaces.</li>
           <li>Strong background in typed client-side development with TypeScript, reactive patterns, and component architecture, which reduces ramp time for Dart-based UI work.</li>
           <li>Comfortable learning adjacent technologies quickly and applying established front-end engineering patterns across frameworks.</li>
@@ -197,8 +215,11 @@
       </div>
     </section>
 
-    <section class="resume-section">
-      <h2 class="section-label">Education</h2>
+    <section class="resume-section resume-section-last">
+      <div class="section-rail">
+        <span class="section-index mono-num">06</span>
+        <h2 class="section-label">Education</h2>
+      </div>
       <div class="section-content">
         <ul class="education-list">
           <li><strong>BFA, Art and Technology</strong> &mdash; School of the Art Institute of Chicago</li>
@@ -215,5 +236,17 @@
         <a href="https://www.bathen3d.com" target="_blank" rel="noopener noreferrer">Bathen3D.com</a>.
       </p>
     </footer>
+
+    <nav class="folio-nav" aria-label="Section navigation">
+      <a routerLink="/introduction" class="folio-link">
+        <span class="folio-arrow" aria-hidden="true">&larr;</span>
+        <span>Return to Selected Work</span>
+      </a>
+      <div class="folio-crumb">
+        <span>Overview</span>
+        <span aria-hidden="true">&lt;</span>
+        <span class="folio-current">Resume</span>
+      </div>
+    </nav>
   </div>
 </div>

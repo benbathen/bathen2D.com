@@ -3,6 +3,7 @@
     <a
       routerLink="/introduction"
       class="brand-wordmark"
+      (click)="closeMenu()"
       (mouseenter)="brandHovered.set(true)"
       (mouseleave)="brandHovered.set(false)"
     >
@@ -37,6 +38,69 @@
 
     <div class="header-action">
       <a href="mailto:benbathen274@gmail.com" class="btn-primary header-cta">Contact</a>
+      <button
+        type="button"
+        class="menu-toggle"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="mobile-nav-drawer"
+        [attr.aria-label]="menuOpen() ? 'Close navigation menu' : 'Open navigation menu'"
+        (click)="toggleMenu()"
+      >
+        <span class="menu-bars" [class.is-open]="menuOpen()" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
     </div>
   </div>
+
+  @if (menuOpen()) {
+    <nav id="mobile-nav-drawer" class="mobile-nav" aria-label="Mobile navigation">
+      <div class="container mobile-nav-inner">
+        <a
+          routerLink="/introduction"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="mobile-nav-link"
+          (click)="closeMenu()"
+        >
+          <span>Overview</span>
+          <span class="mobile-nav-num mono-num">01</span>
+        </a>
+        <a
+          href="#selected-work"
+          (click)="goToWork($event)"
+          class="mobile-nav-link"
+        >
+          <span>Selected Work</span>
+          <span class="mobile-nav-num mono-num">02</span>
+        </a>
+        <a
+          routerLink="/resume"
+          routerLinkActive="is-active"
+          class="mobile-nav-link"
+          (click)="closeMenu()"
+        >
+          <span>Resume</span>
+          <span class="mobile-nav-num mono-num">03</span>
+        </a>
+        <a
+          href="https://www.bathen3d.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mobile-nav-link"
+          (click)="closeMenu()"
+        >
+          <span>3D Archive &#8599;</span>
+          <span class="mobile-nav-num mono-num">04</span>
+        </a>
+        <a
+          href="mailto:benbathen274@gmail.com"
+          class="btn-primary mobile-nav-cta"
+          (click)="closeMenu()"
+        >Contact Ben Bathen</a>
+      </div>
+    </nav>
+  }
 </header>
