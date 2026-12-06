@@ -1,5 +1,9 @@
 # See http://help.github.com/ignore-files/ for more about ignoring files.
 
+# backup files
+/node_modules.backup/
+/package-lock.backup.json
+
 # compiled output
 /dist
 /tmp
