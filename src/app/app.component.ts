@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { BannerComponent } from './banner/banner.component';
 
@@ -11,4 +11,20 @@ import { BannerComponent } from './banner/banner.component';
 })
 export class AppComponent {
   readonly title = 'bathen2D';
+  readonly routeTransitionTick = signal<number>(0);
+
+  private hasActivatedInitialRoute = false;
+
+  onRouteActivate(): void {
+    if (!this.hasActivatedInitialRoute) {
+      this.hasActivatedInitialRoute = true;
+      return;
+    }
+
+    if (typeof document !== 'undefined' && 'startViewTransition' in document) {
+      return;
+    }
+
+    this.routeTransitionTick.update((tick) => tick + 1);
+  }
 }
