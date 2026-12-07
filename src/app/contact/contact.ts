@@ -1,11 +1,18 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
 export type ContactStatus = 'idle' | 'submitting' | 'sent' | 'error';
 
-const CONTACT_ENDPOINT = 'https://formsubmit.co/ajax/benbathen274@gmail.com';
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+// Public client-side Web3Forms form ID (keeps recipient email completely off the client)
+const WEB3FORMS_ACCESS_KEY = '65903b7e-0cd9-42af-9c69-a39007fd99f4';
+
+interface Web3FormsResponse {
+  success: boolean;
+  message?: string;
+}
 
 @Component({
   selector: 'app-contact',
@@ -91,27 +98,27 @@ export class Contact {
     this.status.set('submitting');
     this.errorMessage.set('');
 
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      Accept: 'application/json'
-    });
+    const formData = new FormData();
+    formData.append('access_key', WEB3FORMS_ACCESS_KEY);
+    formData.append('from_name', 'Bathen2D Portfolio Contact');
+    formData.append('name', name.trim());
+    formData.append('email', email.trim());
+    formData.append('subject', `Portfolio Inquiry: ${subject.trim()}`);
+    formData.append('message', message.trim());
+    formData.append('botcheck', '');
 
-    const payload = {
-      name: name.trim(),
-      email: email.trim(),
-      subject: subject.trim(),
-      message: message.trim(),
-      _subject: `Portfolio Inquiry: ${subject.trim()}`,
-      _template: 'table',
-      _captcha: 'false',
-      _honey: ''
-    };
-
-    this.http.post<{ success?: string | boolean; message?: string }>(CONTACT_ENDPOINT, payload, { headers }).subscribe({
-      next: () => {
-        this.submittedName.set(name.trim());
-        this.status.set('sent');
-        this.form.reset();
+    this.http.post<Web3FormsResponse>(WEB3FORMS_ENDPOINT, formData).subscribe({
+      next: (res) => {
+        if (res.success) {
+          this.submittedName.set(name.trim());
+          this.status.set('sent');
+          this.form.reset();
+        } else {
+          this.status.set('error');
+          this.errorMessage.set(
+            res.message || 'Your message could not be delivered right now. Please try again.'
+          );
+        }
       },
       error: () => {
         this.status.set('error');

@@ -4,6 +4,8 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { Contact } from './contact';
 
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+
 describe('Contact', () => {
   let httpMock: HttpTestingController;
 
@@ -43,7 +45,6 @@ describe('Contact', () => {
     const comp = fixture.componentInstance;
     const formEl = fixture.nativeElement.querySelector('form') as HTMLFormElement;
 
-    // Submit empty form marks all fields touched and displays required errors
     formEl.dispatchEvent(new Event('submit'));
     fixture.detectChanges();
 
@@ -53,7 +54,6 @@ describe('Contact', () => {
     expect(comp.hasError('subject')).toBe(true);
     expect(comp.hasError('message')).toBe(true);
 
-    // Invalid email, short name, overly long subject, custom error, and valid message
     comp.form.controls.name.setValue('A');
     comp.form.controls.email.setValue('not-an-email');
     comp.form.controls.subject.setValue('x'.repeat(150));
@@ -68,10 +68,10 @@ describe('Contact', () => {
     comp.form.controls.subject.setErrors({ custom: true });
     expect(comp.getErrorText('subject')).toBe('Please check this field.');
 
-    httpMock.expectNone('https://formsubmit.co/ajax/benbathen274@gmail.com');
+    httpMock.expectNone(WEB3FORMS_ENDPOINT);
   });
 
-  it('submits valid inquiry via POST, ignores duplicate submits while in flight, shows confirmation, and resets cleanly', () => {
+  it('submits valid inquiry to Web3Forms via FormData POST, shows confirmation, and resets cleanly', () => {
     const fixture = TestBed.createComponent(Contact);
     fixture.detectChanges();
 
@@ -91,20 +91,21 @@ describe('Contact', () => {
     // Duplicate click while submitting is ignored
     comp.onSubmit();
 
-    const req = httpMock.expectOne('https://formsubmit.co/ajax/benbathen274@gmail.com');
+    const req = httpMock.expectOne(WEB3FORMS_ENDPOINT);
     expect(req.request.method).toBe('POST');
-    expect(req.request.body).toEqual({
-      name: 'Alex Rivera',
-      email: 'alex@example.com',
-      subject: 'Frontend Role',
-      message: 'We would love to discuss an Angular and Three.js contract.',
-      _subject: 'Portfolio Inquiry: Frontend Role',
-      _template: 'table',
-      _captcha: 'false',
-      _honey: ''
-    });
+    expect(req.request.body instanceof FormData).toBe(true);
 
-    req.flush({ success: 'true', message: 'Sent' });
+    const body = req.request.body as FormData;
+    expect(body.get('access_key')).toBe('65903b7e-0cd9-42af-9c69-a39007fd99f4');
+    expect(body.get('name')).toBe('Alex Rivera');
+    expect(body.get('email')).toBe('alex@example.com');
+    expect(body.get('subject')).toBe('Portfolio Inquiry: Frontend Role');
+    expect(body.get('message')).toBe(
+      'We would love to discuss an Angular and Three.js contract.'
+    );
+    expect(body.get('botcheck')).toBe('');
+
+    req.flush({ success: true, message: 'Email sent successfully!' });
     fixture.detectChanges();
 
     expect(comp.status()).toBe('sent');
@@ -113,7 +114,6 @@ describe('Contact', () => {
       'Thank you, Alex Rivera.'
     );
 
-    // Click "Send Another Message" resets back to idle form
     const resetBtn = fixture.nativeElement.querySelector(
       '.confirm-actions .btn-primary'
     ) as HTMLButtonElement;
@@ -125,7 +125,38 @@ describe('Contact', () => {
     expect(fixture.nativeElement.querySelector('form')).toBeTruthy();
   });
 
-  it('handles HTTP delivery errors gracefully and displays alert message', () => {
+  it('handles Web3Forms success:false API responses with custom or fallback error message', () => {
+    const fixture = TestBed.createComponent(Contact);
+    fixture.detectChanges();
+
+    const comp = fixture.componentInstance;
+    comp.form.setValue({
+      name: 'Jordan Lee',
+      email: 'jordan@example.com',
+      subject: 'Project Inquiry',
+      message: 'Testing graceful handling when API returns success false.',
+      website: ''
+    });
+
+    comp.onSubmit();
+    const req1 = httpMock.expectOne(WEB3FORMS_ENDPOINT);
+    req1.flush({ success: false, message: 'Rate limit exceeded.' });
+    fixture.detectChanges();
+
+    expect(comp.status()).toBe('error');
+    expect(comp.errorMessage()).toBe('Rate limit exceeded.');
+
+    // Fallback message when res.message is omitted
+    comp.onSubmit();
+    const req2 = httpMock.expectOne(WEB3FORMS_ENDPOINT);
+    req2.flush({ success: false });
+    fixture.detectChanges();
+
+    expect(comp.status()).toBe('error');
+    expect(comp.errorMessage()).toContain('could not be delivered');
+  });
+
+  it('handles HTTP network errors gracefully and displays alert message', () => {
     const fixture = TestBed.createComponent(Contact);
     fixture.detectChanges();
 
@@ -139,7 +170,7 @@ describe('Contact', () => {
     });
 
     comp.onSubmit();
-    const req = httpMock.expectOne('https://formsubmit.co/ajax/benbathen274@gmail.com');
+    const req = httpMock.expectOne(WEB3FORMS_ENDPOINT);
     req.flush('Service Unavailable', { status: 503, statusText: 'Service Unavailable' });
     fixture.detectChanges();
 
@@ -166,6 +197,6 @@ describe('Contact', () => {
     fixture.detectChanges();
 
     expect(comp.status()).toBe('sent');
-    httpMock.expectNone('https://formsubmit.co/ajax/benbathen274@gmail.com');
+    httpMock.expectNone(WEB3FORMS_ENDPOINT);
   });
 });
