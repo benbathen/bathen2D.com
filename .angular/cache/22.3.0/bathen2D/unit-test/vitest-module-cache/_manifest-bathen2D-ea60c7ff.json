@@ -1,0 +1,40 @@
+{
+  "name": "bathen2D",
+  "root": "D:/Bathen2D-GitHub",
+  "modules": {
+    "client": {
+      "/init-compiler.js": "f9cf000feff37cc107934d52a90ba29dfb589f92",
+      "/init-testbed.js": "3c0fc14e446561d5693fd76c940b935d6881e2e1",
+      "/chunk-CGZBV6BD.js": "a68de50b70703c2e4e846391549d854db7ceb876",
+      "/vitest-mock-patch.js": "5d44c3bed445e22ed387c3bbfdab4cd88f15a705",
+      "/src/app/banner/banner.component.spec.ts": "6424c34fd4c9a5192a7a20868e9c33282369fe7f",
+      "/src/app/resume/resume.component.spec.ts": "0c57b379151b75a971acb08beab7ebcb6b57da24",
+      "/src/app/app.component.spec.ts": "7e9a3876d79a404d392414db8151c428e7a4e988",
+      "/src/app/logo-3d/logo-3d.spec.ts": "a99b639dede50da5a9e458841f37c04102a71386",
+      "/src/app/introduction/introduction.component.spec.ts": "3b0db28fe1d7d42ba777fd53732f540ed609fd8a",
+      "/spec-app-banner-banner.component.js": "0ed855b15d49ac56ec80fd5ff30c3be226dbe49d",
+      "/spec-app-resume-resume.component.js": "450650e045b4d3f2760a3fe97bd7467c5c2f49ac",
+      "/spec-app-app.component.js": "3b1abfde901e95149514927ee0263afb1e3cd222",
+      "/spec-app-logo-3d-logo-3d.js": "47c9b62fc2200b8180a070efb205e9e7c6326aa4",
+      "/spec-app-introduction-introduction.component.js": "fda0d639d7439b5ff55e8752e5f839ba24a78f0a",
+      "/chunk-2CM7Z4Z5.js": "4b037353c198c6199349277cd695c38e9d63adff",
+      "/chunk-6YAEXNUZ.js": "6b148861d030764febf5c71c144af5d5cfa684e6",
+      "/chunk-ITOBFPMO.js": "1c3474bace84c15901f72b6363cceaf109a6c512",
+      "/chunk-DIICKPMH.js": "72a0cb7e51319f902f688649d1d6e42097cbeb8a",
+      "/chunk-TKWSQ73G.js": "0addbd581ddea7d5b0ab517064161d0a2536c024",
+      "/chunk-6SFGMYBJ.js": "035a2a5c87a20701729beb3bd2ac3281de8a8181"
+    }
+  },
+  "externalized": {
+    "client": {
+      "/node_modules/@angular/compiler/fesm2022/compiler.mjs": "D:/Bathen2D-GitHub/node_modules/@angular/compiler/fesm2022/compiler.mjs",
+      "/node_modules/@angular/core/fesm2022/core.mjs": "D:/Bathen2D-GitHub/node_modules/@angular/core/fesm2022/core.mjs",
+      "/node_modules/@angular/core/fesm2022/testing.mjs": "D:/Bathen2D-GitHub/node_modules/@angular/core/fesm2022/testing.mjs",
+      "/node_modules/@angular/platform-browser/fesm2022/testing.mjs": "D:/Bathen2D-GitHub/node_modules/@angular/platform-browser/fesm2022/testing.mjs",
+      "/node_modules/@angular/common/fesm2022/common.mjs": "D:/Bathen2D-GitHub/node_modules/@angular/common/fesm2022/common.mjs",
+      "/node_modules/@angular/router/fesm2022/router.mjs": "D:/Bathen2D-GitHub/node_modules/@angular/router/fesm2022/router.mjs",
+      "/node_modules/three/build/three.module.js": "D:/Bathen2D-GitHub/node_modules/three/build/three.module.js",
+      "/node_modules/three/examples/jsm/environments/RoomEnvironment.js": "D:/Bathen2D-GitHub/node_modules/three/examples/jsm/environments/RoomEnvironment.js"
+    }
+  }
+}

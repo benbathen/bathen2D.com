@@ -1,5 +1,5 @@
 __vite_ssr_exportName__("BannerComponent", () => { try { return BannerComponent } catch {} });
-const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-TW7LCQ2D.js", {"importedNames":["Logo3d"]});
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-ITOBFPMO.js", {"importedNames":["Logo3d"]});
 const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectionStrategy","Component","inject","signal"]});
 const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["Router","RouterLink","RouterLinkActive"]});
 const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
@@ -194,112 +194,112 @@ var BannerComponent = class _BannerComponent {
     args: [{ selector: "banner", imports: [__vite_ssr_import_2__.RouterLink, __vite_ssr_import_2__.RouterLinkActive, __vite_ssr_import_0__.Logo3d], changeDetection: __vite_ssr_import_1__.ChangeDetectionStrategy.OnPush, host: {
       "(document:keydown.escape)": "closeMenu()",
       "(window:resize)": "onResize()"
-    }, template: `<header class="site-header">
-  <div class="container header-inner">
-    <a
-      routerLink="/introduction"
-      class="brand-wordmark"
-      (click)="closeMenu()"
-      (mouseenter)="brandHovered.set(true)"
-      (mouseleave)="brandHovered.set(false)"
-    >
-      <app-logo-3d [hovered]="brandHovered()"></app-logo-3d>
-      <span>Ben Bathen</span>
-    </a>
-
-    <nav class="primary-nav" aria-label="Primary navigation">
-      <a
-        routerLink="/introduction"
-        routerLinkActive="is-active"
-        [routerLinkActiveOptions]="{ exact: true }"
-        class="nav-link"
-      >Overview</a>
-      <a
-        href="#selected-work"
-        (click)="goToWork($event)"
-        class="nav-link"
-      >Selected Work</a>
-      <a
-        routerLink="/resume"
-        routerLinkActive="is-active"
-        class="nav-link"
-      >Resume</a>
-      <a
-        href="https://www.bathen3d.com"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="nav-link"
-      >3D Archive</a>
-    </nav>
-
-    <div class="header-action">
-      <a href="mailto:benbathen274@gmail.com" class="btn-primary header-cta">Contact</a>
-      <button
-        type="button"
-        class="menu-toggle"
-        [attr.aria-expanded]="menuOpen()"
-        aria-controls="mobile-nav-drawer"
-        [attr.aria-label]="menuOpen() ? 'Close navigation menu' : 'Open navigation menu'"
-        (click)="toggleMenu()"
-      >
-        <span class="menu-bars" [class.is-open]="menuOpen()" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-        </span>
-      </button>
-    </div>
-  </div>
-
-  @if (menuOpen()) {
-    <nav id="mobile-nav-drawer" class="mobile-nav" aria-label="Mobile navigation">
-      <div class="container mobile-nav-inner">
-        <a
-          routerLink="/introduction"
-          routerLinkActive="is-active"
-          [routerLinkActiveOptions]="{ exact: true }"
-          class="mobile-nav-link"
-          (click)="closeMenu()"
-        >
-          <span>Overview</span>
-          <span class="mobile-nav-num mono-num">01</span>
-        </a>
-        <a
-          href="#selected-work"
-          (click)="goToWork($event)"
-          class="mobile-nav-link"
-        >
-          <span>Selected Work</span>
-          <span class="mobile-nav-num mono-num">02</span>
-        </a>
-        <a
-          routerLink="/resume"
-          routerLinkActive="is-active"
-          class="mobile-nav-link"
-          (click)="closeMenu()"
-        >
-          <span>Resume</span>
-          <span class="mobile-nav-num mono-num">03</span>
-        </a>
-        <a
-          href="https://www.bathen3d.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="mobile-nav-link"
-          (click)="closeMenu()"
-        >
-          <span>3D Archive &#8599;</span>
-          <span class="mobile-nav-num mono-num">04</span>
-        </a>
-        <a
-          href="mailto:benbathen274@gmail.com"
-          class="btn-primary mobile-nav-cta"
-          (click)="closeMenu()"
-        >Contact Ben Bathen</a>
-      </div>
-    </nav>
-  }
-</header>
+    }, template: `<header class="site-header">\r
+  <div class="container header-inner">\r
+    <a\r
+      routerLink="/introduction"\r
+      class="brand-wordmark"\r
+      (click)="closeMenu()"\r
+      (mouseenter)="brandHovered.set(true)"\r
+      (mouseleave)="brandHovered.set(false)"\r
+    >\r
+      <app-logo-3d [hovered]="brandHovered()"></app-logo-3d>\r
+      <span>Ben Bathen</span>\r
+    </a>\r
+\r
+    <nav class="primary-nav" aria-label="Primary navigation">\r
+      <a\r
+        routerLink="/introduction"\r
+        routerLinkActive="is-active"\r
+        [routerLinkActiveOptions]="{ exact: true }"\r
+        class="nav-link"\r
+      >Overview</a>\r
+      <a\r
+        href="#selected-work"\r
+        (click)="goToWork($event)"\r
+        class="nav-link"\r
+      >Selected Work</a>\r
+      <a\r
+        routerLink="/resume"\r
+        routerLinkActive="is-active"\r
+        class="nav-link"\r
+      >Resume</a>\r
+      <a\r
+        href="https://www.bathen3d.com"\r
+        target="_blank"\r
+        rel="noopener noreferrer"\r
+        class="nav-link"\r
+      >3D Archive</a>\r
+    </nav>\r
+\r
+    <div class="header-action">\r
+      <a href="mailto:benbathen274@gmail.com" class="btn-primary header-cta">Contact</a>\r
+      <button\r
+        type="button"\r
+        class="menu-toggle"\r
+        [attr.aria-expanded]="menuOpen()"\r
+        aria-controls="mobile-nav-drawer"\r
+        [attr.aria-label]="menuOpen() ? 'Close navigation menu' : 'Open navigation menu'"\r
+        (click)="toggleMenu()"\r
+      >\r
+        <span class="menu-bars" [class.is-open]="menuOpen()" aria-hidden="true">\r
+          <span></span>\r
+          <span></span>\r
+          <span></span>\r
+        </span>\r
+      </button>\r
+    </div>\r
+  </div>\r
+\r
+  @if (menuOpen()) {\r
+    <nav id="mobile-nav-drawer" class="mobile-nav" aria-label="Mobile navigation">\r
+      <div class="container mobile-nav-inner">\r
+        <a\r
+          routerLink="/introduction"\r
+          routerLinkActive="is-active"\r
+          [routerLinkActiveOptions]="{ exact: true }"\r
+          class="mobile-nav-link"\r
+          (click)="closeMenu()"\r
+        >\r
+          <span>Overview</span>\r
+          <span class="mobile-nav-num mono-num">01</span>\r
+        </a>\r
+        <a\r
+          href="#selected-work"\r
+          (click)="goToWork($event)"\r
+          class="mobile-nav-link"\r
+        >\r
+          <span>Selected Work</span>\r
+          <span class="mobile-nav-num mono-num">02</span>\r
+        </a>\r
+        <a\r
+          routerLink="/resume"\r
+          routerLinkActive="is-active"\r
+          class="mobile-nav-link"\r
+          (click)="closeMenu()"\r
+        >\r
+          <span>Resume</span>\r
+          <span class="mobile-nav-num mono-num">03</span>\r
+        </a>\r
+        <a\r
+          href="https://www.bathen3d.com"\r
+          target="_blank"\r
+          rel="noopener noreferrer"\r
+          class="mobile-nav-link"\r
+          (click)="closeMenu()"\r
+        >\r
+          <span>3D Archive &#8599;</span>\r
+          <span class="mobile-nav-num mono-num">04</span>\r
+        </a>\r
+        <a\r
+          href="mailto:benbathen274@gmail.com"\r
+          class="btn-primary mobile-nav-cta"\r
+          (click)="closeMenu()"\r
+        >Contact Ben Bathen</a>\r
+      </div>\r
+    </nav>\r
+  }\r
+</header>\r
 `, styles: ['/* src/app/banner/banner.component.sass */\n.site-header {\n  position: sticky;\n  top: 0;\n  z-index: 50;\n  background-color: rgba(214, 226, 240, 0.96);\n  border-top: 2px solid var(--border-ink);\n  border-bottom: 1px solid var(--border-hairline);\n}\n.header-inner {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 28px;\n  height: 68px;\n}\n.brand-wordmark {\n  display: inline-flex;\n  align-items: center;\n  gap: 10px;\n  font-family: var(--font-display);\n  font-size: clamp(1.1rem, 1.4vw, 1.3rem);\n  font-weight: 700;\n  letter-spacing: -0.03em;\n  color: var(--text-primary);\n  white-space: nowrap;\n  flex-shrink: 0;\n  transition: color 150ms var(--ease-out);\n}\n.brand-wordmark:hover {\n  color: var(--accent);\n}\n.primary-nav {\n  display: flex;\n  align-items: center;\n  gap: clamp(18px, 2.2vw, 28px);\n}\n.nav-link {\n  position: relative;\n  font-size: 14.5px;\n  font-weight: 500;\n  color: var(--text-secondary);\n  white-space: nowrap;\n  flex-shrink: 0;\n  padding: 6px 0;\n  transition: color 150ms var(--ease-out);\n}\n.nav-link::after {\n  content: "";\n  position: absolute;\n  left: 0;\n  right: 0;\n  bottom: 0;\n  height: 2px;\n  background-color: var(--accent);\n  transform: scaleX(0);\n  transform-origin: left center;\n  transition: transform 180ms var(--ease-out);\n}\n.nav-link:hover {\n  color: var(--text-primary);\n}\n.nav-link:hover::after {\n  transform: scaleX(1);\n}\n.nav-link.is-active {\n  color: var(--text-primary);\n  font-weight: 600;\n}\n.nav-link.is-active::after {\n  transform: scaleX(1);\n}\n.header-action {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  flex-shrink: 0;\n}\n.header-cta {\n  padding: 8px 18px;\n  min-height: 38px;\n  font-size: 13.5px;\n}\n.menu-toggle {\n  display: none;\n  align-items: center;\n  justify-content: center;\n  width: 44px;\n  height: 44px;\n  padding: 0;\n  border-radius: var(--radius-sm);\n  border: 1px solid var(--border-strong);\n  background-color: var(--bg-surface);\n  color: var(--text-primary);\n  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);\n}\n.menu-toggle:hover {\n  background-color: var(--bg-subtle);\n  border-color: var(--border-ink);\n}\n.menu-bars {\n  position: relative;\n  display: block;\n  width: 18px;\n  height: 14px;\n}\n.menu-bars span {\n  position: absolute;\n  left: 0;\n  width: 100%;\n  height: 2px;\n  border-radius: 1px;\n  background-color: currentColor;\n  transition:\n    transform 180ms var(--ease-out),\n    opacity 150ms var(--ease-out),\n    top 180ms var(--ease-out);\n}\n.menu-bars span:nth-child(1) {\n  top: 0;\n}\n.menu-bars span:nth-child(2) {\n  top: 6px;\n}\n.menu-bars span:nth-child(3) {\n  top: 12px;\n}\n.menu-bars.is-open span:nth-child(1) {\n  top: 6px;\n  transform: rotate(45deg);\n}\n.menu-bars.is-open span:nth-child(2) {\n  opacity: 0;\n}\n.menu-bars.is-open span:nth-child(3) {\n  top: 6px;\n  transform: rotate(-45deg);\n}\n.mobile-nav {\n  border-top: 1px solid var(--border-hairline);\n  background-color: var(--bg-surface);\n  box-shadow: 0 12px 28px rgba(11, 21, 38, 0.14);\n}\n.mobile-nav-inner {\n  display: flex;\n  flex-direction: column;\n  padding-top: 8px;\n  padding-bottom: 18px;\n}\n.mobile-nav-link {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  min-height: 48px;\n  padding: 10px 4px;\n  border-bottom: 1px solid var(--border-hairline);\n  font-family: var(--font-display);\n  font-size: 16px;\n  font-weight: 600;\n  color: var(--text-primary);\n  transition: color 150ms var(--ease-out);\n}\n.mobile-nav-link:hover,\n.mobile-nav-link.is-active {\n  color: var(--accent);\n}\n.mobile-nav-num {\n  font-size: 11.5px;\n  color: var(--text-muted);\n}\n.mobile-nav-cta {\n  display: none;\n  width: 100%;\n  margin-top: 14px;\n}\n@media (max-width: 799px) {\n  .header-inner {\n    height: 62px;\n    gap: 12px;\n  }\n  .primary-nav {\n    display: none;\n  }\n  .menu-toggle {\n    display: inline-flex;\n  }\n}\n@media (max-width: 420px) {\n  .header-cta {\n    display: none;\n  }\n  .mobile-nav-cta {\n    display: inline-flex;\n  }\n}\n'] }]
   }], null, null);
 })();
@@ -308,8 +308,8 @@ var BannerComponent = class _BannerComponent {
 })();
 
 
-//# debugId=15ec92f8-5765-5128-acea-88db7596f1cb
-//# sourceMappingURL=chunk-6BD6TODM.js.map
+//# debugId=6538bf90-eb3a-56f3-8f45-8450249f8261
+//# sourceMappingURL=chunk-6YAEXNUZ.js.map
 
-//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIi9hcHAvYXBwbGV0L2NodW5rLTZCRDZUT0RNLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5Il0sW10sWyI3IiwiOCIsIjkiXSx7fSwiL2NodW5rLVRXN0xDUTJELmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9yb3V0ZXIvZmVzbTIwMjIvcm91dGVyLm1qcyJd
-//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;AACA;;;;;;;;;;;;ACyDI,iEAA8E,cACpC;AAMpC;AAAA;AAAA;AAAA,yDAAS,kBAAW;IAAA;AAEpB;AAAM;AAAQ;AACd;AAAsC;AAAE,mDAAO;AAEjD;AAEE;AAAA;AAAA;AAAA,yDAAS,uBAAgB;IAAA;AAGzB;AAAM;AAAa;AACnB;AAAsC;AAAE,mDAAO;AAEjD;AAIE;AAAA;AAAA;AAAA,yDAAS,kBAAW;IAAA;AAEpB;AAAM;AAAM;AACZ;AAAsC;AAAE,mDAAO;AAEjD;AAKE;AAAA;AAAA;AAAA,yDAAS,kBAAW;IAAA;AAEpB;AAAM;AAAkB;AACxB;AAAsC;AAAE,mDAAO;AAEjD;AAGE;AAAA;AAAA;AAAA,yDAAS,kBAAW;IAAA;AACrB;AAAkB,mDAAI,EACnB;;;AAvCF;AAAA;;;ADhDJ,IAAO,kBAAP,MAAO,iBAAe;EACT,SAAS,oCAAO,6BAAM;EAC9B,eAAe;AAAA,IAAgB;;;;;;EAC/B,WAAW;AAAA,IAAgB;;;;;;EAEpC,aAAkB;AAChB,SAAK,SAAS,OAAO,CAAC,SAAS,CAAC,IAAI;EACtC;EAEA,YAAiB;AACf,SAAK,SAAS,IAAI,KAAK;EACzB;EAEA,WAAgB;AACd,QAAI,OAAO,WAAW,eAAe,OAAO,cAAc,OAAO,KAAK,SAAQ,GAAI;AAChF,WAAK,SAAS,IAAI,KAAK;IACzB;EACF;EAEA,SAAS,OAAmB;AAC1B,UAAM,eAAc;AACpB,SAAK,UAAS;AACd,QAAI,KAAK,OAAO,IAAI,WAAW,eAAe,GAAG;AAC/C,YAAM,SAAS,SAAS,eAAe,eAAe;AACtD,UAAI,QAAQ;AACV,eAAO,eAAe,EAAE,UAAU,UAAU,OAAO,QAAO,CAAE;MAC9D;IACF,OAAO;AACL,WAAK,OAAO,SAAS,CAAC,eAAe,CAAC,EAAE,KAAK,MAAK;AAChD,mBAAW,MAAK;AACd,gBAAM,SAAS,SAAS,eAAe,eAAe;AACtD,cAAI,QAAQ;AACV,mBAAO,eAAe,EAAE,UAAU,UAAU,OAAO,QAAO,CAAE;UAC9D;QACF,GAAG,EAAE;MACP,CAAC;IACH;EACF;;qCArCW,kBAAe;EAAA;+FAAf,kBAAe;AAAA;AAAf;AAAA;MAAW,sDAAI;AAAA,eAAf;MAAU;;;;ACfvB,qEAA4B,aACU;AAIhC;AAAA,eAAS;MAAW,GAAC;AAAA,eACP,qBAAiB,IAAI;MAAC,GAAC;AAAA,eACvB,qBAAiB,KAAK;MAAC;AAErC;AACA;AAAM;AAAU,qDAAO;AAGzB,kEAAyD;AAMtD;AAAQ;AACT;AAEE;AAAA,eAAS;MAAgB;AAE1B;AAAa;AACd;AAIC;AAAM;AACP;AAKC;AAAU,qDAAI;AAGjB,mEAA2B;AAC8C;AAAO;AAC9E;AAME;AAAA,eAAS;MAAY;AAErB;AACE,4DAAa,YACA;AAEf,qDAAO,EACA,EACL;AAGR;AAgDF;;;AAhGmB;AAAA;AAQX;AAAA;AA0BA;;AAKwB;AAAA;AAS9B;AAAA;;oBDnDU,kCAAY,wCAAkB,4BAAM;;;kGASnC,iBAAe;UAX3B;uBACW,UAAQ,SACT,CAAC,kCAAY,wCAAkB,4BAAM,GAAC,iBAG9B,8CAAwB,QAAM,MACzC;MACJ,6BAA6B;MAC7B,mBAAmB;OACpB;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;GAAA;;;;mGAEU,iBAAe;AAAA","names":[],"ignoreList":[],"sources":["src/app/banner/banner.component.ts","src/app/banner/banner.component.html"],"sourcesContent":["import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';\nimport { Router, RouterLink, RouterLinkActive } from '@angular/router';\nimport { Logo3d } from '../logo-3d/logo-3d';\n\n@Component({\n  selector: 'banner',\n  imports: [RouterLink, RouterLinkActive, Logo3d],\n  templateUrl: './banner.component.html',\n  styleUrl: './banner.component.sass',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  host: {\n    '(document:keydown.escape)': 'closeMenu()',\n    '(window:resize)': 'onResize()'\n  }\n})\nexport class BannerComponent {\n  private readonly router = inject(Router);\n  readonly brandHovered = signal<boolean>(false);\n  readonly menuOpen = signal<boolean>(false);\n\n  toggleMenu(): void {\n    this.menuOpen.update((open) => !open);\n  }\n\n  closeMenu(): void {\n    this.menuOpen.set(false);\n  }\n\n  onResize(): void {\n    if (typeof window !== 'undefined' && window.innerWidth >= 800 && this.menuOpen()) {\n      this.menuOpen.set(false);\n    }\n  }\n\n  goToWork(event: Event): void {\n    event.preventDefault();\n    this.closeMenu();\n    if (this.router.url.startsWith('/introduction')) {\n      const target = document.getElementById('selected-work');\n      if (target) {\n        target.scrollIntoView({ behavior: 'smooth', block: 'start' });\n      }\n    } else {\n      this.router.navigate(['/introduction']).then(() => {\n        setTimeout(() => {\n          const target = document.getElementById('selected-work');\n          if (target) {\n            target.scrollIntoView({ behavior: 'smooth', block: 'start' });\n          }\n        }, 60);\n      });\n    }\n  }\n}\n","<header class=\"site-header\">\n  <div class=\"container header-inner\">\n    <a\n      routerLink=\"/introduction\"\n      class=\"brand-wordmark\"\n      (click)=\"closeMenu()\"\n      (mouseenter)=\"brandHovered.set(true)\"\n      (mouseleave)=\"brandHovered.set(false)\"\n    >\n      <app-logo-3d [hovered]=\"brandHovered()\"></app-logo-3d>\n      <span>Ben Bathen</span>\n    </a>\n\n    <nav class=\"primary-nav\" aria-label=\"Primary navigation\">\n      <a\n        routerLink=\"/introduction\"\n        routerLinkActive=\"is-active\"\n        [routerLinkActiveOptions]=\"{ exact: true }\"\n        class=\"nav-link\"\n      >Overview</a>\n      <a\n        href=\"#selected-work\"\n        (click)=\"goToWork($event)\"\n        class=\"nav-link\"\n      >Selected Work</a>\n      <a\n        routerLink=\"/resume\"\n        routerLinkActive=\"is-active\"\n        class=\"nav-link\"\n      >Resume</a>\n      <a\n        href=\"https://www.bathen3d.com\"\n        target=\"_blank\"\n        rel=\"noopener noreferrer\"\n        class=\"nav-link\"\n      >3D Archive</a>\n    </nav>\n\n    <div class=\"header-action\">\n      <a href=\"mailto:benbathen274@gmail.com\" class=\"btn-primary header-cta\">Contact</a>\n      <button\n        type=\"button\"\n        class=\"menu-toggle\"\n        [attr.aria-expanded]=\"menuOpen()\"\n        aria-controls=\"mobile-nav-drawer\"\n        [attr.aria-label]=\"menuOpen() ? 'Close navigation menu' : 'Open navigation menu'\"\n        (click)=\"toggleMenu()\"\n      >\n        <span class=\"menu-bars\" [class.is-open]=\"menuOpen()\" aria-hidden=\"true\">\n          <span></span>\n          <span></span>\n          <span></span>\n        </span>\n      </button>\n    </div>\n  </div>\n\n  @if (menuOpen()) {\n    <nav id=\"mobile-nav-drawer\" class=\"mobile-nav\" aria-label=\"Mobile navigation\">\n      <div class=\"container mobile-nav-inner\">\n        <a\n          routerLink=\"/introduction\"\n          routerLinkActive=\"is-active\"\n          [routerLinkActiveOptions]=\"{ exact: true }\"\n          class=\"mobile-nav-link\"\n          (click)=\"closeMenu()\"\n        >\n          <span>Overview</span>\n          <span class=\"mobile-nav-num mono-num\">01</span>\n        </a>\n        <a\n          href=\"#selected-work\"\n          (click)=\"goToWork($event)\"\n          class=\"mobile-nav-link\"\n        >\n          <span>Selected Work</span>\n          <span class=\"mobile-nav-num mono-num\">02</span>\n        </a>\n        <a\n          routerLink=\"/resume\"\n          routerLinkActive=\"is-active\"\n          class=\"mobile-nav-link\"\n          (click)=\"closeMenu()\"\n        >\n          <span>Resume</span>\n          <span class=\"mobile-nav-num mono-num\">03</span>\n        </a>\n        <a\n          href=\"https://www.bathen3d.com\"\n          target=\"_blank\"\n          rel=\"noopener noreferrer\"\n          class=\"mobile-nav-link\"\n          (click)=\"closeMenu()\"\n        >\n          <span>3D Archive &#8599;</span>\n          <span class=\"mobile-nav-num mono-num\">04</span>\n        </a>\n        <a\n          href=\"mailto:benbathen274@gmail.com\"\n          class=\"btn-primary mobile-nav-cta\"\n          (click)=\"closeMenu()\"\n        >Contact Ben Bathen</a>\n      </div>\n    </nav>\n  }\n</header>\n"],"file":"/chunk-6BD6TODM.js"}
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkQ6L0JhdGhlbjJELUdpdEh1Yi9jaHVuay02WUFFWE5VWi5qcyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSJdLFtdLFsiNyIsIjgiLCI5Il0se30sIi9jaHVuay1JVE9CRlBNTy5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvcm91dGVyL2Zlc20yMDIyL3JvdXRlci5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;AACA;;;;;;;;;;;;ACyDI,iEAA8E,cACpC;AAMpC;AAAA;AAAA;AAAA,yDAAS,kBAAW;IAAA;AAEpB;AAAM;AAAQ;AACd;AAAsC;AAAE,mDAAO;AAEjD;AAEE;AAAA;AAAA;AAAA,yDAAS,uBAAgB;IAAA;AAGzB;AAAM;AAAa;AACnB;AAAsC;AAAE,mDAAO;AAEjD;AAIE;AAAA;AAAA;AAAA,yDAAS,kBAAW;IAAA;AAEpB;AAAM;AAAM;AACZ;AAAsC;AAAE,mDAAO;AAEjD;AAKE;AAAA;AAAA;AAAA,yDAAS,kBAAW;IAAA;AAEpB;AAAM;AAAkB;AACxB;AAAsC;AAAE,mDAAO;AAEjD;AAGE;AAAA;AAAA;AAAA,yDAAS,kBAAW;IAAA;AACrB;AAAkB,mDAAI,EACnB;;;AAvCF;AAAA;;;ADhDJ,IAAO,kBAAP,MAAO,iBAAe;EACT,SAAS,oCAAO,6BAAM;EAC9B,eAAe;AAAA,IAAgB;;;;;;EAC/B,WAAW;AAAA,IAAgB;;;;;;EAEpC,aAAkB;AAChB,SAAK,SAAS,OAAO,CAAC,SAAS,CAAC,IAAI;EACtC;EAEA,YAAiB;AACf,SAAK,SAAS,IAAI,KAAK;EACzB;EAEA,WAAgB;AACd,QAAI,OAAO,WAAW,eAAe,OAAO,cAAc,OAAO,KAAK,SAAQ,GAAI;AAChF,WAAK,SAAS,IAAI,KAAK;IACzB;EACF;EAEA,SAAS,OAAmB;AAC1B,UAAM,eAAc;AACpB,SAAK,UAAS;AACd,QAAI,KAAK,OAAO,IAAI,WAAW,eAAe,GAAG;AAC/C,YAAM,SAAS,SAAS,eAAe,eAAe;AACtD,UAAI,QAAQ;AACV,eAAO,eAAe,EAAE,UAAU,UAAU,OAAO,QAAO,CAAE;MAC9D;IACF,OAAO;AACL,WAAK,OAAO,SAAS,CAAC,eAAe,CAAC,EAAE,KAAK,MAAK;AAChD,mBAAW,MAAK;AACd,gBAAM,SAAS,SAAS,eAAe,eAAe;AACtD,cAAI,QAAQ;AACV,mBAAO,eAAe,EAAE,UAAU,UAAU,OAAO,QAAO,CAAE;UAC9D;QACF,GAAG,EAAE;MACP,CAAC;IACH;EACF;;qCArCW,kBAAe;EAAA;+FAAf,kBAAe;AAAA;AAAf;AAAA;MAAW,sDAAI;AAAA,eAAf;MAAU;;;;ACfvB,qEAA4B,aACU;AAIhC;AAAA,eAAS;MAAW,GAAC;AAAA,eACP,qBAAiB,IAAI;MAAC,GAAC;AAAA,eACvB,qBAAiB,KAAK;MAAC;AAErC;AACA;AAAM;AAAU,qDAAO;AAGzB,kEAAyD;AAMtD;AAAQ;AACT;AAEE;AAAA,eAAS;MAAgB;AAE1B;AAAa;AACd;AAIC;AAAM;AACP;AAKC;AAAU,qDAAI;AAGjB,mEAA2B;AAC8C;AAAO;AAC9E;AAME;AAAA,eAAS;MAAY;AAErB;AACE,4DAAa,YACA;AAEf,qDAAO,EACA,EACL;AAGR;AAgDF;;;AAhGmB;AAAA;AAQX;AAAA;AA0BA;;AAKwB;AAAA;AAS9B;AAAA;;oBDnDU,kCAAY,wCAAkB,4BAAM;;;kGASnC,iBAAe;UAX3B;uBACW,UAAQ,SACT,CAAC,kCAAY,wCAAkB,4BAAM,GAAC,iBAG9B,8CAAwB,QAAM,MACzC;MACJ,6BAA6B;MAC7B,mBAAmB;OACpB;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;GAAA;;;;mGAEU,iBAAe;AAAA","names":[],"ignoreList":[],"sources":["src/app/banner/banner.component.ts","src/app/banner/banner.component.html"],"sourcesContent":["import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';\r\nimport { Router, RouterLink, RouterLinkActive } from '@angular/router';\r\nimport { Logo3d } from '../logo-3d/logo-3d';\r\n\r\n@Component({\r\n  selector: 'banner',\r\n  imports: [RouterLink, RouterLinkActive, Logo3d],\r\n  templateUrl: './banner.component.html',\r\n  styleUrl: './banner.component.sass',\r\n  changeDetection: ChangeDetectionStrategy.OnPush,\r\n  host: {\r\n    '(document:keydown.escape)': 'closeMenu()',\r\n    '(window:resize)': 'onResize()'\r\n  }\r\n})\r\nexport class BannerComponent {\r\n  private readonly router = inject(Router);\r\n  readonly brandHovered = signal<boolean>(false);\r\n  readonly menuOpen = signal<boolean>(false);\r\n\r\n  toggleMenu(): void {\r\n    this.menuOpen.update((open) => !open);\r\n  }\r\n\r\n  closeMenu(): void {\r\n    this.menuOpen.set(false);\r\n  }\r\n\r\n  onResize(): void {\r\n    if (typeof window !== 'undefined' && window.innerWidth >= 800 && this.menuOpen()) {\r\n      this.menuOpen.set(false);\r\n    }\r\n  }\r\n\r\n  goToWork(event: Event): void {\r\n    event.preventDefault();\r\n    this.closeMenu();\r\n    if (this.router.url.startsWith('/introduction')) {\r\n      const target = document.getElementById('selected-work');\r\n      if (target) {\r\n        target.scrollIntoView({ behavior: 'smooth', block: 'start' });\r\n      }\r\n    } else {\r\n      this.router.navigate(['/introduction']).then(() => {\r\n        setTimeout(() => {\r\n          const target = document.getElementById('selected-work');\r\n          if (target) {\r\n            target.scrollIntoView({ behavior: 'smooth', block: 'start' });\r\n          }\r\n        }, 60);\r\n      });\r\n    }\r\n  }\r\n}\r\n","<header class=\"site-header\">\r\n  <div class=\"container header-inner\">\r\n    <a\r\n      routerLink=\"/introduction\"\r\n      class=\"brand-wordmark\"\r\n      (click)=\"closeMenu()\"\r\n      (mouseenter)=\"brandHovered.set(true)\"\r\n      (mouseleave)=\"brandHovered.set(false)\"\r\n    >\r\n      <app-logo-3d [hovered]=\"brandHovered()\"></app-logo-3d>\r\n      <span>Ben Bathen</span>\r\n    </a>\r\n\r\n    <nav class=\"primary-nav\" aria-label=\"Primary navigation\">\r\n      <a\r\n        routerLink=\"/introduction\"\r\n        routerLinkActive=\"is-active\"\r\n        [routerLinkActiveOptions]=\"{ exact: true }\"\r\n        class=\"nav-link\"\r\n      >Overview</a>\r\n      <a\r\n        href=\"#selected-work\"\r\n        (click)=\"goToWork($event)\"\r\n        class=\"nav-link\"\r\n      >Selected Work</a>\r\n      <a\r\n        routerLink=\"/resume\"\r\n        routerLinkActive=\"is-active\"\r\n        class=\"nav-link\"\r\n      >Resume</a>\r\n      <a\r\n        href=\"https://www.bathen3d.com\"\r\n        target=\"_blank\"\r\n        rel=\"noopener noreferrer\"\r\n        class=\"nav-link\"\r\n      >3D Archive</a>\r\n    </nav>\r\n\r\n    <div class=\"header-action\">\r\n      <a href=\"mailto:benbathen274@gmail.com\" class=\"btn-primary header-cta\">Contact</a>\r\n      <button\r\n        type=\"button\"\r\n        class=\"menu-toggle\"\r\n        [attr.aria-expanded]=\"menuOpen()\"\r\n        aria-controls=\"mobile-nav-drawer\"\r\n        [attr.aria-label]=\"menuOpen() ? 'Close navigation menu' : 'Open navigation menu'\"\r\n        (click)=\"toggleMenu()\"\r\n      >\r\n        <span class=\"menu-bars\" [class.is-open]=\"menuOpen()\" aria-hidden=\"true\">\r\n          <span></span>\r\n          <span></span>\r\n          <span></span>\r\n        </span>\r\n      </button>\r\n    </div>\r\n  </div>\r\n\r\n  @if (menuOpen()) {\r\n    <nav id=\"mobile-nav-drawer\" class=\"mobile-nav\" aria-label=\"Mobile navigation\">\r\n      <div class=\"container mobile-nav-inner\">\r\n        <a\r\n          routerLink=\"/introduction\"\r\n          routerLinkActive=\"is-active\"\r\n          [routerLinkActiveOptions]=\"{ exact: true }\"\r\n          class=\"mobile-nav-link\"\r\n          (click)=\"closeMenu()\"\r\n        >\r\n          <span>Overview</span>\r\n          <span class=\"mobile-nav-num mono-num\">01</span>\r\n        </a>\r\n        <a\r\n          href=\"#selected-work\"\r\n          (click)=\"goToWork($event)\"\r\n          class=\"mobile-nav-link\"\r\n        >\r\n          <span>Selected Work</span>\r\n          <span class=\"mobile-nav-num mono-num\">02</span>\r\n        </a>\r\n        <a\r\n          routerLink=\"/resume\"\r\n          routerLinkActive=\"is-active\"\r\n          class=\"mobile-nav-link\"\r\n          (click)=\"closeMenu()\"\r\n        >\r\n          <span>Resume</span>\r\n          <span class=\"mobile-nav-num mono-num\">03</span>\r\n        </a>\r\n        <a\r\n          href=\"https://www.bathen3d.com\"\r\n          target=\"_blank\"\r\n          rel=\"noopener noreferrer\"\r\n          class=\"mobile-nav-link\"\r\n          (click)=\"closeMenu()\"\r\n        >\r\n          <span>3D Archive &#8599;</span>\r\n          <span class=\"mobile-nav-num mono-num\">04</span>\r\n        </a>\r\n        <a\r\n          href=\"mailto:benbathen274@gmail.com\"\r\n          class=\"btn-primary mobile-nav-cta\"\r\n          (click)=\"closeMenu()\"\r\n        >Contact Ben Bathen</a>\r\n      </div>\r\n    </nav>\r\n  }\r\n</header>\r\n"],"file":"/chunk-6YAEXNUZ.js"}
