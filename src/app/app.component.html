@@ -1,7 +1,13 @@
 <div class="site-shell">
   <banner></banner>
   <main class="site-main">
-    <router-outlet></router-outlet>
+    <div
+      class="route-stage"
+      [class.route-enter-a]="routeTransitionTick() > 0 && routeTransitionTick() % 2 === 1"
+      [class.route-enter-b]="routeTransitionTick() > 0 && routeTransitionTick() % 2 === 0"
+    >
+      <router-outlet (activate)="onRouteActivate()"></router-outlet>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">

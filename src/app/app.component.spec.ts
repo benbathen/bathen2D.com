@@ -12,6 +12,10 @@ describe('AppComponent & Routing', () => {
     }).compileComponents();
   });
 
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it('creates the app shell with banner, main outlet, and footer links', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
@@ -35,23 +39,60 @@ describe('AppComponent & Routing', () => {
     ]);
   });
 
-  it('navigates across default, introduction, resume, and wildcard routes', async () => {
+  it('navigates across default, introduction, resume, and wildcard routes with CSS route transitions', async () => {
     const fixture = TestBed.createComponent(AppComponent);
     const router = TestBed.inject(Router);
+    const comp = fixture.componentInstance;
+    const stage = fixture.nativeElement.querySelector('.route-stage') as HTMLElement;
 
+    // Initial route activation skips entrance animation
     await router.navigateByUrl('/');
     fixture.detectChanges();
     expect(router.url).toBe('/introduction');
     expect(fixture.nativeElement.querySelector('app-introduction')).toBeTruthy();
+    expect(comp.routeTransitionTick()).toBe(0);
+    expect(stage.classList.contains('route-enter-a')).toBe(false);
+    expect(stage.classList.contains('route-enter-b')).toBe(false);
 
+    // Navigating to /resume activates route-enter-a
     await router.navigateByUrl('/resume');
     fixture.detectChanges();
     expect(router.url).toBe('/resume');
     expect(fixture.nativeElement.querySelector('app-resume')).toBeTruthy();
+    expect(comp.routeTransitionTick()).toBe(1);
+    expect(stage.classList.contains('route-enter-a')).toBe(true);
 
+    // Navigating back via wildcard activates route-enter-b
     await router.navigateByUrl('/non-existent-route');
     fixture.detectChanges();
     expect(router.url).toBe('/introduction');
+    expect(comp.routeTransitionTick()).toBe(2);
+    expect(stage.classList.contains('route-enter-b')).toBe(true);
+  });
+
+  it('defers to native View Transitions API when startViewTransition is available on document', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    const comp = fixture.componentInstance;
+
+    const hadProp = 'startViewTransition' in document;
+    const originalDesc = Object.getOwnPropertyDescriptor(document, 'startViewTransition');
+
+    Object.defineProperty(document, 'startViewTransition', {
+      value: vi.fn(),
+      configurable: true
+    });
+
+    try {
+      comp.onRouteActivate(); // initial activation
+      comp.onRouteActivate(); // subsequent activation handled by native View Transitions
+      expect(comp.routeTransitionTick()).toBe(0);
+    } finally {
+      if (hadProp && originalDesc) {
+        Object.defineProperty(document, 'startViewTransition', originalDesc);
+      } else {
+        delete (document as unknown as Record<string, unknown>)['startViewTransition'];
+      }
+    }
   });
 
   it('exports application config with router and global error listener providers', () => {
