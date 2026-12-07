@@ -10,18 +10,31 @@ describe('ResumeComponent', () => {
     }).compileComponents();
   });
 
-  it('renders Benjamin Bathen contact info and PDF download action', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('renders Benjamin Bathen header without personal phone, email, or geographic location and supports Print / Save PDF', () => {
     const fixture = TestBed.createComponent(ResumeComponent);
     fixture.detectChanges();
 
     const el: HTMLElement = fixture.nativeElement;
-    expect(el.querySelector('.resume-name')?.textContent?.trim()).toBe('Benjamin Bathen');
-    expect(el.querySelector('a[href="tel:+16694009351"]')).toBeTruthy();
-    expect(el.querySelector('a[href="mailto:benbathen274@gmail.com"]')).toBeTruthy();
+    const text = el.textContent ?? '';
 
-    const downloadLink = el.querySelector<HTMLAnchorElement>('a.btn-primary');
-    expect(downloadLink?.getAttribute('href')).toBe('assets/Ben_Bathen_Resume_FrontEnd.pdf');
-    expect(downloadLink?.getAttribute('download')).toBe('Ben_Bathen_Resume_FrontEnd.pdf');
+    expect(el.querySelector('.resume-name')?.textContent?.trim()).toBe('Benjamin Bathen');
+    expect(el.querySelector('a[href^="tel:"]')).toBeNull();
+    expect(el.querySelector('a[href^="mailto:"]')).toBeNull();
+    expect(text).not.toContain('669');
+    expect(text).not.toContain('benbathen274');
+    expect(text).not.toContain('ben@benbathen.com');
+    expect(text).not.toContain('Santa Clara');
+    expect(text).not.toContain('Sunnyvale');
+
+    const printSpy = vi.spyOn(window, 'print').mockImplementation(() => {});
+    const printBtn = el.querySelector<HTMLButtonElement>('button.btn-primary');
+    expect(printBtn?.textContent?.trim()).toBe('Print / Save PDF');
+    printBtn?.click();
+    expect(printSpy).toHaveBeenCalledTimes(1);
   });
 
   it('includes prescriptionscreen.com external link and all key resume sections', () => {

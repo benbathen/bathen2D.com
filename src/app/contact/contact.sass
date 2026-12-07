@@ -1,0 +1,280 @@
+.contact-page
+  padding: clamp(28px, 4.5vw, 56px) 0 16px
+
+.contact-sheet
+  max-width: 1080px
+
+.contact-header
+  display: flex
+  align-items: flex-end
+  justify-content: space-between
+  gap: 20px 24px
+  flex-wrap: wrap
+  padding-bottom: clamp(20px, 3vw, 26px)
+
+.contact-title-block
+  min-width: 0
+
+.contact-kicker
+  margin: 0 0 10px
+  font-size: clamp(11px, 0.35vw + 10.2px, 12px)
+  font-weight: 600
+  letter-spacing: 0.05em
+  text-transform: uppercase
+  color: var(--accent)
+
+.contact-title
+  margin: 0
+  font-family: var(--font-display)
+  font-size: clamp(2rem, 4.2vw, 3.25rem)
+  font-weight: 700
+  line-height: 1.04
+  letter-spacing: -0.035em
+  color: var(--text-primary)
+
+.contact-header-actions
+  display: flex
+  align-items: center
+  gap: 10px
+  flex-wrap: wrap
+
+.contact-rule
+  margin-bottom: clamp(28px, 4vw, 44px)
+
+.contact-spread
+  display: grid
+  grid-template-columns: minmax(270px, 360px) minmax(0, 1fr)
+  gap: clamp(32px, 4.5vw, 56px)
+  align-items: start
+
+.contact-marginalia
+  display: flex
+  flex-direction: column
+  gap: 24px
+  min-width: 0
+
+.contact-standfirst
+  margin: 0
+  font-size: clamp(15px, 0.35vw + 14px, 16px)
+  color: var(--text-primary)
+  line-height: 1.68
+
+.standfirst-dash
+  display: inline-block
+  width: 24px
+  height: 2px
+  margin-right: 10px
+  vertical-align: middle
+  background-color: var(--accent)
+
+.inquiry-spec
+  margin: 0
+  border-top: 2px solid var(--border-ink)
+
+.spec-row
+  display: grid
+  grid-template-columns: 92px minmax(0, 1fr)
+  gap: 12px
+  padding: 10px 0
+  border-bottom: 1px solid var(--border-hairline)
+  font-size: 13px
+  line-height: 1.45
+
+.spec-key
+  font-family: var(--font-mono)
+  font-size: 11px
+  text-transform: uppercase
+  letter-spacing: 0.04em
+  color: var(--text-muted)
+  padding-top: 2px
+
+.spec-val
+  margin: 0
+  color: var(--text-primary)
+  font-weight: 500
+
+  a
+    color: var(--accent)
+    border-bottom: 1px solid rgba(37, 99, 235, 0.35)
+    transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out)
+
+    &:hover
+      color: var(--accent-hover)
+      border-color: var(--accent-hover)
+
+.contact-boxout
+  padding: 22px 24px
+  border-radius: var(--radius-md)
+  background-color: var(--bg-boxout)
+  color: var(--text-on-dark)
+  box-shadow: var(--shadow-img)
+
+.boxout-label
+  display: block
+  margin-bottom: 8px
+  font-size: 11px
+  font-weight: 600
+  letter-spacing: 0.06em
+  text-transform: uppercase
+  color: var(--accent-on-dark)
+
+.boxout-copy
+  margin: 0
+  font-size: 13.5px
+  line-height: 1.6
+  color: var(--text-on-dark-muted)
+
+.contact-form-panel
+  padding: clamp(22px, 3vw, 34px)
+  border-radius: var(--radius-lg)
+  background-color: var(--bg-surface)
+  border: 1px solid var(--border-strong)
+  box-shadow: var(--shadow-img)
+  min-width: 0
+
+.contact-form
+  display: flex
+  flex-direction: column
+  gap: 20px
+
+.form-row-two
+  display: grid
+  grid-template-columns: repeat(2, minmax(0, 1fr))
+  gap: 18px
+
+.field-group
+  display: flex
+  flex-direction: column
+  gap: 6px
+  min-width: 0
+
+.field-label
+  font-family: var(--font-display)
+  font-size: 13.5px
+  font-weight: 700
+  color: var(--text-primary)
+
+.field-input
+  width: 100%
+  padding: 11px 14px
+  border-radius: var(--radius-sm)
+  border: 1px solid var(--border-strong)
+  background-color: #f4f8fd
+  color: var(--text-primary)
+  font-family: var(--font-body)
+  font-size: 14.5px
+  line-height: 1.5
+  transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out)
+
+  &::placeholder
+    color: var(--text-muted)
+
+  &:focus
+    outline: none
+    border-color: var(--accent)
+    background-color: #ffffff
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16)
+
+  &.has-error
+    border-color: #b91c1c
+    background-color: #fef2f2
+
+.field-textarea
+  resize: vertical
+  min-height: 148px
+
+.field-error
+  margin: 0
+  font-size: 12.5px
+  font-weight: 500
+  color: #b91c1c
+
+.honeypot-field
+  position: absolute
+  left: -9999px
+  width: 1px
+  height: 1px
+  overflow: hidden
+
+.form-alert
+  padding: 12px 14px
+  border-radius: var(--radius-sm)
+  border: 1px solid #dc2626
+  background-color: #fef2f2
+  color: #991b1b
+  font-size: 13.5px
+  font-weight: 500
+
+.form-submit-row
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 16px
+  flex-wrap: wrap
+  padding-top: 6px
+
+.submit-btn
+  min-width: 168px
+
+  &:disabled
+    opacity: 0.7
+    cursor: not-allowed
+    transform: none
+
+.submit-note
+  font-family: var(--font-mono)
+  font-size: 11.5px
+  color: var(--text-muted)
+
+.form-confirmation
+  display: flex
+  flex-direction: column
+  gap: 14px
+  padding: 12px 4px
+
+.confirm-kicker
+  font-size: 11.5px
+  font-weight: 600
+  letter-spacing: 0.06em
+  text-transform: uppercase
+  color: var(--accent)
+
+.confirm-title
+  margin: 0
+  font-family: var(--font-display)
+  font-size: clamp(1.5rem, 2.6vw, 2rem)
+  font-weight: 700
+  letter-spacing: -0.025em
+  color: var(--text-primary)
+
+.confirm-body
+  margin: 0
+  max-width: 52ch
+  font-size: 15px
+  line-height: 1.65
+  color: var(--text-secondary)
+
+.confirm-actions
+  display: flex
+  align-items: center
+  gap: 12px
+  flex-wrap: wrap
+  margin-top: 8px
+
+@media (max-width: 900px)
+  .contact-spread
+    grid-template-columns: 1fr
+    gap: 28px
+
+@media (max-width: 600px)
+  .form-row-two
+    grid-template-columns: 1fr
+
+  .submit-btn
+    width: 100%
+
+  .contact-header-actions, .confirm-actions
+    width: 100%
+
+    .btn-primary, .btn-secondary
+      flex: 1

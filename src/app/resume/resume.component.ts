@@ -8,4 +8,8 @@ import { RouterLink } from '@angular/router';
   styleUrl: './resume.component.sass',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class ResumeComponent {}
+export class ResumeComponent {
+  printResume(): void {
+    window.print();
+  }
+}

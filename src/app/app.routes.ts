@@ -12,5 +12,9 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./resume/resume.component').then((m) => m.ResumeComponent)
   },
+  {
+    path: 'contact',
+    loadComponent: () => import('./contact/contact').then((m) => m.Contact)
+  },
   { path: '**', redirectTo: 'introduction' }
 ];

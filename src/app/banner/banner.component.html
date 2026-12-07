@@ -29,15 +29,19 @@
         class="nav-link"
       >Resume</a>
       <a
-        href="https://www.bathen3d.com"
-        target="_blank"
-        rel="noopener noreferrer"
+        routerLink="/contact"
+        routerLinkActive="is-active"
         class="nav-link"
-      >3D Archive</a>
+      >Contact</a>
     </nav>
 
     <div class="header-action">
-      <a href="mailto:benbathen274@gmail.com" class="btn-primary header-cta">Contact</a>
+      <a
+        href="https://www.bathen3d.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary header-cta"
+      >3D Archive &#8599;</a>
       <button
         type="button"
         class="menu-toggle"
@@ -86,6 +90,15 @@
           <span class="mobile-nav-num mono-num">03</span>
         </a>
         <a
+          routerLink="/contact"
+          routerLinkActive="is-active"
+          class="mobile-nav-link"
+          (click)="closeMenu()"
+        >
+          <span>Contact</span>
+          <span class="mobile-nav-num mono-num">04</span>
+        </a>
+        <a
           href="https://www.bathen3d.com"
           target="_blank"
           rel="noopener noreferrer"
@@ -93,13 +106,8 @@
           (click)="closeMenu()"
         >
           <span>3D Archive &#8599;</span>
-          <span class="mobile-nav-num mono-num">04</span>
+          <span class="mobile-nav-num mono-num">05</span>
         </a>
-        <a
-          href="mailto:benbathen274@gmail.com"
-          class="btn-primary mobile-nav-cta"
-          (click)="closeMenu()"
-        >Contact Ben Bathen</a>
       </div>
     </nav>
   }

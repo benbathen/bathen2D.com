@@ -84,7 +84,7 @@ export class IntroductionComponent {
       client: 'Google',
       sector: 'Data Center Infrastructure',
       brief: [
-        { label: 'Engagement', value: 'InfoObjects · Sunnyvale, CA' },
+        { label: 'Engagement', value: 'InfoObjects Contract' },
         { label: 'Team', value: 'Power Topology Engineering' },
         { label: 'Core Stack', value: 'Angular 10 · Three.js · RxJS · TypeScript' },
         { label: 'Verification', value: '90% Jasmine / Karma Test Coverage' }
@@ -92,7 +92,7 @@ export class IntroductionComponent {
       logoSrc: 'assets/images/Google/Google_2015_logo.svg.webp',
       logoAlt: 'Google logo',
       description:
-        'Contractor via InfoObjects on-site at Google in Sunnyvale, CA, partnering with Google\'s Power Topology team to build an Angular and Three.js interface. The application helps manage electricity distribution across Google data centers and configure individual racks for peak efficiency. Delivered interactive Three.js visualizations and RxJS-driven UI in TypeScript with 90% Jasmine/Karma test coverage.',
+        'Contractor via InfoObjects on-site at Google, partnering with Google\'s Power Topology team to build an Angular and Three.js interface. The application helps manage electricity distribution across Google data centers and configure individual racks for peak efficiency. Delivered interactive Three.js visualizations and RxJS-driven UI in TypeScript with 90% Jasmine/Karma test coverage.',
       images: [
         {
           src: 'assets/images/Google/Screen Shot 2021-07-28 at 4.55.51 PM.png',

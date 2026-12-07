@@ -16,7 +16,8 @@ describe('BannerComponent', () => {
       providers: [
         provideRouter([
           { path: 'introduction', component: DummyIntroComponent },
-          { path: 'resume', component: DummyResumeComponent }
+          { path: 'resume', component: DummyResumeComponent },
+          { path: 'contact', component: DummyResumeComponent }
         ])
       ]
     }).compileComponents();
@@ -27,7 +28,7 @@ describe('BannerComponent', () => {
     vi.restoreAllMocks();
   });
 
-  it('renders brand wordmark with 3D logo, primary nav links, and contact CTA', () => {
+  it('renders brand wordmark with 3D logo, primary nav tabs including Contact, and 3D Archive CTA without personal email', () => {
     const fixture = TestBed.createComponent(BannerComponent);
     fixture.detectChanges();
 
@@ -38,10 +39,9 @@ describe('BannerComponent', () => {
     const navTexts = Array.from(el.querySelectorAll('.primary-nav .nav-link')).map((a) =>
       a.textContent?.trim()
     );
-    expect(navTexts).toEqual(['Overview', 'Selected Work', 'Resume', '3D Archive']);
-    expect(el.querySelector('.header-cta')?.getAttribute('href')).toBe(
-      'mailto:benbathen274@gmail.com'
-    );
+    expect(navTexts).toEqual(['Overview', 'Selected Work', 'Resume', 'Contact']);
+    expect(el.querySelector('.header-cta')?.getAttribute('href')).toBe('https://www.bathen3d.com');
+    expect(el.querySelector('a[href^="mailto:"]')).toBeNull();
   });
 
   it('updates brandHovered signal on mouseenter and mouseleave and closes menu on brand click', () => {
@@ -90,8 +90,8 @@ describe('BannerComponent', () => {
     clickDrawerLink(0); // Overview
     clickDrawerLink(1); // Selected Work
     clickDrawerLink(2); // Resume
-    clickDrawerLink(3); // 3D Archive
-    clickDrawerLink(4); // Contact Ben Bathen
+    clickDrawerLink(3); // Contact
+    clickDrawerLink(4); // 3D Archive
 
     // Narrow resize keeps menu open; desktop resize closes it
     toggleBtn.click();

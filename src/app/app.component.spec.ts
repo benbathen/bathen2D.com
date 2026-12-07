@@ -1,3 +1,4 @@
+import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { AppComponent } from './app.component';
@@ -8,7 +9,7 @@ describe('AppComponent & Routing', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AppComponent],
-      providers: [provideRouter(routes)]
+      providers: [provideRouter(routes), provideHttpClient()]
     }).compileComponents();
   });
 
@@ -31,15 +32,11 @@ describe('AppComponent & Routing', () => {
     const footerLinks = Array.from(el.querySelectorAll('.footer-links a')).map((a) =>
       a.textContent?.trim()
     );
-    expect(footerLinks).toEqual([
-      'Portfolio',
-      'Resume',
-      'bathen3d.com',
-      'benbathen274@gmail.com'
-    ]);
+    expect(footerLinks).toEqual(['Portfolio', 'Resume', 'Contact', 'bathen3d.com']);
+    expect(el.querySelector('a[href^="mailto:"]')).toBeNull();
   });
 
-  it('navigates across default, introduction, resume, and wildcard routes with CSS route transitions', async () => {
+  it('navigates across default, introduction, resume, contact, and wildcard routes with CSS route transitions', async () => {
     const fixture = TestBed.createComponent(AppComponent);
     const router = TestBed.inject(Router);
     const comp = fixture.componentInstance;
@@ -62,12 +59,20 @@ describe('AppComponent & Routing', () => {
     expect(comp.routeTransitionTick()).toBe(1);
     expect(stage.classList.contains('route-enter-a')).toBe(true);
 
-    // Navigating back via wildcard activates route-enter-b
+    // Navigating to /contact activates route-enter-b
+    await router.navigateByUrl('/contact');
+    fixture.detectChanges();
+    expect(router.url).toBe('/contact');
+    expect(fixture.nativeElement.querySelector('app-contact')).toBeTruthy();
+    expect(comp.routeTransitionTick()).toBe(2);
+    expect(stage.classList.contains('route-enter-b')).toBe(true);
+
+    // Navigating back via wildcard activates route-enter-a again
     await router.navigateByUrl('/non-existent-route');
     fixture.detectChanges();
     expect(router.url).toBe('/introduction');
-    expect(comp.routeTransitionTick()).toBe(2);
-    expect(stage.classList.contains('route-enter-b')).toBe(true);
+    expect(comp.routeTransitionTick()).toBe(3);
+    expect(stage.classList.contains('route-enter-a')).toBe(true);
   });
 
   it('defers to native View Transitions API when startViewTransition is available on document', () => {

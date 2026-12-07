@@ -1,0 +1,186 @@
+<section class="contact-page">
+  <div class="container contact-sheet">
+    <header class="contact-header">
+      <div class="contact-title-block">
+        <p class="contact-kicker mono-num">Direct Inquiry &middot; Front-End &amp; 3D WebGL</p>
+        <h1 class="contact-title">Contact Ben Bathen</h1>
+      </div>
+      <div class="contact-header-actions">
+        <a routerLink="/resume" class="btn-secondary">View Resume</a>
+        <a routerLink="/introduction" class="btn-secondary">Selected Work</a>
+      </div>
+    </header>
+
+    <div class="scotch-rule contact-rule" aria-hidden="true"></div>
+
+    <div class="contact-spread">
+      <aside class="contact-marginalia">
+        <p class="contact-standfirst">
+          <span class="standfirst-dash" aria-hidden="true"></span>
+          Available for front-end engineering, Angular architecture, and interactive Three.js / WebGL
+          visualization engagements. Send a note using the form and it will be delivered directly.
+        </p>
+
+        <dl class="inquiry-spec">
+          <div class="spec-row">
+            <dt class="spec-key">Roles</dt>
+            <dd class="spec-val">Consulting, Contract &amp; Full-Time</dd>
+          </div>
+          <div class="spec-row">
+            <dt class="spec-key">Focus</dt>
+            <dd class="spec-val">Angular · TypeScript · RxJS · NgRx · Three.js</dd>
+          </div>
+          <div class="spec-row">
+            <dt class="spec-key">Portfolios</dt>
+            <dd class="spec-val">
+              <a href="https://www.bathen2d.com" target="_blank" rel="noopener noreferrer">Bathen2D.com</a>
+              <span aria-hidden="true"> &middot; </span>
+              <a href="https://www.bathen3d.com" target="_blank" rel="noopener noreferrer">Bathen3D.com</a>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="contact-boxout">
+          <span class="boxout-label mono-num">Privacy &amp; Delivery</span>
+          <p class="boxout-copy">
+            Messages submitted here are routed securely straight to Ben Bathen&rsquo;s inbox with your
+            reply-to address included so he can respond directly.
+          </p>
+        </div>
+      </aside>
+
+      <div class="contact-form-panel">
+        @if (status() === 'sent') {
+          <div class="form-confirmation" role="status" aria-live="polite">
+            <span class="confirm-kicker mono-num">Message Dispatched</span>
+            <h2 class="confirm-title">Thank you, {{ submittedName() }}.</h2>
+            <p class="confirm-body">
+              Your message has been sent to Ben Bathen. He will review your note and reply to the
+              email address you provided.
+            </p>
+            <div class="confirm-actions">
+              <button type="button" class="btn-primary" (click)="resetForm()">Send Another Message</button>
+              <a routerLink="/introduction" class="btn-secondary">Return to Portfolio</a>
+            </div>
+          </div>
+        } @else {
+          <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="contact-form">
+            <div class="form-row-two">
+              <div class="field-group">
+                <label for="contact-name" class="field-label">Your Name</label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  formControlName="name"
+                  autocomplete="name"
+                  placeholder="Jane Doe"
+                  class="field-input"
+                  [class.has-error]="hasError('name')"
+                  [attr.aria-invalid]="hasError('name')"
+                />
+                @if (hasError('name')) {
+                  <p class="field-error" role="alert">{{ getErrorText('name') }}</p>
+                }
+              </div>
+
+              <div class="field-group">
+                <label for="contact-email" class="field-label">Your Email</label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  formControlName="email"
+                  autocomplete="email"
+                  placeholder="you@company.com"
+                  class="field-input"
+                  [class.has-error]="hasError('email')"
+                  [attr.aria-invalid]="hasError('email')"
+                />
+                @if (hasError('email')) {
+                  <p class="field-error" role="alert">{{ getErrorText('email') }}</p>
+                }
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="contact-subject" class="field-label">Subject</label>
+              <input
+                id="contact-subject"
+                type="text"
+                formControlName="subject"
+                placeholder="Front-end role, project inquiry, or consultation"
+                class="field-input"
+                [class.has-error]="hasError('subject')"
+                [attr.aria-invalid]="hasError('subject')"
+              />
+              @if (hasError('subject')) {
+                <p class="field-error" role="alert">{{ getErrorText('subject') }}</p>
+              }
+            </div>
+
+            <div class="field-group">
+              <label for="contact-message" class="field-label">Message</label>
+              <textarea
+                id="contact-message"
+                formControlName="message"
+                rows="6"
+                placeholder="Share details about your team, project scope, or timeline..."
+                class="field-input field-textarea"
+                [class.has-error]="hasError('message')"
+                [attr.aria-invalid]="hasError('message')"
+              ></textarea>
+              @if (hasError('message')) {
+                <p class="field-error" role="alert">{{ getErrorText('message') }}</p>
+              }
+            </div>
+
+            <div class="honeypot-field" aria-hidden="true">
+              <label for="contact-website">Website</label>
+              <input
+                id="contact-website"
+                type="text"
+                formControlName="website"
+                tabindex="-1"
+                autocomplete="off"
+              />
+            </div>
+
+            @if (status() === 'error') {
+              <div class="form-alert" role="alert">
+                {{ errorMessage() }}
+              </div>
+            }
+
+            <div class="form-submit-row">
+              <button
+                type="submit"
+                class="btn-primary submit-btn"
+                [disabled]="status() === 'submitting'"
+              >
+                @if (status() === 'submitting') {
+                  Sending Message&hellip;
+                } @else {
+                  Send Message
+                }
+              </button>
+              <span class="submit-note">All fields required</span>
+            </div>
+          </form>
+        }
+      </div>
+    </div>
+
+    <nav class="folio-nav" aria-label="Section navigation">
+      <a routerLink="/resume" class="folio-link">
+        <span class="folio-arrow" aria-hidden="true">&larr;</span>
+        <span>Back to Resume</span>
+      </a>
+      <div class="folio-crumb">
+        <span>Overview</span>
+        <span aria-hidden="true">/</span>
+        <span>Resume</span>
+        <span aria-hidden="true">&gt;</span>
+        <span class="folio-current">Contact</span>
+      </div>
+    </nav>
+  </div>
+</section>
